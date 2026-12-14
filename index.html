@@ -82,14 +82,14 @@ a{color:var(--wood2);font-weight:800}
 <h2>Instalá la beta cerrada</h2>
 <p>Necesitás tu propia copia del juego de PC. Buscá <strong>data.dat</strong> en la carpeta del original. Si querés las voces, copiá también <strong>Voice.dat</strong>. Las descargas no incluyen esos archivos.</p>
 <div class="platforms">
-<article class="box"><h3 class="mk">Android · 0.53</h3><ol><li>Instalá el APK en el celular.</li><li>Pasá los archivos del juego al teléfono.</li><li>Tocá «Elegir archivos del juego» e importalos desde la pantalla de inicio.</li></ol>
+<article class="box"><h3 class="mk">Android · 0.54</h3><ol><li>Instalá el APK en el celular.</li><li>Pasá los archivos del juego al teléfono.</li><li>Tocá «Elegir archivos del juego» e importalos desde la pantalla de inicio.</li></ol>
 <a class="download" href="https://github.com/mdallagata/joey-releases/raw/main/joey.apk">Descargar APK ↓</a></article>
-<article class="box"><h3 class="mk">Windows · 43</h3><ol><li>Descomprimí el ZIP.</li><li>Copiá los archivos del juego a la carpeta <strong>datos</strong>.</li><li>Abrí <strong>jugar.bat</strong> con doble clic.</li></ol>
+<article class="box"><h3 class="mk">Windows · 44</h3><ol><li>Descomprimí el ZIP.</li><li>Copiá los archivos del juego a la carpeta <strong>datos</strong>.</li><li>Abrí <strong>jugar.bat</strong> con doble clic.</li></ol>
 <a class="download" href="https://github.com/mdallagata/joey-releases/raw/main/windows/joey_windows.zip">Descargar para Windows ↓</a></article>
-<article class="box"><h3 class="mk">Mac · Joey.app 28</h3><ol><li>Descomprimí el ZIP.</li><li>Mové <strong>Joey.app</strong> a Aplicaciones.</li><li>Al abrirla por primera vez, elegí <strong>data.dat</strong>.</li></ol>
+<article class="box"><h3 class="mk">Mac · Joey.app 29</h3><ol><li>Descomprimí el ZIP.</li><li>Mové <strong>Joey.app</strong> a Aplicaciones.</li><li>Al abrirla por primera vez, elegí <strong>data.dat</strong>.</li></ol>
 <a class="download" href="https://github.com/mdallagata/joey-releases/raw/main/mac/app/Joey.zip">Descargar para Mac ↓</a></article>
 </div>
-<p>El juego busca actualizaciones al abrirse. Para entrar necesitás conexión y una cuenta de Google. Usá la misma cuenta de tu partida. En Mac también está disponible el <a href="https://github.com/mdallagata/joey-releases/raw/main/mac/joey_mac.zip">paquete 49 para compilar</a>.</p>
+<p>El juego busca actualizaciones al abrirse. Para entrar necesitás conexión y una cuenta de Google. Usá la misma cuenta de tu partida. En Mac también está disponible el <a href="https://github.com/mdallagata/joey-releases/raw/main/mac/joey_mac.zip">paquete 50 para compilar</a>.</p>
 <aside class="box" id="estado"><h2>Errores conocidos y diferencias con el original</h2>
 <p><strong>Duelos online</strong></p>
 <p>Ambos jugadores deben actualizar y crear una sala nueva. La beta guarda los dos mazos por separado para que ambos vean la misma carta. Las partidas antiguas sin mazos guardados no se pueden retomar. Si volvés a ver una diferencia, reportala desde el menú del duelo.</p>
@@ -181,12 +181,12 @@ footer{font-size:14px;background:var(--wood2);color:#f4e6cf}
 const P = {
   updated: "14 de diciembre de 2026",
   tareas: [
-    {t:"Lógica de batalla", d:"Verificar el daño y la destrucción cuando se voltea un defensor que devuelve al atacante.", p:0},
-    {t:"Probar los dos mazos en equipos reales", d:"Probar la misma jugada desde dos equipos, con cartas y fusiones distintas.", p:0},
-    {t:"Verificar el acceso con Google", d:"Verificar la recuperación de partidas en las tres plataformas.", p:0},
-    {t:"Detalles visuales finos", d:"Tipografía del juego, sombra del mazo, listas de cartas y textos oficiales en los mensajes", p:5},
-    {t:"Animaciones que faltan", d:"Barajar, fusión, moneda y dado", p:5},
-    {t:"Últimos detalles de la IA de Joey", d:"Respuestas encadenadas en batalla, ventanas de respuesta de los dos lados y 3 cartas con su propia lógica", p:5},
+    {t:"Lógica de batalla", d:"Las pruebas de Penguin Soldier cubren daño, destrucción y devolución al resolver el efecto. Falta revisar varias Fairy Box activas.", p:75},
+    {t:"Probar los dos mazos en equipos reales", d:"Los duelos simulados alternan quién empieza y prueban dos fusiones. Falta repetir las jugadas en dos equipos físicos.", p:0},
+    {t:"Verificar el acceso con Google", d:"La recuperación pasó pruebas con un servidor simulado. Falta validar el acceso y la recuperación reales en Android, Mac y Windows.", p:0},
+    {t:"Detalles visuales finos", d:"Ajustamos sombras, listas, mensajes, retrato de Joey y ATK/DEF en móvil. Falta revisar tipografía y detalles en equipos reales.", p:60},
+    {t:"Animaciones del duelo", d:"Ajustamos barajado, fusión, moneda y dado. Falta revisar los tiempos y rebotes en partida.", p:70},
+    {t:"Últimos detalles de la IA de Joey", d:"Joey revisa todas las opciones al responder en cadena. Faltan pruebas de ventanas de respuesta y tres casos de cartas.", p:30},
 
     {t:"Cartas de los sets de Yugi y Kaiba", d:"Prioridad baja: solo aparecen con la opción FULL", p:0}
   ],
@@ -203,7 +203,7 @@ const P = {
     {t:"2 · Reescribir el juego", d:"Listo: duelo completo, todas las cartas del set de Joey, niveles de Joey, premios, armado de mazo, lista de cartas y cuenta en la nube. La interfaz, las animaciones y la IA todavía tienen diferencias con el original. Faltan pruebas de reglas y efectos", p:80, w:5.5},
     {t:"3 · Que corra en cualquier lado", d:"Listo: corre sin Windows ni DirectX, en Android y en PC con el mismo código. Mac y Windows publicados y actualizándose solos", p:100, w:1},
     {t:"4 · Calidad de vida", d:"Listo: launcher, 60 FPS, sin logos, vibración. Listo: launcher de celular, 60 FPS, speedy, sin logos, vibración, cuenta en la nube. Falta: launcher de PC, pantalla ancha, alta resolución", p:55, w:0.7},
-    {t:"5 · Android", d:"Listo: APK con controles táctiles, actualización automática y primer modo vertical. Listo también: vertical en todo, jugar arrastrando, brillos, carta ampliada y botones grandes. Falta: sonido", p:90, w:0.7}
+    {t:"5 · Android", d:"Listo: Controles táctiles, modo vertical, arrastre, zoom de cartas y actualización automática. El launcher indica qué archivos encontró. Falta probar el audio y la importación en teléfonos reales", p:90, w:0.7}
   ],
   facts: [
     {v:"6.495", d:"funciones en el ejecutable: unas 3.800 del juego y unas 2.700 de librerías que se reconocieron solas"},
@@ -214,6 +214,7 @@ const P = {
     {v:"443", d:"cartas con efecto propio, manejadas por 482 funciones que se agrupan en unas 60 familias"}
   ],
   log: [
+    {at:"14 dic", t:"Android 0.54, Windows 44, Joey.app 29 y paquete Mac 50. El launcher de Android ahora indica si encontró data.dat, Voice.dat y hd.dat. Conserva el archivo anterior si la nueva importación está vacía."},
     {at:"14 dic", t:"Android 0.53, Windows 43, Joey.app 28 y paquete Mac 49. Pausamos música, voces y efectos al minimizar. Si falla la próxima pista, la música anterior recupera su volumen."},
     {at:"14 dic", t:"Android 0.52, Windows 42, Joey.app 27 y paquete Mac 48. Ajustamos la sombra del mazo, las listas de cartas y las animaciones de barajado, fusión, moneda y dado."},
     {at:"14 dic", t:"Android 0.51, Windows 41, Joey.app 26 y paquete Mac 47. Validamos los mazos de ambos jugadores y detectamos fusiones desincronizadas. La recuperación protege el perfil local si la copia en la nube es inválida."},
