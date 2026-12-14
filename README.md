@@ -1,0 +1,27 @@
+# Joey the Passion · Progreso del port
+
+[Ver el progreso y las novedades](https://mdallagata.github.io/joey-landing/) · [Reportar un error](https://github.com/mdallagata/joey-landing/issues/new?template=error.md) · [Consultar reportes](https://github.com/mdallagata/joey-landing/issues)
+
+Este repositorio contiene la página pública de la beta cerrada de *Yu-Gi-Oh! Power of Chaos: Joey the Passion*. Es un proyecto no oficial hecho por fans, sin relación con Konami.
+
+## Probar la beta
+
+[Android · APK](https://github.com/mdallagata/joey-releases/raw/main/joey.apk) · [Windows · ZIP](https://github.com/mdallagata/joey-releases/raw/main/windows/joey_windows.zip) · [Mac · Joey.app](https://github.com/mdallagata/joey-releases/raw/main/mac/app/Joey.zip)
+
+Necesitás tu propia copia del juego de PC. De ahí obtenés `data.dat` (obligatorio) y `Voice.dat` (opcional, para las voces). Los paquetes no incluyen esos archivos. Al iniciar necesitás conexión a internet y una cuenta de Google.
+
+En [joey-releases](https://github.com/mdallagata/joey-releases) están los paquetes y las instrucciones de instalación. Para jugar online, actualicen ambos dispositivos y creen una sala nueva.
+
+## Reportar un error
+
+Con tu cuenta de GitHub, [abrí un reporte](https://github.com/mdallagata/joey-landing/issues/new?template=error.md). Indicá la plataforma, la versión que aparece en la pantalla de título y los pasos para reproducir el problema. Si ocurrió en un duelo, incluí el turno, las cartas involucradas y qué esperabas que pasara.
+
+**Los reportes son públicos.** Antes de adjuntar capturas o registros, ocultá correos, chats y códigos de partida.
+
+## Actualizar la página
+
+El sitio usa HTML, CSS y JavaScript en [index.html](index.html). Podés abrirlo en el navegador sin instalar dependencias.
+
+1. Actualizá las tareas, la fecha y el historial de novedades en el objeto `P`.
+2. Si hay una versión nueva, revisá los números y enlaces de descarga de cada plataforma.
+3. Probá la página en pantalla angosta y ancha. Después de subir los cambios a `main`, verificá el [sitio publicado](https://mdallagata.github.io/joey-landing/).
