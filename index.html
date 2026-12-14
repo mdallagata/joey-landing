@@ -82,14 +82,14 @@ a{color:var(--wood2);font-weight:800}
 <h2>Instalá la beta cerrada</h2>
 <p>Necesitás tu propia copia del juego de PC. Buscá <strong>data.dat</strong> en la carpeta del original. Si querés las voces, copiá también <strong>Voice.dat</strong>. Las descargas no incluyen esos archivos.</p>
 <div class="platforms">
-<article class="box"><h3 class="mk">Android · 0.43</h3><ol><li>Instalá el APK en el celular.</li><li>Pasá los archivos del juego al teléfono.</li><li>Tocá «Elegir archivos del juego» e importalos desde la pantalla de inicio.</li></ol>
+<article class="box"><h3 class="mk">Android · 0.46</h3><ol><li>Instalá el APK en el celular.</li><li>Pasá los archivos del juego al teléfono.</li><li>Tocá «Elegir archivos del juego» e importalos desde la pantalla de inicio.</li></ol>
 <a class="download" href="https://github.com/mdallagata/joey-releases/raw/main/joey.apk">Descargar APK ↓</a></article>
-<article class="box"><h3 class="mk">Windows · 33</h3><ol><li>Descomprimí el ZIP.</li><li>Copiá los archivos del juego a la carpeta <strong>datos</strong>.</li><li>Abrí <strong>jugar.bat</strong> con doble clic.</li></ol>
+<article class="box"><h3 class="mk">Windows · 36</h3><ol><li>Descomprimí el ZIP.</li><li>Copiá los archivos del juego a la carpeta <strong>datos</strong>.</li><li>Abrí <strong>jugar.bat</strong> con doble clic.</li></ol>
 <a class="download" href="https://github.com/mdallagata/joey-releases/raw/main/windows/joey_windows.zip">Descargar para Windows ↓</a></article>
-<article class="box"><h3 class="mk">Mac · Joey.app 18</h3><ol><li>Descomprimí el ZIP.</li><li>Mové <strong>Joey.app</strong> a Aplicaciones.</li><li>Al abrirla por primera vez, elegí <strong>data.dat</strong>.</li></ol>
+<article class="box"><h3 class="mk">Mac · Joey.app 21</h3><ol><li>Descomprimí el ZIP.</li><li>Mové <strong>Joey.app</strong> a Aplicaciones.</li><li>Al abrirla por primera vez, elegí <strong>data.dat</strong>.</li></ol>
 <a class="download" href="https://github.com/mdallagata/joey-releases/raw/main/mac/app/Joey.zip">Descargar para Mac ↓</a></article>
 </div>
-<p>El juego busca actualizaciones al abrirse. Para entrar necesitás conexión y una cuenta de Google. Usá la misma cuenta de tu partida. En Mac también está disponible el <a href="https://github.com/mdallagata/joey-releases/raw/main/mac/joey_mac.zip">paquete 39 para compilar</a>.</p>
+<p>El juego busca actualizaciones al abrirse. Para entrar necesitás conexión y una cuenta de Google. Usá la misma cuenta de tu partida. En Mac también está disponible el <a href="https://github.com/mdallagata/joey-releases/raw/main/mac/joey_mac.zip">paquete 42 para compilar</a>.</p>
 <aside class="box" id="estado"><h2>Errores conocidos y diferencias con el original</h2>
 <p><strong>Duelos online</strong></p>
 <p>Ambos jugadores deben actualizar y crear una sala nueva. La beta guarda los dos mazos por separado para que ambos vean la misma carta. Las partidas antiguas sin mazos guardados no se pueden retomar. Si volvés a ver una diferencia, reportala desde el menú del duelo.</p>
@@ -215,6 +215,7 @@ const P = {
     {v:"443", d:"cartas con efecto propio, manejadas por 482 funciones que se agrupan en unas 60 familias"}
   ],
   log: [
+    {at:"14 dic", t:"Android 0.46, Windows 36, Joey.app 21 y Mac 42. Corregimos fusiones y rituales con campo lleno. Agregamos recuperación de jugadas pendientes, historial con imágenes, búsqueda por efecto, estadísticas del mazo e indicador dorado de efectos. La reconexión y el chat todavía requieren pruebas en dispositivos reales."},
     {at:"14 dic", t:"Publicamos Android 0.43, Windows 33, Joey.app 18 y Mac 39. Corregimos Cyber-Stein, Amazon Archer, Hysteric Fairy y Bazoo. El online detecta jugadas incompletas y objetivos ausentes. El chat muestra mensajes en varias líneas y el editor indica cuántas cartas faltan para llegar a 40."},
     {at:"14 dic", t:"Publicamos Android 0.40, Windows 30, Joey.app 15 y Mac 36. Android solo accede a los archivos elegidos. Ajustamos el chat vertical, agregamos las últimas jugadas y corregimos la interacción de Royal Command con los efectos FLIP."},
     {at:"14 dic", t:"Publicamos Android 0.37, Windows 27, Joey.app 12 y Mac 33. El borde verde indica quién puede atacar. Ampliamos los números en celular y separamos los botones de batalla y fin de turno. El online suma reconexión automática, estado del rival e historial local por cuenta. Falta probar la reconexión entre dispositivos reales."},
