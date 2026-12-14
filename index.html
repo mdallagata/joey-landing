@@ -82,17 +82,17 @@ a{color:var(--wood2);font-weight:800}
 <h2>Instalá la beta cerrada</h2>
 <p>Necesitás tu propia copia del juego de PC. Buscá <strong>data.dat</strong> en la carpeta del original. Si querés las voces, copiá también <strong>Voice.dat</strong>. Las descargas no incluyen esos archivos.</p>
 <div class="platforms">
-<article class="box"><h3 class="mk">Android · 0.35</h3><ol><li>Instalá el APK en el celular.</li><li>Pasá los archivos del juego al teléfono.</li><li>Abrí la app e importalos desde la pantalla de inicio.</li></ol>
+<article class="box"><h3 class="mk">Android · 0.36</h3><ol><li>Instalá el APK en el celular.</li><li>Pasá los archivos del juego al teléfono.</li><li>Abrí la app e importalos desde la pantalla de inicio.</li></ol>
 <a class="download" href="https://github.com/mdallagata/joey-releases/raw/main/joey.apk">Descargar APK ↓</a></article>
-<article class="box"><h3 class="mk">Windows · 25</h3><ol><li>Descomprimí el ZIP.</li><li>Copiá los archivos del juego a la carpeta <strong>datos</strong>.</li><li>Abrí <strong>jugar.bat</strong> con doble clic.</li></ol>
+<article class="box"><h3 class="mk">Windows · 26</h3><ol><li>Descomprimí el ZIP.</li><li>Copiá los archivos del juego a la carpeta <strong>datos</strong>.</li><li>Abrí <strong>jugar.bat</strong> con doble clic.</li></ol>
 <a class="download" href="https://github.com/mdallagata/joey-releases/raw/main/windows/joey_windows.zip">Descargar para Windows ↓</a></article>
-<article class="box"><h3 class="mk">Mac · 31</h3><ol><li>Descomprimí el ZIP.</li><li>Mové <strong>Joey.app</strong> a Aplicaciones.</li><li>Al abrirla por primera vez, elegí <strong>data.dat</strong>.</li></ol>
+<article class="box"><h3 class="mk">Mac · Joey.app 11</h3><ol><li>Descomprimí el ZIP.</li><li>Mové <strong>Joey.app</strong> a Aplicaciones.</li><li>Al abrirla por primera vez, elegí <strong>data.dat</strong>.</li></ol>
 <a class="download" href="https://github.com/mdallagata/joey-releases/raw/main/mac/app/Joey.zip">Descargar para Mac ↓</a></article>
 </div>
-<p>El juego busca actualizaciones al abrirse. En estas versiones, iniciá sesión con Google para guardar en la nube o jugar online.</p>
+<p>El juego busca actualizaciones al abrirse. Para entrar necesitás conexión y una cuenta de Google. Usá la misma cuenta de tu partida. En Mac también está disponible el <a href="https://github.com/mdallagata/joey-releases/raw/main/mac/joey_mac.zip">paquete 32 para compilar</a>.</p>
 <aside class="box" id="estado"><h2>Errores conocidos y diferencias con el original</h2>
 <p><strong>Duelos online</strong></p>
-<p>Si usan mazos distintos, el rival puede ver otra carta al jugar. La corrección está en desarrollo y todavía no está en las descargas.</p>
+<p>Ambos jugadores deben actualizar y crear una sala nueva. La beta guarda los dos mazos por separado para que ambos vean la misma carta. Las partidas antiguas sin mazos guardados no se pueden retomar. Si volvés a ver una diferencia, reportala desde el menú del duelo.</p>
 <p><strong>Reglas y efectos de cartas</strong></p>
 <p>Hay reportes de combates que se cancelan cuando una carta boca abajo devuelve al atacante a la mano o al mazo. Hay que verificar el orden del daño, la destrucción y el efecto de volteo en casos como Penguin Soldier y Morphing Jar #2.</p>
 <p><strong>Animaciones</strong></p>
@@ -183,8 +183,8 @@ const P = {
   updated: "14 de diciembre de 2026",
   tareas: [
     {t:"Lógica de batalla", d:"Verificar el daño y la destrucción cuando se voltea un defensor que devuelve al atacante.", p:0},
-    {t:"Sincronizar los dos mazos", d:"Probar la misma jugada desde dos equipos, con cartas y fusiones distintas.", p:0},
-    {t:"Verificar el acceso con Google", d:"Probar el inicio obligatorio y la recuperación de partidas antes de publicar.", p:0},
+    {t:"Probar los dos mazos en equipos reales", d:"Probar la misma jugada desde dos equipos, con cartas y fusiones distintas.", p:0},
+    {t:"Verificar el acceso con Google", d:"Verificar la recuperación de partidas en las tres plataformas.", p:0},
     {t:"Detalles visuales finos", d:"Tipografía del juego, sombra del mazo, listas de cartas y textos oficiales en los mensajes", p:5},
     {t:"Animaciones que faltan", d:"Barajar, fusión, moneda y dado", p:5},
     {t:"Últimos detalles de la IA de Joey", d:"Respuestas encadenadas en batalla, ventanas de respuesta de los dos lados y 3 cartas con su propia lógica", p:5},
@@ -215,6 +215,7 @@ const P = {
     {v:"443", d:"cartas con efecto propio, manejadas por 482 funciones que se agrupan en unas 60 familias"}
   ],
   log: [
+    {at:"14 dic", t:"Publicamos Android 0.36, Windows 26, Joey.app 11 y Mac 32. Cada jugador usa su propio mazo. Google es obligatorio al entrar. Mantené pulsada una carta para ampliar y tocá para cerrar. El menú del duelo permite reportar errores."},
     {at:"14 dic", t:"Siguen pendientes diferencias de lógica en los duelos y animaciones del original. Detectamos la causa de las cartas distintas en el online. Estamos preparando la corrección y el acceso obligatorio con Google. Todavía no hay una nueva descarga."},
     {at:"11 dic", t:"Android 0.35, Mac 31 y Windows 25. El mazo que editás en campaña también se usa en el online."},
     {at:"10 dic", t:"Torneo al mejor de tres, rango del duelista, repetición del último duelo y juego en red local. Mejoras en la interfaz táctil y el chat."},
@@ -268,7 +269,7 @@ $('pct').textContent = pct + '%';
 $('upd').textContent = 'Actualizado el ' + P.updated;
 $('liveT').textContent = 'Beta cerrada';
 $('nowT').textContent = 'Reglas, animaciones y online';
-$('nowS').textContent = 'Quedan efectos de cartas por revisar y animaciones por completar. También estamos corrigiendo las cartas distintas en el online y preparando el acceso obligatorio con Google.';
+$('nowS').textContent = 'Quedan efectos de cartas por revisar y animaciones por completar. La nueva beta incluye sincronización de mazos, zoom persistente y reportes desde el duelo.';
 $('cards').innerHTML = P.hitos.map((h,i)=>{
   const k = h.p>=100 ? 'done' : h.p>0 ? 'now' : 'todo';
   const stx = k==='done' ? '✓ Listo' : k==='now' ? 'En curso · '+h.p+'%' : 'Pendiente';
