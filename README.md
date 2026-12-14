@@ -1,6 +1,6 @@
 # Joey the Passion · Progreso del port
 
-[Ver el progreso y las novedades](https://mdallagata.github.io/joey-landing/) · [Reportar un error](https://github.com/mdallagata/joey-landing/issues/new?template=error.md) · [Consultar reportes](https://github.com/mdallagata/joey-landing/issues)
+[Ver el progreso y las novedades](https://mdallagata.github.io/joey-landing/) · [Reportar un error](https://mdallagata.github.io/joey-landing/reportar.html)
 
 Este repositorio contiene la página pública de la beta cerrada de *Yu-Gi-Oh! Power of Chaos: Joey the Passion*. Es un proyecto no oficial hecho por fans, sin relación con Konami.
 
@@ -14,9 +14,11 @@ En [joey-releases](https://github.com/mdallagata/joey-releases) están los paque
 
 ## Reportar un error
 
-Con tu cuenta de GitHub, [abrí un reporte](https://github.com/mdallagata/joey-landing/issues/new?template=error.md). Indicá la plataforma, la versión que aparece en la pantalla de título y los pasos para reproducir el problema. Si ocurrió en un duelo, incluí el turno, las cartas involucradas y qué esperabas que pasara.
+Con tu cuenta de Google, [abrí un reporte](https://mdallagata.github.io/joey-landing/reportar.html). Indicá la plataforma, la versión que aparece en la pantalla de título y los pasos para reproducir el problema. Si ocurrió en un duelo, incluí el turno, las cartas involucradas y qué esperabas que pasara.
 
-**Los reportes son públicos.** Antes de adjuntar capturas o registros, ocultá correos, chats y códigos de partida.
+Los reportes son privados y la captura es opcional. Antes de adjuntar capturas o registros, ocultá correos, chats y códigos de partida.
+
+El responsable del proyecto puede [consultar los reportes y descargar reportes.txt](https://mdallagata.github.io/joey-landing/reportes.html).
 
 ## Actualizar la página
 

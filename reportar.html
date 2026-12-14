@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reportá un error · Joey the Passion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Barlow+Semi+Condensed:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f4ecdb;
+  --ink: #3a2716;
+  --soft: #6e5a44;
+  --wood: #b47a42;
+  --wood-dark: #8c5629;
+  --yellow: #f4c430;
+  --line: #d9cbb6;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.45 "Barlow Semi Condensed", system-ui, sans-serif;
+}
+.wrap { width: min(calc(100% - 32px), 680px); margin-inline: auto; }
+.top {
+  padding-block: 26px 34px;
+  background:
+    repeating-linear-gradient(45deg, transparent 0 17px, #46787847 17px 19px),
+    repeating-linear-gradient(-45deg, transparent 0 17px, #46787847 17px 19px),
+    linear-gradient(#cfe0e6, #e9e2cf 70%, var(--bg));
+}
+.sign {
+  position: relative;
+  padding: clamp(24px, 6vw, 36px);
+  background: linear-gradient(#eef0f2, #c3c7cc 55%, #d9dcdf);
+  border: 3px solid #9aa0a6;
+  border-radius: 14px;
+  box-shadow: 0 8px 0 #3a27162e;
+}
+.sign::before, .sign::after {
+  content: "";
+  position: absolute;
+  top: 9px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff, #8a9096 60%, #5d6368);
+}
+.sign::before { left: 9px; }
+.sign::after { right: 9px; }
+.brand {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 4px;
+  background: var(--yellow);
+  font-weight: 800;
+}
+h1 {
+  margin: 14px 0 0;
+  font: 400 clamp(34px, 7vw, 56px)/1 "Luckiest Guy", system-ui, sans-serif;
+  color: var(--yellow);
+  -webkit-text-stroke: 2px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 0 3px var(--ink);
+}
+main { padding-bottom: 28px; }
+.card {
+  padding: clamp(16px, 4vw, 28px);
+  background: #fffaf0;
+  border: 2px solid var(--line);
+  border-top: 6px solid var(--wood);
+  border-radius: 10px;
+}
+fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.field { display: grid; gap: 4px; min-width: 0; }
+.grid { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 359px) { .grid { grid-template-columns: 1fr; } }
+label, summary { font-weight: 800; }
+summary { cursor: pointer; padding-block: 9px; }
+details { margin-block: 14px; border-block: 1px solid var(--line); }
+details .field, details .grid { margin-bottom: 12px; }
+input, textarea, button { font: inherit; }
+input, textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid #a59177;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+}
+textarea { resize: vertical; }
+.hint { margin: 0; color: var(--soft); }
+.privacy {
+  margin: 0 0 16px;
+  padding: 8px 12px;
+  border-left: 4px solid var(--yellow);
+  background: #f7edda;
+}
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: var(--wood-dark);
+  box-shadow: 0 3px #392413;
+  color: #fff;
+  font-weight: 800;
+  cursor: pointer;
+}
+.primary { background: var(--yellow); color: var(--ink); }
+.button:disabled { opacity: .65; cursor: default; }
+:focus-visible { outline: 3px solid #235d6b; outline-offset: 2px; }
+a { color: var(--wood-dark); font-weight: 800; }
+#preview { display: block; max-width: 100%; max-height: 260px; border: 1px solid var(--line); border-radius: 6px; }
+#adjunto, #cuenta, #resultado { display: grid; gap: 8px; margin-top: 16px; }
+#estado { margin: 0; }
+#estado[data-tipo="error"], #error-captura { color: #842820; }
+#estado[data-tipo="exito"] { color: #285f39; font-weight: 800; }
+.volver { display: inline-block; margin-top: 16px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap sign">
+    <span class="brand">Joey the Passion</span>
+    <h1>Reportá un error</h1>
+  </div>
+</header>
+<main class="wrap">
+  <div class="card">
+    <p class="privacy" id="privacidad"><strong>Solo la persona responsable del proyecto lee los reportes.</strong>
+      Tapá los datos personales de la captura y sacá correos, mensajes de chat y códigos de sala del texto.</p>
+    <form id="reporte" method="post" autocomplete="off" aria-describedby="privacidad">
+      <fieldset id="campos">
+        <div class="field">
+          <label for="descripcion">Descripción (obligatoria)</label>
+          <p class="hint" id="ayuda-descripcion">Contá qué pasó y qué pasos podemos seguir para repetirlo.</p>
+          <textarea id="descripcion" rows="5" required maxlength="2500" aria-describedby="ayuda-descripcion"></textarea>
+        </div>
+        <details id="datos">
+          <summary>Datos del juego y últimas jugadas (opcionales)</summary>
+          <div class="grid">
+            <div class="field"><label for="categoria">Categoría</label><input id="categoria" maxlength="40"></div>
+            <div class="field"><label for="version">Versión</label><input id="version" maxlength="48"></div>
+            <div class="field"><label for="sistema">Sistema</label><input id="sistema" maxlength="40"></div>
+            <div class="field"><label for="modo">Modo</label><input id="modo" maxlength="40"></div>
+            <div class="field"><label for="turno">Turno</label><input id="turno" maxlength="10"></div>
+          </div>
+          <div class="field">
+            <label for="jugadas">Últimas jugadas</label>
+            <textarea id="jugadas" rows="4" maxlength="1300"></textarea>
+          </div>
+        </details>
+        <div class="field">
+          <label for="captura">Captura (opcional)</label>
+          <input id="captura" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="ayuda-captura error-captura">
+          <p class="hint" id="ayuda-captura">JPG, PNG o WebP.</p>
+          <p class="hint" id="error-captura" role="status"></p>
+          <div id="adjunto" hidden>
+            <img id="preview" alt="Vista previa de la captura que vas a enviar" hidden>
+            <div><button class="button" id="quitar" type="button">Quitar captura</button></div>
+          </div>
+        </div>
+      </fieldset>
+      <div id="cuenta">
+        <p class="hint" id="sesion" role="status">Verificando la sesión de Google…</p>
+        <div class="actions">
+          <button class="button" id="entrar" type="button" hidden>Entrá con Google</button>
+          <button class="button primary" id="enviar" type="submit" disabled>Enviar reporte</button>
+        </div>
+      </div>
+    </form>
+    <div id="resultado">
+      <p id="estado" role="status" tabindex="-1"></p>
+    </div>
+    <a class="volver" href="index.html">Volver al inicio</a>
+    <noscript><p>Activá JavaScript para usar el formulario.</p></noscript>
+  </div>
+</main>
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const form = $("reporte");
+const descripcion = $("descripcion");
+const archivo = $("captura");
+const preview = $("preview");
+const entrar = $("entrar");
+const enviar = $("enviar");
+const estado = $("estado");
+const datosJuego = ["categoria", "version", "sistema", "modo", "turno", "jugadas"];
+const MAX_CAPTURA = 300000;
+const INTERVALO = 30000;
+
+function limitar(texto, maximo) {
+  // Evita cortar un carácter Unicode por la mitad.
+  return texto.slice(0, maximo).replace(/[\uD800-\uDBFF]$/, "");
+}
+
+const parametros = new URLSearchParams(location.hash.slice(1));
+for (const nombre of datosJuego) {
+  const campo = $(nombre);
+  campo.value = limitar(parametros.get(nombre) ?? "", campo.maxLength);
+}
+$("datos").open = datosJuego.some((nombre) => $(nombre).value !== "");
+
+let captura = "";
+let seleccion = 0;
+let procesando = false;
+let usuario = null;
+let sesionLista = false;
+let iniciando = false;
+let enviando = false;
+let enviado = false;
+let iniciarSesion;
+let guardarReporte;
+
+function mostrar(mensaje, tipo = "") {
+  estado.textContent = mensaje;
+  estado.dataset.tipo = tipo;
+}
+
+function tieneGoogle(user) {
+  return user?.providerData.some(({ providerId }) => providerId === "google.com") ?? false;
+}
+
+function actualizarControles() {
+  const conectado = tieneGoogle(usuario);
+  $("campos").disabled = enviando;
+  entrar.hidden = !sesionLista || conectado;
+  entrar.disabled = iniciando || enviando;
+  enviar.disabled = !conectado || procesando || enviando || enviado;
+  enviar.textContent = enviando ? "Enviando…" : "Enviar reporte";
+  if (sesionLista) {
+    $("sesion").textContent = conectado
+      ? "Sesión de Google iniciada."
+      : "Entrá con Google para enviar el reporte.";
+  }
+}
+
+function limpiarCaptura() {
+  seleccion++;
+  captura = "";
+  procesando = false;
+  archivo.value = "";
+  preview.removeAttribute("src");
+  preview.hidden = true;
+  $("adjunto").hidden = true;
+  $("error-captura").textContent = "";
+  actualizarControles();
+}
+
+async function convertirCaptura(file) {
+  if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+    throw new Error("formato");
+  }
+  const url = URL.createObjectURL(file);
+  const imagen = new Image();
+  try {
+    imagen.src = url;
+    await imagen.decode();
+    const canvas = document.createElement("canvas");
+    const contexto = canvas.getContext("2d", { alpha: false });
+    if (!contexto || !imagen.naturalWidth || !imagen.naturalHeight) {
+      throw new Error("imagen");
+    }
+
+    // Dibujar los píxeles en un canvas nuevo descarta los metadatos del archivo.
+    const lado = Math.max(imagen.naturalWidth, imagen.naturalHeight);
+    for (const maximo of [1600, 1200, 900, 640, 480, 320]) {
+      const escala = Math.min(1, maximo / lado);
+      canvas.width = Math.max(1, Math.round(imagen.naturalWidth * escala));
+      canvas.height = Math.max(1, Math.round(imagen.naturalHeight * escala));
+      contexto.fillStyle = "#fff";
+      contexto.fillRect(0, 0, canvas.width, canvas.height);
+      contexto.drawImage(imagen, 0, 0, canvas.width, canvas.height);
+      for (const calidad of [0.85, 0.7, 0.55, 0.4]) {
+        const jpeg = canvas.toDataURL("image/jpeg", calidad);
+        if (jpeg.startsWith("data:image/jpeg;base64,") && jpeg.length <= MAX_CAPTURA) {
+          return jpeg;
+        }
+      }
+    }
+    throw new Error("compresion");
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+archivo.addEventListener("change", async () => {
+  const file = archivo.files[0];
+  limpiarCaptura();
+  if (!file) return;
+
+  const actual = seleccion;
+  procesando = true;
+  $("adjunto").hidden = false;
+  $("error-captura").textContent = "Preparando la captura…";
+  actualizarControles();
+  try {
+    const jpeg = await convertirCaptura(file);
+    if (actual !== seleccion) return;
+    captura = jpeg;
+    preview.src = jpeg;
+    preview.hidden = false;
+    $("error-captura").textContent = "";
+  } catch (error) {
+    if (actual !== seleccion) return;
+    $("adjunto").hidden = true;
+    $("error-captura").textContent = error.message === "formato"
+      ? "Elegí una imagen JPG, PNG o WebP."
+      : "No pudimos preparar la captura. Probá con otra imagen o enviá el reporte sin adjunto.";
+  } finally {
+    if (actual === seleccion) {
+      procesando = false;
+      actualizarControles();
+    }
+  }
+});
+$("quitar").addEventListener("click", () => {
+  limpiarCaptura();
+  archivo.focus();
+});
+
+entrar.addEventListener("click", async () => {
+  if (!sesionLista || iniciando || enviando || tieneGoogle(usuario)) return;
+  iniciando = true;
+  actualizarControles();
+  mostrar("Abriendo Google…");
+  try {
+    usuario = await iniciarSesion();
+    mostrar("");
+  } catch (error) {
+    const mensajes = {
+      "auth/popup-blocked": "El navegador bloqueó la ventana de Google. Habilitá las ventanas emergentes y volvé a intentar.",
+      "auth/popup-closed-by-user": "Se cerró la ventana de Google. Tocá «Entrá con Google» para volver a intentar.",
+      "auth/network-request-failed": "Revisá tu conexión y volvé a intentar.",
+      "auth/unauthorized-domain": "El acceso con Google todavía no está habilitado para este sitio."
+    };
+    mostrar(mensajes[error.code] ?? "No pudimos iniciar sesión con Google. Volvé a intentar.", "error");
+  } finally {
+    iniciando = false;
+    actualizarControles();
+  }
+});
+
+descripcion.addEventListener("input", () => descripcion.setCustomValidity(""));
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (enviando || enviado || procesando || !tieneGoogle(usuario)) return;
+  const texto = descripcion.value.trim();
+  if (!texto || texto.length > descripcion.maxLength) {
+    descripcion.setCustomValidity(texto
+      ? "La descripción puede tener hasta 2500 caracteres."
+      : "Escribí una descripción del error.");
+    descripcion.reportValidity();
+    return;
+  }
+
+  const uid = usuario.uid;
+  const reporte = { uid, descripcion: texto, captura };
+  for (const nombre of datosJuego) {
+    const campo = $(nombre);
+    reporte[nombre] = limitar(campo.value.trim(), campo.maxLength);
+  }
+
+  enviando = true;
+  actualizarControles();
+  mostrar("Enviando el reporte…");
+  try {
+    await guardarReporte(reporte);
+    enviado = true;
+    limpiarCaptura();
+    form.reset();
+    form.hidden = true;
+    $("privacidad").hidden = true;
+    mostrar("¡Reporte enviado! Gracias por avisar.", "exito");
+    estado.focus();
+  } catch (error) {
+    const mensajes = {
+      "permission-denied": "El servidor rechazó el envío. Si enviaste otro reporte hace poco, esperá 30 segundos y probá de nuevo.",
+      unavailable: "No pudimos conectar con el servidor. Revisá tu conexión y volvé a intentar.",
+      unauthenticated: "Se venció la sesión. Volvé a entrar con Google."
+    };
+    mostrar(error.espera
+      ? `Esperá ${error.espera} s antes de enviar otro reporte.`
+      : (mensajes[error.code] ?? "No pudimos enviar el reporte. Volvé a intentar."), "error");
+  } finally {
+    enviando = false;
+    actualizarControles();
+  }
+});
+
+async function conectarFirebase() {
+  const [{ initializeApp }, authSDK, firestore] = await Promise.all([
+    import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
+    import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js"),
+    import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-lite.js")
+  ]);
+  const app = initializeApp({
+    apiKey: "AIzaSyAwSVhkT92DrIk0X23z0FCucHl7BV6v-ZY",
+    authDomain: "joey-port.firebaseapp.com",
+    projectId: "joey-port",
+    storageBucket: "joey-port.firebasestorage.app",
+    messagingSenderId: "941551149129",
+    appId: "1:941551149129:web:51e39ec5936824f05f1f98"
+  });
+  const { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup } = authSDK;
+  const { getFirestore, collection, doc, getDoc, writeBatch, serverTimestamp } = firestore;
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  iniciarSesion = async () => (await signInWithPopup(auth, new GoogleAuthProvider().setCustomParameters({prompt:"select_account"}))).user;
+  guardarReporte = async (reporte) => {
+    const limite = doc(db, "limitesReportes", reporte.uid);
+    const anterior = await getDoc(limite);
+    const fechaAnterior = anterior.data()?.fecha;
+    const espera = fechaAnterior ? INTERVALO - (Date.now() - fechaAnterior.toMillis()) : 0;
+    if (espera > 0) throw Object.assign(new Error("limite"), { espera: Math.ceil(espera / 1000) });
+
+    // Las reglas de Firestore deben comprobar el intervalo con request.time para envíos simultáneos.
+    const batch = writeBatch(db);
+    batch.set(doc(collection(db, "reportes")), { ...reporte, fecha: serverTimestamp() });
+    batch.set(limite, { fecha: serverTimestamp() });
+    await batch.commit();
+  };
+
+  onAuthStateChanged(auth, (user) => {
+    usuario = user;
+    sesionLista = true;
+    actualizarControles();
+  });
+}
+
+conectarFirebase().catch(() => {
+  $("sesion").textContent = "No pudimos cargar Firebase.";
+  mostrar("Revisá tu conexión y recargá la página para volver a intentar.", "error");
+});
+</script>
+</body>
+</html>

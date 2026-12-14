@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Joey · Reportes privados</title>
+<style>body{max-width:820px;margin:auto;padding:24px;font:18px/1.45 system-ui;background:#f4ecdb;color:#362217}button,a{color:#583018;font-weight:700}button{border:1px solid #82561d;border-radius:8px;background:#f7c753;padding:12px;margin:3px;cursor:pointer}article{background:white;padding:16px;margin:16px 0;border-radius:12px}img{max-width:100%;max-height:65vh}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}h1{line-height:1.1}</style>
+<a href="index.html">← Volver al sitio</a>
+<h1>Reportes de Joey</h1>
+<p>Acceso exclusivo del responsable del proyecto. El TXT reúne los mensajes y los datos del duelo. Las imágenes se consultan por separado.</p>
+<button id="login">Entrar con Google</button><button id="logout" hidden>Salir</button>
+<button id="reload" hidden>Actualizar</button><button id="save" hidden>Descargar reportes.txt</button>
+<p id="status" role="status">Comprobando acceso…</p><main></main>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,signInWithPopup,GoogleAuthProvider,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,query,collection,orderBy,getDocs,limit,startAfter} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-lite.js";
+const app = initializeApp({
+    apiKey: "AIzaSyAwSVhkT92DrIk0X23z0FCucHl7BV6v-ZY",
+    authDomain: "joey-port.firebaseapp.com",
+    projectId: "joey-port",
+    storageBucket: "joey-port.firebasestorage.app",
+    messagingSenderId: "941551149129",
+    appId: "1:941551149129:web:51e39ec5936824f05f1f98"
+  });
+
+const $=id=>document.getElementById(id), auth=getAuth(app), db=getFirestore(app), main=document.querySelector('main');
+let reports=[],generation=0;
+function log(id,r){
+ return [r.fecha.toDate().toISOString()+' · '+id, [r.categoria,r.sistema,r.version,r.modo,r.turno?'Turno '+r.turno:''].filter(Boolean).join(' · '),r.descripcion,r.jugadas, r.captura?'Captura adjunta · ver en el panel privado':''].filter(Boolean).join('\n');
+}
+async function load(user){
+ const g=++generation;
+ main.replaceChildren(); reports=[]; $('save').hidden=$('reload').hidden=true;
+ $('login').hidden=!!user; $('logout').hidden=!user;
+ $('status').textContent=user?'Cargando…':'Iniciá sesión para consultar el registro.';
+ if(!user)return;
+ try {
+  let last;
+  do{
+   const constraints=[orderBy('fecha','desc'),limit(30)];
+   if(last)constraints.push(startAfter(last));
+   const page=await getDocs(query(collection(db,'reportes'),...constraints));
+   if(g!==generation)return;
+   for(const item of page.docs){
+    const r=item.data(),entry=log(item.id,r);
+    reports.push(entry);
+    const card=document.createElement('article'),pre=document.createElement('pre');
+    pre.textContent=entry;card.append(pre);
+    if(/^data:image\/jpeg;base64,/.test(r.captura)){
+     const more=document.createElement('details'),title=document.createElement('summary'),img=document.createElement('img');
+     title.textContent='Ver captura';img.alt='Captura del reporte';img.loading='lazy';img.src=r.captura;
+     more.append(title,img);card.append(more);
+    }
+    main.append(card);
+   }
+   last=page.size===30?page.docs.at(-1):null;
+  }while(last);
+  $('status').textContent=reports.length+' reportes'; $('save').hidden=$('reload').hidden=false;
+ }catch(e){if(g!==generation)return; $('status').textContent=e.code==='permission-denied'?'Esta cuenta no tiene acceso. Salí para elegir otra.':'No se pudo leer el registro. Volvé a intentar.'; $('reload').hidden=false}
+}
+$('login').onclick=async()=>{try{const provider=new GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});await signInWithPopup(auth,provider)}catch{$('status').textContent='No se completó el ingreso.'}};
+$('reload').onclick=()=>load(auth.currentUser);
+$('logout').onclick=()=>signOut(auth);
+$('save').onclick=()=>{
+ const a=document.createElement('a');a.download='reportes.txt';
+ a.href=URL.createObjectURL(new Blob(['Joey · Reportes privados\n\n'+reports.join('\n\n--------------------\n\n')],{type:'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+onAuthStateChanged(auth,load);
+</script></html>
