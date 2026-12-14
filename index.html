@@ -54,7 +54,7 @@ h1,h2,.mk{font-family:"Luckiest Guy",cursive;font-weight:400;line-height:1.05;le
     <span class="tag">Proyecto de fans · no oficial</span><span class="live" id="live"><i></i><span id="liveT"></span></span>
     <h1>Joey the Passion <span>en Android, Mac y Windows</span></h1>
     <p>Volvé a los duelos de 2004 contra Joey o desafiá a un amigo por código. En el celular podés jugar en vertical y arrastrar las cartas. Con Google, tu partida te acompaña en los tres dispositivos.</p>
-    <nav><a href="#descargas">Descargar la beta ↓</a><a href="#estado">Estado del online</a><a href="#historial">Bitácora</a></nav>
+    <nav><a href="#descargas">Descargar la beta ↓</a><a href="#estado">Errores conocidos</a><a href="#historial">Bitácora</a></nav>
     <div class="score">
       <div class="box"><div class="lbl">Avance estimado al 9 de diciembre</div><div class="num" id="pct">0%</div><div class="bar"><i id="pctbar"></i></div>
         <div class="note muted">Última medición ponderada de las cinco fases. Las novedades posteriores figuran en la bitácora.</div></div>
@@ -90,9 +90,15 @@ a{color:var(--wood2);font-weight:800}
 <a class="download" href="https://github.com/mdallagata/joey-releases/raw/main/mac/app/Joey.zip">Descargar para Mac ↓</a></article>
 </div>
 <p>El juego busca actualizaciones al abrirse. En estas versiones, iniciá sesión con Google para guardar en la nube o jugar online.</p>
-<aside class="box" id="estado"><strong>Error conocido en los duelos online</strong>
+<aside class="box" id="estado"><h2>Errores conocidos y diferencias con el original</h2>
+<p><strong>Duelos online</strong></p>
 <p>Si usan mazos distintos, el rival puede ver otra carta al jugar. La corrección está en desarrollo y todavía no está en las descargas.</p>
-<p>Si te pasa, anotá qué carta jugaste y cuál apareció. Incluí una captura y la versión que figura en la pantalla de título. <a href="https://github.com/mdallagata/joey-releases">Ver cómo reportar errores</a>.</p></aside>
+<p><strong>Reglas y efectos de cartas</strong></p>
+<p>Hay reportes de combates que se cancelan cuando una carta boca abajo devuelve al atacante a la mano o al mazo. Hay que verificar el orden del daño, la destrucción y el efecto de volteo en casos como Penguin Soldier y Morphing Jar #2.</p>
+<p><strong>Animaciones</strong></p>
+<p>Todavía faltan secuencias y ajustes de ritmo para que los duelos se vean como en el juego de PC. Entre las que queremos comparar están el barajado, las fusiones y los lanzamientos de moneda y dado.</p>
+<p><strong>Cómo reportar un problema</strong></p>
+<p>Contanos qué cartas había en juego, qué hiciste, qué esperabas y qué ocurrió. Incluí una captura y la versión que figura en la pantalla de título. <a href="https://github.com/mdallagata/joey-releases">Ver cómo reportar errores</a>.</p></aside>
 </div></section>
 
 <style>
@@ -171,6 +177,7 @@ footer{font-size:14px;background:var(--wood2);color:#f4e6cf}
 const P = {
   updated: "14 de diciembre de 2026",
   tareas: [
+    {t:"Lógica de batalla", d:"Verificar el daño y la destrucción cuando se voltea un defensor que devuelve al atacante.", p:0},
     {t:"Sincronizar los dos mazos", d:"Probar la misma jugada desde dos equipos, con cartas y fusiones distintas.", p:0},
     {t:"Verificar el acceso con Google", d:"Probar el inicio obligatorio y la recuperación de partidas antes de publicar.", p:0},
     {t:"Detalles visuales finos", d:"Tipografía del juego, sombra del mazo, listas de cartas y textos oficiales en los mensajes", p:5},
@@ -189,7 +196,7 @@ const P = {
   ],
   fases: [
     {t:"1 · Entender el juego", d:"Listo: arranque, menús, duelo, turnos, efectos de cartas, guardado, niveles de Joey, premios, interfaz del duelo y cómo piensa Joey", p:100, w:0.5},
-    {t:"2 · Reescribir el juego", d:"Listo: duelo completo, todas las cartas del set de Joey, niveles de Joey, premios, armado de mazo, lista de cartas y cuenta en la nube. Listo también: interfaz, animaciones e IA de Joey como el original. Falta: detalles finos, opciones del original y sonido", p:80, w:5.5},
+    {t:"2 · Reescribir el juego", d:"Listo: duelo completo, todas las cartas del set de Joey, niveles de Joey, premios, armado de mazo, lista de cartas y cuenta en la nube. La interfaz, las animaciones y la IA todavía tienen diferencias con el original. Faltan pruebas de reglas y efectos", p:80, w:5.5},
     {t:"3 · Que corra en cualquier lado", d:"Listo: corre sin Windows ni DirectX, en Android y en PC con el mismo código. Mac y Windows publicados y actualizándose solos", p:100, w:1},
     {t:"4 · Calidad de vida", d:"Listo: launcher, 60 FPS, sin logos, vibración. Listo: launcher de celular, 60 FPS, speedy, sin logos, vibración, cuenta en la nube. Falta: launcher de PC, pantalla ancha, alta resolución", p:55, w:0.7},
     {t:"5 · Android", d:"Listo: APK con controles táctiles, actualización automática y primer modo vertical. Listo también: vertical en todo, jugar arrastrando, brillos, carta ampliada y botones grandes. Falta: sonido", p:90, w:0.7}
@@ -203,7 +210,7 @@ const P = {
     {v:"443", d:"cartas con efecto propio, manejadas por 482 funciones que se agrupan en unas 60 familias"}
   ],
   log: [
-    {at:"14 dic", t:"Detectamos la causa de las cartas distintas en el online. Estamos preparando la corrección y el acceso obligatorio con Google. Todavía no hay una nueva descarga."},
+    {at:"14 dic", t:"Siguen pendientes diferencias de lógica en los duelos y animaciones del original. Detectamos la causa de las cartas distintas en el online. Estamos preparando la corrección y el acceso obligatorio con Google. Todavía no hay una nueva descarga."},
     {at:"11 dic", t:"Android 0.35, Mac 31 y Windows 25. El mazo que editás en campaña también se usa en el online."},
     {at:"10 dic", t:"Torneo al mejor de tres, rango del duelista, repetición del último duelo y juego en red local. Mejoras en la interfaz táctil y el chat."},
     {at:"9 dic", t:"Llegaron el launcher de escritorio, la alta resolución y las opciones de pantalla ancha. En el online sumamos amigos, invitaciones, rankings y partida rápida."},
@@ -255,8 +262,8 @@ const pct = Math.round(P.fases.reduce((a,f)=>a+f.w*f.p/100,0)/total*100);
 $('pct').textContent = pct + '%';
 $('upd').textContent = 'Actualizado el ' + P.updated;
 $('liveT').textContent = 'Beta cerrada';
-$('nowT').textContent = 'Duelos online y cuentas';
-$('nowS').textContent = 'Estamos corrigiendo la diferencia de cartas entre jugadores. También preparamos el acceso obligatorio con Google para la próxima versión.';
+$('nowT').textContent = 'Reglas, animaciones y online';
+$('nowS').textContent = 'Quedan efectos de cartas por revisar y animaciones por completar. También estamos corrigiendo las cartas distintas en el online y preparando el acceso obligatorio con Google.';
 $('cards').innerHTML = P.hitos.map((h,i)=>{
   const k = h.p>=100 ? 'done' : h.p>0 ? 'now' : 'todo';
   const stx = k==='done' ? '✓ Listo' : k==='now' ? 'En curso · '+h.p+'%' : 'Pendiente';
