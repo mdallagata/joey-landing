@@ -82,14 +82,14 @@ a{color:var(--wood2);font-weight:800}
 <h2>Instalá la beta cerrada</h2>
 <p>Necesitás tu propia copia del juego de PC. Buscá <strong>data.dat</strong> en la carpeta del original. Si querés las voces, copiá también <strong>Voice.dat</strong>. Las descargas no incluyen esos archivos.</p>
 <div class="platforms">
-<article class="box"><h3 class="mk">Android · 0.64</h3><ol><li>Instalá el APK en el celular.</li><li>Pasá los archivos del juego al teléfono.</li><li>En el launcher, tocá «Elegir archivos» e importá <strong>data.dat</strong>. Podés importar <strong>Voice.dat</strong> y <strong>hd.dat</strong> en el mismo paso.</li></ol>
+<article class="box"><h3 class="mk">Android · 0.71</h3><ol><li>Instalá el APK en el celular.</li><li>Pasá los archivos del juego al teléfono.</li><li>En el launcher, tocá «Elegir archivos» e importá <strong>data.dat</strong>. Podés importar <strong>Voice.dat</strong> y <strong>hd.dat</strong> en el mismo paso.</li></ol>
 <a class="download" href="https://github.com/mdallagata/joey-releases/raw/main/joey.apk">Descargar APK ↓</a></article>
-<article class="box"><h3 class="mk">Windows · 54</h3><ol><li>Descomprimí el ZIP.</li><li>Copiá los archivos del juego a la carpeta <strong>datos</strong>.</li><li>Abrí <strong>joey.exe</strong> con doble clic desde la carpeta descomprimida. La versión del paquete figura en <strong>version.txt</strong>.</li></ol>
+<article class="box"><h3 class="mk">Windows · 60</h3><ol><li>Descomprimí el ZIP.</li><li>Copiá los archivos del juego a la carpeta <strong>datos</strong>.</li><li>Abrí <strong>joey.exe</strong> con doble clic desde la carpeta descomprimida. La versión del paquete figura en <strong>version.txt</strong>.</li></ol>
 <a class="download" href="https://github.com/mdallagata/joey-releases/raw/main/windows/joey_windows.zip">Descargar para Windows ↓</a></article>
-<article class="box"><h3 class="mk">Mac · Joey.app 39</h3><ol><li>Descomprimí el ZIP.</li><li>Mové <strong>Joey.app</strong> a Aplicaciones.</li><li>Al abrirla por primera vez, elegí <strong>data.dat</strong>.</li></ol>
+<article class="box"><h3 class="mk">Mac · Joey.app 40</h3><ol><li>Descomprimí el ZIP.</li><li>Mové <strong>Joey.app</strong> a Aplicaciones.</li><li>Al abrirla por primera vez, elegí <strong>data.dat</strong>.</li></ol>
 <a class="download" href="https://github.com/mdallagata/joey-releases/raw/main/mac/app/Joey.zip">Descargar para Mac ↓</a></article>
 </div>
-<p>El juego busca actualizaciones al abrirse. Para entrar necesitás conexión y una cuenta de Google. Usá la misma cuenta de tu partida. En Mac también está disponible el <a href="https://github.com/mdallagata/joey-releases/raw/main/mac/joey_mac.zip">paquete 60 para compilar</a>.</p>
+<p>El juego busca actualizaciones al abrirse. Para entrar necesitás conexión y una cuenta de Google. Usá la misma cuenta de tu partida. En Mac también está disponible el <a href="https://github.com/mdallagata/joey-releases/raw/main/mac/joey_mac.zip">paquete 66 para compilar</a>.</p>
 <aside class="box" id="estado"><h2>Errores conocidos y diferencias con el original</h2>
 <p><strong>Duelos online</strong></p>
 <p>Ambos jugadores deben actualizar y crear una sala nueva. La beta guarda los dos mazos por separado para que ambos vean la misma carta. Las partidas antiguas sin mazos guardados no se pueden retomar. Si volvés a ver una diferencia, reportala desde el menú del duelo.</p>
@@ -214,6 +214,7 @@ const P = {
     {v:"443", d:"cartas con efecto propio, manejadas por 482 funciones que se agrupan en unas 60 familias"}
   ],
   log: [
+    {at:"15 dic", t:"Android 0.71, Windows 60, Joey.app 40 y paquete Mac 66. El online ya lee los mazos antiguos con fusiones vacías. El historial muestra rival, fecha y resultado. Tocá un jugador para ver su ELO y tus partidas con él. En Mi perfil podés elegir una foto."},
     {at:"15 dic", t:"Android 0.64, Windows 54, Joey.app 39 y paquete Mac 60. Las ventanas de invocación y Trap Hole siguen a la carta correcta, incluso si otra copia ocupa la misma zona. Los eventos simultáneos de un tablero lleno se procesan juntos."},
     {at:"15 dic", t:"Android 0.63, Windows 53, Joey.app 38 y paquete Mac 59. Mejoras de batalla y cadenas. Seven Tools responde a una trampa pagando 1000 LP, y el daño se cancela si el atacante o el objetivo original fue reemplazado."},
     {at:"15 dic", t:"Android 0.62, Windows 52, Joey.app 37 y paquete Mac 58. La ventana de respuesta muestra todas las opciones que ofrece el motor, con páginas cuando hay más de cinco."},
