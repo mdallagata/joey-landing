@@ -82,14 +82,14 @@ a{color:var(--wood2);font-weight:800}
 <h2>Instalá la beta cerrada</h2>
 <p>Necesitás tu propia copia del juego de PC. Buscá <strong>data.dat</strong> en la carpeta del original. Si querés las voces, copiá también <strong>Voice.dat</strong>. Las descargas no incluyen esos archivos.</p>
 <div class="platforms">
-<article class="box"><h3 class="mk">Android · 0.56</h3><ol><li>Instalá el APK en el celular.</li><li>Pasá los archivos del juego al teléfono.</li><li>Tocá «Elegir archivos del juego» e importalos desde la pantalla de inicio.</li></ol>
+<article class="box"><h3 class="mk">Android · 0.57</h3><ol><li>Instalá el APK en el celular.</li><li>Pasá los archivos del juego al teléfono.</li><li>Tocá «Elegir archivos del juego» e importalos desde la pantalla de inicio.</li></ol>
 <a class="download" href="https://github.com/mdallagata/joey-releases/raw/main/joey.apk">Descargar APK ↓</a></article>
-<article class="box"><h3 class="mk">Windows · 46</h3><ol><li>Descomprimí el ZIP.</li><li>Copiá los archivos del juego a la carpeta <strong>datos</strong>.</li><li>Abrí <strong>jugar.bat</strong> con doble clic.</li></ol>
+<article class="box"><h3 class="mk">Windows · 47</h3><ol><li>Descomprimí el ZIP.</li><li>Copiá los archivos del juego a la carpeta <strong>datos</strong>.</li><li>Abrí <strong>jugar.bat</strong> con doble clic.</li></ol>
 <a class="download" href="https://github.com/mdallagata/joey-releases/raw/main/windows/joey_windows.zip">Descargar para Windows ↓</a></article>
-<article class="box"><h3 class="mk">Mac · Joey.app 31</h3><ol><li>Descomprimí el ZIP.</li><li>Mové <strong>Joey.app</strong> a Aplicaciones.</li><li>Al abrirla por primera vez, elegí <strong>data.dat</strong>.</li></ol>
+<article class="box"><h3 class="mk">Mac · Joey.app 32</h3><ol><li>Descomprimí el ZIP.</li><li>Mové <strong>Joey.app</strong> a Aplicaciones.</li><li>Al abrirla por primera vez, elegí <strong>data.dat</strong>.</li></ol>
 <a class="download" href="https://github.com/mdallagata/joey-releases/raw/main/mac/app/Joey.zip">Descargar para Mac ↓</a></article>
 </div>
-<p>El juego busca actualizaciones al abrirse. Para entrar necesitás conexión y una cuenta de Google. Usá la misma cuenta de tu partida. En Mac también está disponible el <a href="https://github.com/mdallagata/joey-releases/raw/main/mac/joey_mac.zip">paquete 52 para compilar</a>.</p>
+<p>El juego busca actualizaciones al abrirse. Para entrar necesitás conexión y una cuenta de Google. Usá la misma cuenta de tu partida. En Mac también está disponible el <a href="https://github.com/mdallagata/joey-releases/raw/main/mac/joey_mac.zip">paquete 53 para compilar</a>.</p>
 <aside class="box" id="estado"><h2>Errores conocidos y diferencias con el original</h2>
 <p><strong>Duelos online</strong></p>
 <p>Ambos jugadores deben actualizar y crear una sala nueva. La beta guarda los dos mazos por separado para que ambos vean la misma carta. Las partidas antiguas sin mazos guardados no se pueden retomar. Si volvés a ver una diferencia, reportala desde el menú del duelo.</p>
@@ -214,6 +214,7 @@ const P = {
     {v:"443", d:"cartas con efecto propio, manejadas por 482 funciones que se agrupan en unas 60 familias"}
   ],
   log: [
+    {at:"15 dic", t:"Android 0.57, Windows 47, Joey.app 32 y paquete Mac 53. Los Toon clásicos esperan un turno para atacar, pagan 500 LP al declarar el ataque y respetan los objetivos Toon."},
     {at:"15 dic", t:"Android 0.56, Windows 46, Joey.app 31 y paquete Mac 52. Los cuatro Toon clásicos requieren Mundo Toon propio boca arriba y sus tributos para invocarse desde la mano. Para jugar online, ambos deben actualizar y abrir una sala nueva."},
     {at:"14 dic", t:"Android 0.55, Windows 45, Joey.app 30 y paquete Mac 51. Corregimos el cierre al abrir la app en Android 0.54. El launcher vuelve a abrir y muestra el estado de data.dat, Voice.dat y hd.dat."},
     {at:"14 dic", t:"Android 0.54, Windows 44, Joey.app 29 y paquete Mac 50. El launcher de Android ahora indica si encontró data.dat, Voice.dat y hd.dat. Conserva el archivo anterior si la nueva importación está vacía."},
