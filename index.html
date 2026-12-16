@@ -82,14 +82,14 @@ a{color:var(--wood2);font-weight:800}
 <h2>Instalá la beta cerrada</h2>
 <p>Necesitás tu propia copia del juego de PC. Buscá <strong>data.dat</strong> en la carpeta del original. Si querés las voces, copiá también <strong>Voice.dat</strong>. Las descargas no incluyen esos archivos.</p>
 <div class="platforms">
-<article class="box"><h3 class="mk">Android · 0.90</h3><ol><li>Instalá el APK en el celular.</li><li>Pasá los archivos del juego al teléfono.</li><li>En el launcher, tocá «Elegir archivos» e importá <strong>data.dat</strong>. Podés importar <strong>Voice.dat</strong> y <strong>hd.dat</strong> en el mismo paso.</li></ol>
-<a class="download" href="https://raw.githubusercontent.com/mdallagata/joey-releases/fbb4ee56da64e7b594c10b157e3ec6cd9b2babef/joey.apk">Descargar APK ↓</a></article>
-<article class="box"><h3 class="mk">Windows · 79</h3><ol><li>Descomprimí el ZIP.</li><li>Abrí <strong>joey.exe</strong> con doble clic.</li><li>En el launcher, tocá «Elegir archivos» para importar <strong>data.dat</strong> y, si los tenés, <strong>Voice.dat</strong> y <strong>hd.dat</strong>.</li></ol>
-<a class="download" href="https://raw.githubusercontent.com/mdallagata/joey-releases/fbb4ee56da64e7b594c10b157e3ec6cd9b2babef/windows/joey_windows.zip">Descargar para Windows ↓</a></article>
-<article class="box"><h3 class="mk">Mac · Joey.app 47</h3><ol><li>Descomprimí el ZIP.</li><li>Mové <strong>Joey.app</strong> a Aplicaciones.</li><li>En el launcher, tocá «Elegir archivos» para importar <strong>data.dat</strong> y los archivos opcionales.</li></ol>
-<a class="download" href="https://raw.githubusercontent.com/mdallagata/joey-releases/fbb4ee56da64e7b594c10b157e3ec6cd9b2babef/mac/app/Joey.zip">Descargar para Mac ↓</a></article>
+<article class="box"><h3 class="mk">Android · 0.94</h3><ol><li>Instalá el APK en el celular.</li><li>Pasá los archivos del juego al teléfono.</li><li>En el launcher, tocá «Elegir archivos» e importá <strong>data.dat</strong>. Podés importar <strong>Voice.dat</strong> y <strong>hd.dat</strong> en el mismo paso.</li></ol>
+<a class="download" href="https://raw.githubusercontent.com/mdallagata/joey-releases/6e8e248aa094fd3bd3382de43b251f16e8605b6b/joey.apk">Descargar APK ↓</a></article>
+<article class="box"><h3 class="mk">Windows · 83</h3><ol><li>Descomprimí el ZIP.</li><li>Abrí <strong>joey.exe</strong> con doble clic.</li><li>En el launcher, tocá «Elegir archivos» para importar <strong>data.dat</strong> y, si los tenés, <strong>Voice.dat</strong> y <strong>hd.dat</strong>.</li></ol>
+<a class="download" href="https://raw.githubusercontent.com/mdallagata/joey-releases/6e8e248aa094fd3bd3382de43b251f16e8605b6b/windows/joey_windows.zip">Descargar para Windows ↓</a></article>
+<article class="box"><h3 class="mk">Mac · Joey.app 49</h3><ol><li>Descomprimí el ZIP.</li><li>Mové <strong>Joey.app</strong> a Aplicaciones.</li><li>En el launcher, tocá «Elegir archivos» para importar <strong>data.dat</strong> y los archivos opcionales.</li></ol>
+<a class="download" href="https://raw.githubusercontent.com/mdallagata/joey-releases/6e8e248aa094fd3bd3382de43b251f16e8605b6b/mac/app/Joey.zip">Descargar para Mac ↓</a></article>
 </div>
-<p>El juego busca actualizaciones al abrirse. Para entrar necesitás conexión y una cuenta de Google. Usá la misma cuenta de tu partida. En Mac también está disponible el <a href="https://raw.githubusercontent.com/mdallagata/joey-releases/fbb4ee56da64e7b594c10b157e3ec6cd9b2babef/mac/joey_mac.zip">paquete 85 para compilar</a>.</p>
+<p>El juego busca actualizaciones al abrirse. Para entrar necesitás conexión y una cuenta de Google. Usá la misma cuenta de tu partida. En Mac también está disponible el <a href="https://raw.githubusercontent.com/mdallagata/joey-releases/6e8e248aa094fd3bd3382de43b251f16e8605b6b/mac/joey_mac.zip">paquete 89 para compilar</a>.</p>
 <aside class="box" id="estado"><h2>Errores conocidos y diferencias con el original</h2>
 <p><strong>Duelos online</strong></p>
 <p>Ambos jugadores deben actualizar y crear una sala nueva. La beta guarda los dos mazos por separado para que ambos vean la misma carta. Las partidas antiguas sin mazos guardados no se pueden retomar. Si volvés a ver una diferencia, reportala desde el menú del duelo.</p>
@@ -214,6 +214,7 @@ const P = {
     {v:"443", d:"cartas con efecto propio, manejadas por 482 funciones que se agrupan en unas 60 familias"}
   ],
   log: [
+    {at:"16 dic", t:"Android 0.94, Windows 83, Joey.app 49 y paquete Mac 89. En Jugadores aparece tu propio perfil y las victorias de campaña. Durante el duelo, la foto del rival y los globos de chat se ven arriba a la derecha."},
     {at:"16 dic", t:"Android 0.90, Windows 79, Joey.app 47 y paquete Mac 85. El launcher de escritorio muestra qué archivos encontró e importa los que elegís. El online actualiza el estado de amigos y las invitaciones al volver a la app. Sincronizamos el sonido del robo y la llegada de cartas al cementerio."},
     {at:"15 dic", t:"Android 0.71, Windows 60, Joey.app 40 y paquete Mac 66. El online ya lee los mazos antiguos con fusiones vacías. El historial muestra rival, fecha y resultado. Tocá un jugador para ver su ELO y tus partidas con él. En Mi perfil podés elegir una foto."},
     {at:"15 dic", t:"Android 0.64, Windows 54, Joey.app 39 y paquete Mac 60. Las ventanas de invocación y Trap Hole siguen a la carta correcta, incluso si otra copia ocupa la misma zona. Los eventos simultáneos de un tablero lleno se procesan juntos."},
@@ -292,7 +293,7 @@ $('pct').textContent = pct + '%';
 $('upd').textContent = 'Actualizado el ' + P.updated;
 $('liveT').textContent = 'Beta cerrada';
 $('nowT').textContent = 'Reglas, animaciones y online';
-$('nowS').textContent = 'La versión actual incluye el nuevo launcher de escritorio y ajustes en las animaciones del duelo. Siguen pendientes las pruebas online entre dispositivos y la comparación con partidas del original.';
+$('nowS').textContent = 'La versión actual incluye retratos y globos de chat durante el duelo. En Jugadores se ven las victorias de campaña. Siguen pendientes las pruebas online entre dispositivos y la comparación con partidas del original.';
 $('cards').innerHTML = P.hitos.map((h,i)=>{
   const k = h.p>=100 ? 'done' : h.p>0 ? 'now' : 'todo';
   const stx = k==='done' ? '✓ Listo' : k==='now' ? 'En curso · '+h.p+'%' : 'Pendiente';
