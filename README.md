@@ -6,6 +6,8 @@ Este repositorio contiene la página pública de la beta cerrada de *Yu-Gi-Oh! P
 
 ## Probar la beta
 
+[Jugar un duelo de prueba en el navegador](https://mdallagata.github.io/joey-landing/jugar/)
+
 [Android · APK](https://github.com/mdallagata/joey-releases/raw/main/joey.apk) · [Windows · ZIP](https://github.com/mdallagata/joey-releases/raw/main/windows/joey_windows.zip) · [Mac · Joey.app](https://github.com/mdallagata/joey-releases/raw/main/mac/app/Joey.zip)
 
 Necesitás tu propia copia del juego de PC. De ahí obtenés `data.dat` (obligatorio) y `Voice.dat` (opcional, para las voces). Los paquetes no incluyen esos archivos. Al iniciar necesitás conexión a internet y una cuenta de Google.
