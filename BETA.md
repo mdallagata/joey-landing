@@ -15,7 +15,7 @@ Tu propia copia del juego original. Buscá `data.dat`, que es obligatorio, y `Vo
 - 📱 **Android.** [Bajá el APK](https://github.com/mdallagata/joey-releases/raw/main/joey.apk), instalalo y tocá **Elegir archivos** en el launcher para importar `data.dat`.
 - 💻 **Windows.** [Bajá el ZIP](https://github.com/mdallagata/joey-releases/raw/main/windows/joey_windows.zip), descomprimilo y abrí `joey.exe`. Importá los archivos desde el launcher. Si ya lo tenés instalado, cerrá el juego y volvé a abrirlo desde la carpeta donde lo instalaste para que busque actualizaciones.
 - 🍏 **Mac.** [Bajá Joey.app](https://github.com/mdallagata/joey-releases/raw/main/mac/app/Joey.zip), descomprimila y movela a **Aplicaciones**. El launcher te va a pedir `data.dat` al abrir.
-- 🌐 **iPhone y navegador.** [Abrí Joey web](https://mdallagata.github.io/joey-landing/jugar/), elegí `data.dat` y tocá **Jugar duelo de prueba**. Podés girar el celular durante el duelo para probar las dos vistas. Si aparece **Recordar archivos**, el navegador puede conservar una copia para la próxima visita.
+- 🌐 **iPhone y navegador.** [Abrí Joey web](https://mdallagata.github.io/joey-landing/jugar/), elegí `data.dat`, entrá con Google y tocá **Jugar campaña**. Usá la misma cuenta que en las apps para recuperar tu progreso. Podés girar el celular durante el duelo y usar **Recordar archivos** si el navegador ofrece esa opción.
 
 En Android, Windows y Mac, usá la misma cuenta de Google para recuperar tu progreso. Para jugar online, configurá también tu nickname y tu foto.
 
