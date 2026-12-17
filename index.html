@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Joey the Passion · Beta, descargas y progreso</title>
-<meta name="description" content="Port de fans para Android, Mac y Windows. Instalación de la beta, estado del proyecto y bitácora.">
+<meta name="description" content="Probá la beta de Joey en Android, Windows, Mac o desde el navegador. Descargas, reportes y novedades.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Barlow+Semi+Condensed:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -33,34 +33,28 @@ h1,h2,.mk{font-family:"Luckiest Guy",cursive;font-weight:400;line-height:1.05;le
 .sign::before{top:10px;left:10px}.sign::after{top:10px;right:10px}.sign .b1{bottom:10px;left:10px}.sign .b2{bottom:10px;right:10px}
 .tag{display:inline-block;background:var(--yel);color:var(--ink);font-weight:800;font-size:14px;padding:3px 10px;border-radius:4px}
 .top h1{font-size:clamp(34px,6vw,62px);color:var(--yel);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:0 4px 0 var(--ink);margin-top:14px}
-.top h1 span{color:#fff}
+.top .secondary{margin-top:18px}
 .top p{margin:14px 0 0;max-width:60ch;color:var(--ink)}
 .live{display:inline-flex;align-items:center;gap:8px;margin-left:8px;font-weight:800;font-size:15px;padding:4px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);max-width:100%;vertical-align:middle}
 .live i{flex:none;width:10px;height:10px;border-radius:50%;background:#a79a8a}
 .live.on{color:var(--ok)}.live.on i{background:#3ddc84;animation:pulse 1.6s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(61,220,132,.6)}100%{box-shadow:0 0 0 10px rgba(61,220,132,0)}}
-.score{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
 .box{background:#fffaf0;border:2px solid var(--line);border-radius:10px;padding:14px 18px}
-.box .lbl{font-size:15px;font-weight:600;color:var(--soft)}
-.box .num{font-family:"Luckiest Guy";font-size:clamp(42px,6vw,58px);color:var(--wood2);line-height:1.1}
-.box .now{font-size:21px;font-weight:800;margin-top:2px}
-.box .note{font-size:14px;margin-top:8px}
 .bar{height:12px;border-radius:6px;background:#e3d5b8;overflow:hidden;margin-top:8px}
 .bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f0b419,var(--yel));border-radius:6px;transition:width .9s ease}
-.upd{font-size:14px;margin-top:14px}
 </style>
 <header class="band top"><div class="wrap">
   <div class="sign"><i class="b1"></i><i class="b2"></i>
     <span class="tag">Proyecto de fans · no oficial</span><span class="live" id="live"><i></i><span id="liveT"></span></span>
-    <h1>Joey the Passion <span>en Android, Mac y Windows</span></h1>
-    <p>Volvé a los duelos de 2004 contra Joey o desafiá a un amigo por código. En el celular podés jugar en vertical y arrastrar las cartas. Con Google, tu partida te acompaña en los tres dispositivos.</p>
-    <nav><a href="./jugar/">Jugar en el navegador</a><a href="#descargas">Descargar la beta ↓</a><a href="#estado">Errores conocidos</a><a href="#reportes">Reportar un error</a><a href="#historial">Bitácora</a></nav>
-    <div class="score">
-      <div class="box"><div class="lbl">Avance estimado al 9 de diciembre</div><div class="num" id="pct">0%</div><div class="bar"><i id="pctbar"></i></div>
-        <div class="note muted">Última medición ponderada de las cinco fases. Las novedades posteriores figuran en la bitácora.</div></div>
-      <div class="box"><div class="lbl">En qué estamos ahora</div><div class="now" id="nowT"></div><div class="muted" id="nowS"></div></div>
-    </div>
-    <div class="upd muted" id="upd"></div>
+    <h1>Joey the Passion</h1>
+    <p>Probá la beta en Android, Windows, Mac o desde el navegador.</p>
+    <nav aria-label="Beta">
+      <a href="./jugar/">Jugar en el navegador</a>
+      <a href="#descargas">Descargar la beta</a>
+      <a href="https://chat.whatsapp.com/EorFbhbiVHXLSTNaNTUyt6?s=sw&amp;p=a&amp;iam=2">Grupo de WhatsApp</a>
+      <a href="reportar.html">Reportar un error</a>
+    </nav>
+    <p class="secondary"><a href="#historial">Bitácora</a> · <a href="#progreso" id="progress-link">Ver progreso</a></p>
   </div>
 </div></header>
 <style>
@@ -76,33 +70,30 @@ nav a:hover,.download:hover{filter:brightness(1.1);text-decoration:underline}
 a{color:var(--wood2);font-weight:800}
 #estado{border-left:6px solid var(--yel);margin-top:22px}
 #estado p{margin:5px 0}
-@media(max-width:500px){.score{grid-template-columns:1fr}.live{margin:8px 0 0}.top h1{font-size:32px}.top .sign{padding-inline:18px}}
+summary{cursor:pointer;font-weight:800}
+.progress-body>.band{padding-inline:0}
+@media(max-width:500px){.live{margin:8px 0 0}.top h1{font-size:32px}.top .sign{padding-inline:18px}}
 </style>
 <section id="descargas" class="band alt"><div class="wrap">
 <h2>Instalá la beta cerrada</h2>
 <p>Necesitás tu propia copia del juego de PC. Buscá <strong>data.dat</strong> en la carpeta del original. Si querés las voces, copiá también <strong>Voice.dat</strong>. Las descargas no incluyen esos archivos.</p>
 <div class="platforms">
-<article class="box"><h3 class="mk">Android · 0.97</h3><ol><li>Instalá el APK en el celular.</li><li>Pasá los archivos del juego al teléfono.</li><li>En el launcher, tocá «Elegir archivos» e importá <strong>data.dat</strong>. Podés importar <strong>Voice.dat</strong> y <strong>hd.dat</strong> en el mismo paso.</li></ol>
-<a class="download" href="https://raw.githubusercontent.com/mdallagata/joey-releases/0aa520bb43d717f90fba08d934c7479812955e83/joey.apk">Descargar APK ↓</a></article>
-<article class="box"><h3 class="mk">Windows · 87</h3><ol><li>Descomprimí el ZIP.</li><li>Abrí <strong>joey.exe</strong> con doble clic. Si ya lo tenés instalado, abrilo desde tu carpeta para actualizarlo ahí mismo.</li><li>En el launcher, tocá «Elegir archivos» para importar <strong>data.dat</strong> y, si los tenés, <strong>Voice.dat</strong> y <strong>hd.dat</strong>.</li></ol>
-<a class="download" href="https://raw.githubusercontent.com/mdallagata/joey-releases/0aa520bb43d717f90fba08d934c7479812955e83/windows/joey_windows.zip">Descargar para Windows ↓</a></article>
-<article class="box"><h3 class="mk">Mac · Joey.app 50</h3><ol><li>Descomprimí el ZIP.</li><li>Mové <strong>Joey.app</strong> a Aplicaciones.</li><li>En el launcher, tocá «Elegir archivos» para importar <strong>data.dat</strong> y los archivos opcionales.</li></ol>
-<a class="download" href="https://raw.githubusercontent.com/mdallagata/joey-releases/0aa520bb43d717f90fba08d934c7479812955e83/mac/app/Joey.zip">Descargar para Mac ↓</a></article>
+<article class="box"><h3 class="mk">Android</h3><ol><li>Instalá el APK en el celular.</li><li>Pasá los archivos del juego al teléfono.</li><li>En el launcher, tocá «Elegir archivos» e importá <strong>data.dat</strong>. Podés importar <strong>Voice.dat</strong> y <strong>hd.dat</strong> en el mismo paso.</li></ol>
+<a class="download" href="https://raw.githubusercontent.com/mdallagata/joey-releases/main/joey.apk">Descargar APK ↓</a></article>
+<article class="box"><h3 class="mk">Windows</h3><ol><li>Descomprimí el ZIP.</li><li>Abrí <strong>joey.exe</strong> con doble clic. Si ya lo tenés instalado, abrilo desde tu carpeta para actualizarlo ahí mismo.</li><li>En el launcher, tocá «Elegir archivos» para importar <strong>data.dat</strong> y, si los tenés, <strong>Voice.dat</strong> y <strong>hd.dat</strong>.</li></ol>
+<a class="download" href="https://raw.githubusercontent.com/mdallagata/joey-releases/main/windows/joey_windows.zip">Descargar para Windows ↓</a></article>
+<article class="box"><h3 class="mk">Mac</h3><ol><li>Descomprimí el ZIP.</li><li>Mové <strong>Joey.app</strong> a Aplicaciones.</li><li>En el launcher, tocá «Elegir archivos» para importar <strong>data.dat</strong> y los archivos opcionales.</li></ol>
+<a class="download" href="https://raw.githubusercontent.com/mdallagata/joey-releases/main/mac/app/Joey.zip">Descargar para Mac ↓</a></article>
 </div>
-<p>El juego busca actualizaciones al abrirse. Para entrar necesitás conexión y una cuenta de Google. Usá la misma cuenta de tu partida. En Mac también está disponible el <a href="https://raw.githubusercontent.com/mdallagata/joey-releases/0aa520bb43d717f90fba08d934c7479812955e83/mac/joey_mac.zip">paquete 92 para compilar</a>.</p>
-<aside class="box" id="estado"><h2>Errores conocidos y diferencias con el original</h2>
+<p>El juego busca actualizaciones al abrirse. Para entrar necesitás conexión y una cuenta de Google. Usá la misma cuenta de tu partida. En Mac también está disponible el <a href="https://raw.githubusercontent.com/mdallagata/joey-releases/main/mac/joey_mac.zip">paquete para compilar</a>.</p>
+<details class="box" id="estado"><summary>Errores conocidos</summary>
 <p><strong>Duelos online</strong></p>
 <p>Ambos jugadores deben actualizar y crear una sala nueva. La beta guarda los dos mazos por separado para que ambos vean la misma carta. Las partidas antiguas sin mazos guardados no se pueden retomar. Si volvés a ver una diferencia, reportala desde el menú del duelo.</p>
 <p><strong>Reglas y efectos de cartas</strong></p>
 <p>En las pruebas de Penguin Soldier y Morphing Jar #2, el combate ya aplica el daño y la destrucción antes de resolver el efecto de volteo. Seguimos revisando otros efectos y cadenas de trampas.</p>
 <p><strong>Animaciones</strong></p>
 <p>Todavía faltan secuencias y ajustes de ritmo para que los duelos se vean como en el juego de PC. Entre las que queremos comparar están el barajado, las fusiones y los lanzamientos de moneda y dado.</p>
-</aside>
-<section id="reportes" class="box" style="margin-top:22px">
-<h2>Reportar un error</h2>
-<p>Contanos qué pasó. Podés incluir una captura y revisar los datos del duelo antes de enviar. Usá tu cuenta de Google. Solo el responsable del proyecto puede leer los reportes.</p>
-<nav><a href="reportar.html">Escribir un reporte →</a></nav>
-</section>
+</details>
 </div></section>
 
 <style>
@@ -122,6 +113,10 @@ h2{font-size:clamp(28px,4vw,40px);color:var(--wood2)}
 .plank.now{background:var(--yel);color:var(--ink)}
 .plank.todo{background:#efe5d0;color:var(--soft);border-style:dashed}
 </style>
+<section class="band" id="progreso"><div class="wrap">
+<details id="progress-details">
+  <summary>Progreso y pruebas pendientes</summary>
+  <div class="progress-body">
 <section class="band"><div class="wrap">
   <h2>Lo que sigue</h2>
   <p class="muted" style="margin:8px 0 0">Pruebas pendientes y mejoras previstas.</p>
@@ -160,8 +155,15 @@ h2{font-size:clamp(28px,4vw,40px);color:var(--wood2)}
   <div class="facts" id="facts"></div>
 </div></section>
 
+  </div>
+</details>
+</div></section>
+
 <style>
-.log{list-style:none;padding:0;margin:16px 0 0}
+.log-scroll{max-height:min(440px,65vh);overflow-y:auto;scrollbar-gutter:stable;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:#fffaf0;margin-top:16px}
+.log-scroll:focus-visible{outline:3px solid var(--wood2);outline-offset:3px}
+.log{list-style:none;padding:0;margin:0}
+.log li:last-child{border-bottom:0}
 .log li{display:grid;grid-template-columns:8em minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
 .log time{font-weight:800;white-space:nowrap;color:var(--wood2)}
 @media(max-width:600px){.log li{grid-template-columns:1fr;gap:2px}.plank{grid-template-columns:40px minmax(0,1fr)}.plank .st{grid-column:2/-1}}
@@ -169,7 +171,9 @@ footer{font-size:14px;background:var(--wood2);color:#f4e6cf}
 </style>
 <section class="band alt"><div class="wrap">
   <h2 id="historial">Bitácora</h2>
-  <ul class="log" id="log"></ul>
+  <div class="log-scroll" role="region" aria-labelledby="historial" tabindex="0">
+    <ul class="log" id="log"></ul>
+  </div>
 </div></section>
 
 <footer class="band"><div class="wrap">
@@ -179,7 +183,6 @@ footer{font-size:14px;background:var(--wood2);color:#f4e6cf}
 <script>
 {
 const P = {
-  updated: "16 de diciembre de 2026",
   tareas: [
     {t:"Lógica de batalla", d:"Las pruebas de Penguin Soldier cubren daño, destrucción y devolución al resolver el efecto. Falta revisar varias Fairy Box activas.", p:75},
     {t:"Probar los dos mazos en equipos reales", d:"Los duelos simulados alternan quién empieza y prueban dos fusiones. Falta repetir las jugadas en dos equipos físicos.", p:0},
@@ -287,13 +290,10 @@ const P = {
 };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $ = id => document.getElementById(id);
-const total = P.fases.reduce((a,f)=>a+f.w,0);
-const pct = Math.round(P.fases.reduce((a,f)=>a+f.w*f.p/100,0)/total*100);
-$('pct').textContent = pct + '%';
-$('upd').textContent = 'Actualizado el ' + P.updated;
 $('liveT').textContent = 'Beta cerrada';
-$('nowT').textContent = 'Reglas, animaciones y online';
-$('nowS').textContent = 'La versión actual incluye retratos y globos de chat durante el duelo. En Jugadores se ven las victorias de campaña. Siguen pendientes las pruebas online entre dispositivos y la comparación con partidas del original.';
+const progress = $('progress-details');
+if (location.hash === '#progreso') progress.open = true;
+$('progress-link').addEventListener('click', () => { progress.open = true; });
 $('cards').innerHTML = P.hitos.map((h,i)=>{
   const k = h.p>=100 ? 'done' : h.p>0 ? 'now' : 'todo';
   const stx = k==='done' ? '✓ Listo' : k==='now' ? 'En curso · '+h.p+'%' : 'Pendiente';
@@ -307,7 +307,6 @@ $('facts').innerHTML = P.facts.map(f=>
   `<div class="fact"><div class="mk">${esc(f.v)}</div><p class="muted">${esc(f.d)}</p></div>`).join('');
 $('log').innerHTML = P.log.map(l=>`<li><time>${esc(l.at)}</time><span>${esc(l.t)}</span></li>`).join('');
 requestAnimationFrame(()=>{
-  $('pctbar').style.width = pct + '%';
   document.querySelectorAll('[data-w]').forEach(e=>e.style.width = e.dataset.w + '%');
 });
 }

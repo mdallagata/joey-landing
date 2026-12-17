@@ -1,0 +1,24 @@
+# Probá la beta de Joey
+
+¡Hola! 🃏 Estoy haciendo un port no oficial de *Yu-Gi-Oh! Power of Chaos: Joey the Passion* y busco gente para probar la **beta cerrada**.
+
+👥 **[Sumate al grupo de WhatsApp de la beta](https://chat.whatsapp.com/EorFbhbiVHXLSTNaNTUyt6?s=sw&p=a&iam=2)**
+
+Es el juego de PC de 2004, el de los duelos contra Joey, adaptado para Android, Windows y Mac. En el celular tiene modo vertical y controles táctiles. Las apps guardan tu progreso en la nube con Google y tienen duelos online, con partidas normales por código y Ranked por búsqueda. Todavía estoy ajustando algunos efectos y animaciones.
+
+## Qué necesitás
+
+Tu propia copia del juego original. Buscá `data.dat`, que es obligatorio, y `Voice.dat` si querés música y voces. Esos archivos se importan por separado de la instalación.
+
+## Cómo probarlo
+
+- 📱 **Android.** [Bajá el APK](https://github.com/mdallagata/joey-releases/raw/main/joey.apk), instalalo y tocá **Elegir archivos** en el launcher para importar `data.dat`.
+- 💻 **Windows.** [Bajá el ZIP](https://github.com/mdallagata/joey-releases/raw/main/windows/joey_windows.zip), descomprimilo y abrí `joey.exe`. Importá los archivos desde el launcher. Si ya lo tenés instalado, cerrá el juego y volvé a abrirlo desde la carpeta donde lo instalaste para que busque actualizaciones.
+- 🍏 **Mac.** [Bajá Joey.app](https://github.com/mdallagata/joey-releases/raw/main/mac/app/Joey.zip), descomprimila y movela a **Aplicaciones**. El launcher te va a pedir `data.dat` al abrir.
+- 🌐 **iPhone y navegador.** [Abrí Joey web](https://mdallagata.github.io/joey-landing/jugar/), elegí `data.dat` y tocá **Jugar duelo de prueba**. Podés girar el celular durante el duelo para probar las dos vistas.
+
+En Android, Windows y Mac, usá la misma cuenta de Google para recuperar tu progreso. Para jugar online, configurá también tu nickname y tu foto.
+
+🐞 Si algo falla, contame qué versión tenés y qué pasó. Si podés, mandame una captura. Podés avisar en el grupo, escribirme por privado o [enviar un reporte de texto](https://mdallagata.github.io/joey-landing/reportar.html).
+
+¡Gracias por probarlo! 🙌

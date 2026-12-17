@@ -118,10 +118,9 @@ textarea { resize: vertical; }
 .button:disabled { opacity: .65; cursor: default; }
 :focus-visible { outline: 3px solid #235d6b; outline-offset: 2px; }
 a { color: var(--wood-dark); font-weight: 800; }
-#preview { display: block; max-width: 100%; max-height: 260px; border: 1px solid var(--line); border-radius: 6px; }
-#adjunto, #cuenta, #resultado { display: grid; gap: 8px; margin-top: 16px; }
+#cuenta, #resultado { display: grid; gap: 8px; margin-top: 16px; }
 #estado { margin: 0; }
-#estado[data-tipo="error"], #error-captura { color: #842820; }
+#estado[data-tipo="error"] { color: #842820; }
 #estado[data-tipo="exito"] { color: #285f39; font-weight: 800; }
 .volver { display: inline-block; margin-top: 16px; }
 </style>
@@ -136,12 +135,12 @@ a { color: var(--wood-dark); font-weight: 800; }
 <main class="wrap">
   <div class="card">
     <p class="privacy" id="privacidad"><strong>Solo la persona responsable del proyecto lee los reportes.</strong>
-      Tapá los datos personales de la captura y sacá correos, mensajes de chat y códigos de sala del texto.</p>
+      Evitá incluir datos personales, mensajes privados o códigos de sala.</p>
     <form id="reporte" method="post" autocomplete="off" aria-describedby="privacidad">
       <fieldset id="campos">
         <div class="field">
           <label for="descripcion">Descripción (obligatoria)</label>
-          <p class="hint" id="ayuda-descripcion">Contá qué pasó y qué pasos podemos seguir para repetirlo.</p>
+          <p class="hint" id="ayuda-descripcion">Contá qué pasó, en qué versión jugabas y cómo se puede repetir.</p>
           <textarea id="descripcion" rows="5" required maxlength="2500" aria-describedby="ayuda-descripcion"></textarea>
         </div>
         <details id="datos">
@@ -158,16 +157,6 @@ a { color: var(--wood-dark); font-weight: 800; }
             <textarea id="jugadas" rows="4" maxlength="1300"></textarea>
           </div>
         </details>
-        <div class="field">
-          <label for="captura">Captura (opcional)</label>
-          <input id="captura" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="ayuda-captura error-captura">
-          <p class="hint" id="ayuda-captura">JPG, PNG o WebP.</p>
-          <p class="hint" id="error-captura" role="status"></p>
-          <div id="adjunto" hidden>
-            <img id="preview" alt="Vista previa de la captura que vas a enviar" hidden>
-            <div><button class="button" id="quitar" type="button">Quitar captura</button></div>
-          </div>
-        </div>
       </fieldset>
       <div id="cuenta">
         <p class="hint" id="sesion" role="status">Verificando la sesión de Google…</p>
@@ -188,13 +177,10 @@ a { color: var(--wood-dark); font-weight: 800; }
 const $ = (id) => document.getElementById(id);
 const form = $("reporte");
 const descripcion = $("descripcion");
-const archivo = $("captura");
-const preview = $("preview");
 const entrar = $("entrar");
 const enviar = $("enviar");
 const estado = $("estado");
 const datosJuego = ["categoria", "version", "sistema", "modo", "turno", "jugadas"];
-const MAX_CAPTURA = 300000;
 const INTERVALO = 30000;
 
 function limitar(texto, maximo) {
@@ -209,9 +195,6 @@ for (const nombre of datosJuego) {
 }
 $("datos").open = datosJuego.some((nombre) => $(nombre).value !== "");
 
-let captura = "";
-let seleccion = 0;
-let procesando = false;
 let usuario = null;
 let sesionLista = false;
 let iniciando = false;
@@ -234,7 +217,7 @@ function actualizarControles() {
   $("campos").disabled = enviando;
   entrar.hidden = !sesionLista || conectado;
   entrar.disabled = iniciando || enviando;
-  enviar.disabled = !conectado || procesando || enviando || enviado;
+  enviar.disabled = !conectado || enviando || enviado;
   enviar.textContent = enviando ? "Enviando…" : "Enviar reporte";
   if (sesionLista) {
     $("sesion").textContent = conectado
@@ -242,90 +225,6 @@ function actualizarControles() {
       : "Entrá con Google para enviar el reporte.";
   }
 }
-
-function limpiarCaptura() {
-  seleccion++;
-  captura = "";
-  procesando = false;
-  archivo.value = "";
-  preview.removeAttribute("src");
-  preview.hidden = true;
-  $("adjunto").hidden = true;
-  $("error-captura").textContent = "";
-  actualizarControles();
-}
-
-async function convertirCaptura(file) {
-  if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
-    throw new Error("formato");
-  }
-  const url = URL.createObjectURL(file);
-  const imagen = new Image();
-  try {
-    imagen.src = url;
-    await imagen.decode();
-    const canvas = document.createElement("canvas");
-    const contexto = canvas.getContext("2d", { alpha: false });
-    if (!contexto || !imagen.naturalWidth || !imagen.naturalHeight) {
-      throw new Error("imagen");
-    }
-
-    // Dibujar los píxeles en un canvas nuevo descarta los metadatos del archivo.
-    const lado = Math.max(imagen.naturalWidth, imagen.naturalHeight);
-    for (const maximo of [1600, 1200, 900, 640, 480, 320]) {
-      const escala = Math.min(1, maximo / lado);
-      canvas.width = Math.max(1, Math.round(imagen.naturalWidth * escala));
-      canvas.height = Math.max(1, Math.round(imagen.naturalHeight * escala));
-      contexto.fillStyle = "#fff";
-      contexto.fillRect(0, 0, canvas.width, canvas.height);
-      contexto.drawImage(imagen, 0, 0, canvas.width, canvas.height);
-      for (const calidad of [0.85, 0.7, 0.55, 0.4]) {
-        const jpeg = canvas.toDataURL("image/jpeg", calidad);
-        if (jpeg.startsWith("data:image/jpeg;base64,") && jpeg.length <= MAX_CAPTURA) {
-          return jpeg;
-        }
-      }
-    }
-    throw new Error("compresion");
-  } finally {
-    URL.revokeObjectURL(url);
-  }
-}
-
-archivo.addEventListener("change", async () => {
-  const file = archivo.files[0];
-  limpiarCaptura();
-  if (!file) return;
-
-  const actual = seleccion;
-  procesando = true;
-  $("adjunto").hidden = false;
-  $("error-captura").textContent = "Preparando la captura…";
-  actualizarControles();
-  try {
-    const jpeg = await convertirCaptura(file);
-    if (actual !== seleccion) return;
-    captura = jpeg;
-    preview.src = jpeg;
-    preview.hidden = false;
-    $("error-captura").textContent = "";
-  } catch (error) {
-    if (actual !== seleccion) return;
-    $("adjunto").hidden = true;
-    $("error-captura").textContent = error.message === "formato"
-      ? "Elegí una imagen JPG, PNG o WebP."
-      : "No pudimos preparar la captura. Probá con otra imagen o enviá el reporte sin adjunto.";
-  } finally {
-    if (actual === seleccion) {
-      procesando = false;
-      actualizarControles();
-    }
-  }
-});
-$("quitar").addEventListener("click", () => {
-  limpiarCaptura();
-  archivo.focus();
-});
 
 entrar.addEventListener("click", async () => {
   if (!sesionLista || iniciando || enviando || tieneGoogle(usuario)) return;
@@ -352,7 +251,7 @@ entrar.addEventListener("click", async () => {
 descripcion.addEventListener("input", () => descripcion.setCustomValidity(""));
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
-  if (enviando || enviado || procesando || !tieneGoogle(usuario)) return;
+  if (enviando || enviado || !tieneGoogle(usuario)) return;
   const texto = descripcion.value.trim();
   if (!texto || texto.length > descripcion.maxLength) {
     descripcion.setCustomValidity(texto
@@ -363,7 +262,7 @@ form.addEventListener("submit", async (event) => {
   }
 
   const uid = usuario.uid;
-  const reporte = { uid, descripcion: texto, captura };
+  const reporte = { uid, descripcion: texto, captura: "" };
   for (const nombre of datosJuego) {
     const campo = $(nombre);
     reporte[nombre] = limitar(campo.value.trim(), campo.maxLength);
@@ -375,7 +274,6 @@ form.addEventListener("submit", async (event) => {
   try {
     await guardarReporte(reporte);
     enviado = true;
-    limpiarCaptura();
     form.reset();
     form.hidden = true;
     $("privacidad").hidden = true;
@@ -437,7 +335,7 @@ async function conectarFirebase() {
 }
 
 conectarFirebase().catch(() => {
-  $("sesion").textContent = "No pudimos cargar Firebase.";
+  $("sesion").textContent = "No pudimos conectar con el servicio de reportes.";
   mostrar("Revisá tu conexión y recargá la página para volver a intentar.", "error");
 });
 </script>

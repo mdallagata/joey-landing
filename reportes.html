@@ -4,9 +4,9 @@
 <style>body{max-width:820px;margin:auto;padding:24px;font:18px/1.45 system-ui;background:#f4ecdb;color:#362217}button,a{color:#583018;font-weight:700}button{border:1px solid #82561d;border-radius:8px;background:#f7c753;padding:12px;margin:3px;cursor:pointer}article{background:white;padding:16px;margin:16px 0;border-radius:12px}img{max-width:100%;max-height:65vh}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}h1{line-height:1.1}</style>
 <a href="index.html">← Volver al sitio</a>
 <h1>Reportes de Joey</h1>
-<p>Acceso exclusivo del responsable del proyecto. El TXT reúne los mensajes y los datos del duelo. Las imágenes se consultan por separado.</p>
+<p>Acceso exclusivo del responsable del proyecto. El archivo Markdown reúne los mensajes y los datos del duelo. Las capturas de reportes anteriores quedan disponibles en el panel.</p>
 <button id="login">Entrar con Google</button><button id="logout" hidden>Salir</button>
-<button id="reload" hidden>Actualizar</button><button id="save" hidden>Descargar reportes.txt</button>
+<button id="reload" hidden>Actualizar</button><button id="save" hidden>Descargar reportes.md</button>
 <p id="status" role="status">Comprobando acceso…</p><main></main>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -23,8 +23,11 @@ const app = initializeApp({
 
 const $=id=>document.getElementById(id), auth=getAuth(app), db=getFirestore(app), main=document.querySelector('main');
 let reports=[],generation=0;
-function log(id,r){
- return [r.fecha.toDate().toISOString()+' · '+id, [r.categoria,r.sistema,r.version,r.modo,r.turno?'Turno '+r.turno:''].filter(Boolean).join(' · '),r.descripcion,r.jugadas, r.captura?'Captura adjunta · ver en el panel privado':''].filter(Boolean).join('\n');
+function log(id, report) {
+ const context = [report.categoria, report.sistema, report.version, report.modo, report.turno ? 'Turno ' + report.turno : ''].filter(Boolean).join(' · ');
+ const text = [context, report.descripcion, report.jugadas, report.captura ? 'Captura anterior disponible en el panel privado.' : ''].filter(Boolean).join('\n\n');
+ const literal = text.replace(/\r\n?/g, '\n').split('\n').map(line => '    ' + line).join('\n');
+ return '## ' + report.fecha.toDate().toISOString() + ' · ' + id + '\n\n' + literal;
 }
 async function load(user){
  const g=++generation;
@@ -60,8 +63,11 @@ $('login').onclick=async()=>{try{const provider=new GoogleAuthProvider();provide
 $('reload').onclick=()=>load(auth.currentUser);
 $('logout').onclick=()=>signOut(auth);
 $('save').onclick=()=>{
- const a=document.createElement('a');a.download='reportes.txt';
- a.href=URL.createObjectURL(new Blob(['Joey · Reportes privados\n\n'+reports.join('\n\n--------------------\n\n')],{type:'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+ const a=document.createElement('a');a.download='reportes.md';
+ const url = URL.createObjectURL(new Blob(['# Joey · Reportes privados\n\n', reports.join('\n\n'), '\n'], {type:'text/markdown;charset=utf-8'}));
+ a.href = url;
+ a.click();
+ setTimeout(() => URL.revokeObjectURL(url), 5000);
 };
 onAuthStateChanged(auth,load);
 </script></html>
