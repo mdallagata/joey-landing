@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Joey web</title>
+  <style>
+    :root { color-scheme: dark; font: 1rem/1.45 system-ui, sans-serif; background: #0c1322; color: #faf4e7; --muted: #adbbd5; }
+    body { margin: 0; }
+    main { box-sizing: border-box; width: min(100%, 56rem); margin-inline: auto; padding: clamp(1rem, 4vw, 2.5rem); }
+    header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .3rem 1rem; margin-bottom: 1.25rem; }
+    h1 { margin: 0; font-size: clamp(1.9rem, 6vw, 2.7rem); letter-spacing: -.04em; }
+    h2 { margin: 0 0 .75rem; font-size: 1.1rem; }
+    p { margin: .4rem 0 .8rem; }
+    #version, .muted, .asset small { color: var(--muted); }
+    .panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: start; }
+    section { padding: 1.1rem; border: 1px solid #354868; border-radius: .5rem; background: #182237; }
+    .assets { list-style: none; margin: 0; padding: 0; }
+    .asset { display: flex; justify-content: space-between; gap: .6rem; align-items: center; padding: .55rem 0; border-bottom: 1px solid #354868; }
+    .asset small { display: block; }
+    .asset output { color: #ffae8b; font-size: .84rem; text-align: right; }
+    .asset output[data-ready] { color: #94ec8b; }
+    .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+    button, .picker { box-sizing: border-box; min-height: 44px; border: 1px solid #52658a; border-radius: .3rem; padding: .6rem .85rem; font: inherit; font-weight: 650; color: inherit; background: #20375b; cursor: pointer; }
+    button:hover, .picker:hover { background: #2f4770; }
+    button:disabled { opacity: .5; cursor: default; }
+    button:focus-visible, .picker:focus-within { outline: 2px solid #a0e6fb; outline-offset: 2px; }
+    #start-duel { background: #265b96; }
+    .picker { position: relative; display: inline-flex; align-items: center; }
+    .picker input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+    .option { min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: .6rem; border-bottom: 1px solid #354868; }
+    .option[hidden] { display: none; }
+    #file-status { display: block; margin-top: .75rem; font-size: .9rem; color: var(--muted); }
+    #file-status:empty { display: none; }
+    #board { text-align: center; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+    #canvas { display: block; width: min(100%, 1200px); height: min(90dvh, 900px); margin-inline: auto; background: #000; touch-action: none; }
+    #duel-status { margin: .5rem 1rem; }
+    @media (max-width: 42rem) { .panels { grid-template-columns: 1fr; } }
+    @media (pointer: coarse) and (orientation: portrait) {
+      #canvas { height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+      #duel-status { position: absolute; left: 1px; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header><h1>Joey web</h1><span id="version"></span></header>
+    <div class="panels">
+      <section aria-labelledby="files-title">
+        <h2 id="files-title">Archivos del juego</h2>
+        <ul class="assets">
+          <li class="asset"><div>data.dat<small>Obligatorio</small></div><output id="data-status" aria-label="Estado de data.dat">Falta</output></li>
+          <li class="asset"><div>Voice.dat<small>Música y voces</small></div><output id="voice-status" aria-label="Estado de Voice.dat">Opcional</output></li>
+          <li class="asset"><div>hd.dat<small>Imágenes HD</small></div><output id="hd-status" aria-label="Estado de hd.dat">Opcional</output></li>
+        </ul>
+        <div class="actions">
+          <label class="picker">Elegir archivos<input type="file" id="game-data" accept=".dat" multiple></label>
+          <button id="start-duel" type="button" disabled>Jugar duelo de prueba</button>
+        </div>
+        <output id="file-status" for="game-data" aria-live="polite"></output>
+      </section>
+      <section aria-labelledby="options-title">
+        <h2 id="options-title">Opciones</h2>
+        <label class="option">60 FPS<input id="fps60" type="checkbox" checked></label>
+        <label class="option">Velocidad del duelo ×2<input id="speedy" type="checkbox"></label>
+        <label id="fullscreen-option" class="option" hidden>Pantalla completa<input id="fullscreen" type="checkbox"></label>
+        <label class="option">Idioma<select id="language">
+          <option value="s">Español</option><option value="e">English</option><option value="f">Français</option><option value="g">Deutsch</option><option value="i">Italiano</option>
+        </select></label>
+      </section>
+      <section aria-labelledby="session-title">
+        <h2 id="session-title">Sesión</h2>
+        <p class="muted">Duelo local de prueba. Las partidas de esta sesión no cuentan para la campaña.</p>
+      </section>
+      <section aria-labelledby="updates-title">
+        <h2 id="updates-title">Actualizaciones</h2>
+        <p id="engine-status" class="muted" role="status">Comprobando la versión…</p>
+        <button id="check-version" type="button" disabled>Buscar actualización</button>
+      </section>
+    </div>
+  </main>
+  <div id="board" hidden>
+    <canvas id="canvas" tabindex="0" aria-label="Tablero del duelo"></canvas>
+    <p id="duel-status" role="status"></p>
+  </div>
+  <script type="module" src="./main.mjs"></script>
+</body>
+</html>
