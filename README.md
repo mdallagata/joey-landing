@@ -6,9 +6,13 @@ Este repositorio contiene la página pública de la beta cerrada de *Yu-Gi-Oh! P
 
 ## Probar la beta
 
+Android 1.10 · Windows 101 · Joey.app 64 · paquete Mac 106 · Web 0.1.12
+
+En **Jugadores**, tocá **Ver duelo** para mirar partidas normales de amigos o partidas Ranked en vivo. Las manos y las cartas boca abajo quedan ocultas. Podés mandar un **zumbido** cada 10 segundos. Al recibirlo, el dispositivo vibra si tenés la vibración activada y usás Android o un navegador compatible.
+
 [Invitación a la beta y grupo de WhatsApp](BETA.md)
 
-[Jugar un duelo de prueba en el navegador](https://mdallagata.github.io/joey-landing/jugar/)
+[Abrir Joey Web en el navegador](https://mdallagata.github.io/joey-landing/jugar/)
 
 [Android · APK](https://github.com/mdallagata/joey-releases/raw/main/joey.apk) · [Windows · ZIP](https://github.com/mdallagata/joey-releases/raw/main/windows/joey_windows.zip) · [Mac · Joey.app](https://github.com/mdallagata/joey-releases/raw/main/mac/app/Joey.zip)
 

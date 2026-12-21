@@ -75,17 +75,23 @@ summary{cursor:pointer;font-weight:800}
 @media(max-width:500px){.live{margin:8px 0 0}.top h1{font-size:32px}.top .sign{padding-inline:18px}}
 </style>
 <section id="descargas" class="band alt"><div class="wrap">
-<h2>Instalá la beta cerrada</h2>
+<h2>Probá la beta cerrada</h2>
 <p>Necesitás tu propia copia del juego de PC. Buscá <strong>data.dat</strong> en la carpeta del original. Si querés las voces, copiá también <strong>Voice.dat</strong>. Las descargas no incluyen esos archivos.</p>
+<p><strong>iPhone y navegador</strong> · <a href="./jugar/">Abrí Joey Web 0.1.12</a>, elegí <strong>data.dat</strong>, iniciá sesión con Google y tocá «Abrir juego». Usá la misma cuenta en todos tus dispositivos para recuperar tu partida.</p>
 <div class="platforms">
-<article class="box"><h3 class="mk">Android</h3><ol><li>Instalá el APK en el celular.</li><li>Pasá los archivos del juego al teléfono.</li><li>En el launcher, tocá «Elegir archivos» e importá <strong>data.dat</strong>. Podés importar <strong>Voice.dat</strong> y <strong>hd.dat</strong> en el mismo paso.</li></ol>
+<article class="box"><h3 class="mk">Android · 1.10</h3><ol><li>Instalá el APK en el celular.</li><li>Pasá los archivos del juego al teléfono.</li><li>En el launcher, tocá «Elegir archivos» e importá <strong>data.dat</strong>. Podés importar <strong>Voice.dat</strong> y <strong>hd.dat</strong> en el mismo paso.</li></ol>
 <a class="download" href="https://raw.githubusercontent.com/mdallagata/joey-releases/main/joey.apk">Descargar APK ↓</a></article>
-<article class="box"><h3 class="mk">Windows</h3><ol><li>Descomprimí el ZIP.</li><li>Abrí <strong>joey.exe</strong> con doble clic. Si ya lo tenés instalado, abrilo desde tu carpeta para actualizarlo ahí mismo.</li><li>En el launcher, tocá «Elegir archivos» para importar <strong>data.dat</strong> y, si los tenés, <strong>Voice.dat</strong> y <strong>hd.dat</strong>.</li></ol>
+<article class="box"><h3 class="mk">Windows · 101</h3><ol><li>Descomprimí el ZIP.</li><li>Abrí <strong>joey.exe</strong> con doble clic. Si ya lo tenés instalado, abrilo desde tu carpeta para actualizarlo ahí mismo.</li><li>En el launcher, tocá «Elegir archivos» para importar <strong>data.dat</strong> y, si los tenés, <strong>Voice.dat</strong> y <strong>hd.dat</strong>.</li></ol>
 <a class="download" href="https://raw.githubusercontent.com/mdallagata/joey-releases/main/windows/joey_windows.zip">Descargar para Windows ↓</a></article>
-<article class="box"><h3 class="mk">Mac</h3><ol><li>Descomprimí el ZIP.</li><li>Mové <strong>Joey.app</strong> a Aplicaciones.</li><li>En el launcher, tocá «Elegir archivos» para importar <strong>data.dat</strong> y los archivos opcionales.</li></ol>
+<article class="box"><h3 class="mk">Mac · Joey.app 64</h3><ol><li>Descomprimí el ZIP.</li><li>Mové <strong>Joey.app</strong> a Aplicaciones.</li><li>En el launcher, tocá «Elegir archivos» para importar <strong>data.dat</strong> y los archivos opcionales.</li></ol>
 <a class="download" href="https://raw.githubusercontent.com/mdallagata/joey-releases/main/mac/app/Joey.zip">Descargar para Mac ↓</a></article>
 </div>
-<p>El juego busca actualizaciones al abrirse. Para entrar necesitás conexión y una cuenta de Google. Usá la misma cuenta de tu partida. En Mac también está disponible el <a href="https://raw.githubusercontent.com/mdallagata/joey-releases/main/mac/joey_mac.zip">paquete para compilar</a>.</p>
+<p>El juego busca actualizaciones al abrirse. Para entrar necesitás conexión y una cuenta de Google. Usá la misma cuenta de tu partida. En Mac también está disponible el <a href="https://raw.githubusercontent.com/mdallagata/joey-releases/main/mac/joey_mac.zip">paquete 106 para compilar</a>.</p>
+<aside class="box" aria-label="Novedades online">
+<h3>Online · 21 de diciembre</h3>
+<p>En <strong>Jugadores</strong>, elegí <strong>Ver duelo</strong> para seguir en vivo una partida normal de amigos o una Ranked. Las manos y las cartas boca abajo quedan ocultas.</p>
+<p>Podés enviar un <strong>zumbido cada 10 segundos</strong>. Si tenés la vibración activada, vas a sentir un pulso al recibirlo en Android y navegadores compatibles.</p>
+</aside>
 <details class="box" id="estado"><summary>Errores conocidos</summary>
 <p><strong>Duelos online</strong></p>
 <p>Ambos jugadores deben actualizar y crear una sala nueva. La beta guarda los dos mazos por separado para que ambos vean la misma carta. Las partidas antiguas sin mazos guardados no se pueden retomar. Si volvés a ver una diferencia, reportala desde el menú del duelo.</p>
@@ -119,7 +125,7 @@ h2{font-size:clamp(28px,4vw,40px);color:var(--wood2)}
   <div class="progress-body">
 <section class="band"><div class="wrap">
   <h2>Lo que sigue</h2>
-  <p class="muted" style="margin:8px 0 0">Pruebas pendientes y mejoras previstas.</p>
+  <p class="muted" style="margin:8px 0 0">Ya probamos dos zumbidos en una partida Ranked entre la app y Chrome con cuentas de prueba. Falta confirmar la vibración en un teléfono Android y revisar la experiencia en Safari para iPhone.</p>
   <div class="phases" id="tareas"></div>
 </div></section>
 
@@ -217,7 +223,7 @@ const P = {
     {v:"443", d:"cartas con efecto propio, manejadas por 482 funciones que se agrupan en unas 60 familias"}
   ],
   log: [
-    {at:"21 dic", t:"Joey Web 0.1.12 reduce la espera entre zumbidos a 10 segundos y vibra cuando el navegador lo admite."},
+    {at:"21 dic", t:"Android 1.10, Windows 101, Joey.app 64, Mac 106 y Web 0.1.12. El zumbido se habilita a los 10 segundos. Corregimos la demora del primer aviso y sumamos vibración en equipos compatibles."},
     {at:"21 dic", t:"Joey Web 0.1.11 suma el modo espectador en Normal y Ranked. Entrá a Jugadores y elegí Ver duelo."},
     {at:"21 dic", t:"Joey Web 0.1.10 muestra quién busca en Ranked, los rangos y el cambio de ELO. Podés continuar un duelo desde otro equipo con la misma cuenta."},
     {at:"21 dic", t:"Joey Web 0.1.9 mejora la selección y el guardado de archivos en el navegador y la recuperación del audio al volver al juego."},
