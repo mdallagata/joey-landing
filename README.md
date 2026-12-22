@@ -6,7 +6,7 @@ Este repositorio contiene la página pública de la beta cerrada de *Yu-Gi-Oh! P
 
 ## Probar la beta
 
-Android 1.11 · Windows 102 · Joey.app 65 · paquete Mac 107 · Web 0.1.13
+Android 1.11 · Windows 102 · Joey.app 65 · paquete Mac 107 · Web 0.1.14
 
 En **Jugadores**, tocá **Ver duelo** para mirar partidas normales de amigos o partidas Ranked en vivo. Las manos y las cartas boca abajo quedan ocultas. Podés mandar un **zumbido** cada 10 segundos. Al recibirlo, el dispositivo vibra si tenés la vibración activada y usás Android o un navegador compatible.
 
