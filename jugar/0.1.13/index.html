@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="data:,">
+  <title>Joey web</title>
+  <style>
+    :root { color-scheme: dark; font: 1rem/1.45 system-ui, sans-serif; background: #2b1d14; color: #f5e4cb; --muted: #c7ac87; }
+    body { margin: 0; }
+    main { box-sizing: border-box; width: min(100%, 56rem); margin-inline: auto; padding: clamp(1rem, 4vw, 2.5rem); }
+    header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .3rem 1rem; margin-bottom: 1.25rem; }
+    h1 { margin: 0; font-size: clamp(1.9rem, 6vw, 2.7rem); letter-spacing: -.04em; }
+    h2 { margin: 0 0 .75rem; font-size: 1.1rem; }
+    p { margin: .4rem 0 .8rem; }
+    #version, .muted, .asset small { color: var(--muted); }
+    .panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: start; }
+    section { padding: 1.1rem; border: 1px solid #8b5a2b; border-radius: .5rem; background: #3a281b; }
+    .assets { list-style: none; margin: 0; padding: 0; }
+    .asset { display: flex; justify-content: space-between; gap: .6rem; align-items: center; padding: .55rem 0; border-bottom: 1px solid #654521; }
+    .asset small { display: block; }
+    .asset output { color: #ffae8b; font-size: .84rem; text-align: right; }
+    .asset output[data-ready] { color: #94ec8b; }
+    .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+    button, .picker { box-sizing: border-box; min-height: 44px; border: 1px solid #8b5a2b; border-radius: .3rem; padding: .6rem .85rem; font: inherit; font-weight: 650; color: inherit; background: #4a3424; cursor: pointer; }
+    button:hover, .picker:hover { background: #63452b; }
+    button:disabled { opacity: .5; cursor: default; }
+    button:focus-visible, .picker:focus-within { outline: 2px solid #a0e6fb; outline-offset: 2px; }
+    #start-duel { background: #8b5a2b; border-color: #c8955a; }
+    .picker { position: relative; display: inline-flex; align-items: center; }
+    .picker input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+    .option { min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: .6rem; border-bottom: 1px solid #654521; }
+    .option output { display: block; color: var(--muted); font-size: .83rem; }
+    .option[hidden] { display: none; }
+    #file-status { display: block; margin-top: .75rem; font-size: .9rem; color: var(--muted); }
+    #file-status:empty { display: none; }
+    #board { position: relative; text-align: center; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+    #return-launcher { display: block; margin: 6px .5rem 0 auto; }
+    #return-launcher[hidden] { display: none; }
+    #chat-compose { position: fixed; z-index: 3; inset: auto .65rem max(.65rem, env(safe-area-inset-bottom)); display: flex; gap: .4rem; padding: .5rem; background: #151b2b; border: 1px solid #91a9c7; border-radius: .4rem; }
+    #chat-compose[hidden] { display: none; }
+    #chat-compose input { flex: 1; min-width: 0; padding: .5rem; font: inherit; }
+    #canvas { display: block; width: min(100%, 1200px); height: min(90dvh, 900px); margin-inline: auto; background: #000; touch-action: none; }
+    #duel-status { margin: .5rem 1rem; }
+    #duel-loading { position: absolute; inset: 0; display: grid; place-items: center; background: #0c1322; }
+    #duel-loading[hidden] { display: none; }
+    #duel-loading > div { padding: 1rem; }
+    #duel-loading progress { display: block; width: min(10rem, 55vw); margin: 0 auto .9rem; accent-color: #9cd8f1; }
+    #loading-message { margin: 0; font-weight: 650; }
+    dialog { box-sizing: border-box; width: min(calc(100% - 2rem), 36rem); padding: 1.2rem; color: inherit; border: 1px solid #c8955a; border-radius: .5rem; background: #3a281b; }
+    dialog::backdrop { background: #000a; }
+    #news-content { max-height: min(58dvh, 28rem); overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+    @media (max-width: 42rem) { .panels { grid-template-columns: 1fr; } }
+    @media (pointer: coarse) and (orientation: portrait) {
+      #canvas { height: calc(100dvh - 54px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+      #duel-status { position: absolute; left: 1px; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header><h1>Joey web</h1><span id="version"></span></header>
+    <div class="panels">
+      <section aria-labelledby="files-title">
+        <h2 id="files-title">Archivos del juego</h2>
+        <ul class="assets">
+          <li class="asset"><div>data.dat<small>Obligatorio</small></div><output id="data-status" aria-label="Estado de data.dat">Falta</output></li>
+          <li class="asset"><div>Voice.dat<small>Música y voces</small></div><output id="voice-status" aria-label="Estado de Voice.dat">Opcional</output></li>
+          <li class="asset"><div>hd.dat<small>Imágenes HD</small></div><output id="hd-status" aria-label="Estado de hd.dat">Opcional</output></li>
+        </ul>
+        <div class="actions">
+          <label class="picker">Elegir archivos<input type="file" id="game-data" multiple></label>
+          <button id="start-duel" type="button" disabled>Abrir juego</button>
+        </div>
+        <output id="file-status" for="game-data" aria-live="polite"></output>
+        <div id="saved-files" hidden>
+          <div class="actions">
+            <button id="forget-files" type="button" hidden>Quitar copias guardadas</button>
+          </div>
+          <output id="storage-status" aria-live="polite"></output>
+        </div>
+      </section>
+      <section aria-labelledby="options-title">
+        <h2 id="options-title">Opciones</h2>
+        <label class="option">60 FPS<input id="fps60" type="checkbox" checked></label>
+        <label class="option"><span>Speedy · Velocidad del duelo ×2<output id="speedy-state" for="speedy">Desactivado</output></span><input id="speedy" type="checkbox"></label>
+        <label id="fullscreen-option" class="option" hidden>Pantalla completa<input id="fullscreen" type="checkbox"></label>
+        <label class="option">Idioma<select id="language">
+          <option value="s">Español</option><option value="e">English</option><option value="f">Français</option><option value="g">Deutsch</option><option value="i">Italiano</option>
+        </select></label>
+      </section>
+      <section aria-labelledby="session-title">
+        <h2 id="session-title">Partida en la nube</h2>
+        <p id="account-name" hidden></p>
+        <p class="muted" id="cloud-status" role="status">Conectando con Google…</p>
+        <div class="actions">
+          <button id="google-login" type="button" disabled>Entrar con Google</button>
+          <button id="google-logout" type="button" hidden>Cerrar sesión</button>
+          <button id="cloud-retry" type="button" hidden>Reintentar sincronización</button>
+          <button id="cloud-keep-remote" type="button" hidden>Usar la partida de la nube</button>
+        </div>
+      </section>
+      <section aria-labelledby="updates-title">
+        <h2 id="updates-title">Actualizaciones</h2>
+        <p id="engine-status" class="muted" role="status">Comprobando la versión…</p>
+        <div class="actions">
+          <button id="check-version" type="button" disabled>Buscar actualización</button>
+          <button id="show-news" type="button">Novedades</button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <dialog id="news" aria-labelledby="news-title">
+    <h2 id="news-title">Novedades</h2>
+    <div id="news-content" role="region" aria-label="Historial de cambios" tabindex="0"></div>
+    <form method="dialog" class="actions"><button>Listo</button></form>
+  </dialog>
+  <div id="board" hidden>
+    <canvas id="canvas" tabindex="0" aria-label="Juego Joey"></canvas>
+    <button id="return-launcher" type="button" hidden>Volver al launcher</button>
+    <form id="chat-compose" hidden>
+      <input id="chat-text" type="text" maxlength="240" autocomplete="off" enterkeyhint="send" placeholder="Escribí un mensaje" aria-label="Mensaje privado">
+      <button type="submit">Enviar</button>
+    </form>
+    <p id="duel-status" role="status"></p>
+    <div id="duel-loading" hidden>
+      <div><progress aria-label="Cargando el juego"></progress><p id="loading-message" role="status"></p></div>
+    </div>
+  </div>
+  <script type="module" src="./main.mjs"></script>
+</body>
+</html>
