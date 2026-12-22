@@ -193,6 +193,9 @@ for (const nombre of datosJuego) {
   const campo = $(nombre);
   campo.value = limitar(parametros.get(nombre) ?? "", campo.maxLength);
 }
+if (location.hash && datosJuego.some(nombre => parametros.has(nombre))) {
+  history.replaceState(null, "", location.pathname + location.search);
+}
 $("datos").open = datosJuego.some((nombre) => $(nombre).value !== "");
 
 let usuario = null;
