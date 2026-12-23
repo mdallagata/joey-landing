@@ -6,7 +6,7 @@ Este repositorio contiene la página pública de la beta cerrada de *Yu-Gi-Oh! P
 
 ## Probar la beta
 
-Android 1.37 · Windows 123 · Joey.app 81 · paquete Mac 128 · Web 0.1.32
+Android 1.38 · Windows 124 · Joey.app 82 · paquete Mac 129 · Web 0.1.33
 
 En **Online → Duelos en vivo** podés mirar partidas normales de amigos y partidas Ranked. Vas a ver nombres, rangos y puntos de vida. El juego abierto te avisa cuando un amigo se conecta, busca Ranked o te invita. Al terminar, el marcador entre ambos se calcula con el historial de ese equipo.
 
