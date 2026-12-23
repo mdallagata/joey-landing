@@ -46,13 +46,13 @@
 <div class="panel pipes">
 <p style="margin-top:0">Necesitás tu propia copia del juego de PC. Buscá <strong>data.dat</strong> en la carpeta del original. Si querés las voces, copiá también <strong>Voice.dat</strong>. Las descargas no incluyen esos archivos.</p>
 <div class="platforms">
-<article><h3 class="mk">Navegador · 0.1.35</h3><ol><li>Abrí la página en Chrome, Safari o Edge. En iPhone, instalala desde Compartir → Agregar a inicio.</li><li>Tocá «Elegir archivos» y seleccioná <strong>data.dat</strong>. <strong>Voice.dat</strong> y <strong>hd.dat</strong> son opcionales.</li><li>Entrá con Google y tocá «Abrir juego». No hace falta descargar nada.</li></ol>
+<article><h3 class="mk">Navegador · 0.1.36</h3><ol><li>Abrí la página en Chrome, Safari o Edge. En iPhone, instalala desde Compartir → Agregar a inicio.</li><li>Tocá «Elegir archivos» y seleccioná <strong>data.dat</strong>. <strong>Voice.dat</strong> y <strong>hd.dat</strong> son opcionales.</li><li>Entrá con Google y tocá «Abrir juego». No hace falta descargar nada.</li></ol>
 <a class="btn main" href="./jugar/">Jugar en el navegador</a></article>
-<article><h3 class="mk">Android · 1.40</h3><ol><li>Instalá el APK en el celular.</li><li>Pasá los archivos del juego al teléfono.</li><li>En el launcher, tocá «Elegir archivos» e importá <strong>data.dat</strong>. Podés importar <strong>Voice.dat</strong> y <strong>hd.dat</strong> en el mismo paso.</li></ol>
+<article><h3 class="mk">Android · 1.41</h3><ol><li>Instalá el APK en el celular.</li><li>Pasá los archivos del juego al teléfono.</li><li>En el launcher, tocá «Elegir archivos» e importá <strong>data.dat</strong>. Podés importar <strong>Voice.dat</strong> y <strong>hd.dat</strong> en el mismo paso.</li></ol>
 <a class="btn main" href="https://raw.githubusercontent.com/mdallagata/joey-releases/main/joey.apk">Descargar APK</a></article>
-<article><h3 class="mk">Windows · 126</h3><ol><li>Descomprimí el ZIP.</li><li>Abrí <strong>joey.exe</strong> con doble clic. Si ya lo tenés instalado, abrilo desde tu carpeta para actualizarlo ahí mismo.</li><li>En el launcher, tocá «Elegir archivos» para importar <strong>data.dat</strong> y, si los tenés, <strong>Voice.dat</strong> y <strong>hd.dat</strong>.</li></ol>
+<article><h3 class="mk">Windows · 127</h3><ol><li>Descomprimí el ZIP.</li><li>Abrí <strong>joey.exe</strong> con doble clic. Si ya lo tenés instalado, abrilo desde tu carpeta para actualizarlo ahí mismo.</li><li>En el launcher, tocá «Elegir archivos» para importar <strong>data.dat</strong> y, si los tenés, <strong>Voice.dat</strong> y <strong>hd.dat</strong>.</li></ol>
 <a class="btn main" href="https://raw.githubusercontent.com/mdallagata/joey-releases/main/windows/joey_windows.zip">Descargar para Windows</a></article>
-<article><h3 class="mk">Mac · Joey.app 84</h3><ol><li>Descomprimí el ZIP.</li><li>Mové <strong>Joey.app</strong> a Aplicaciones.</li><li>En el launcher, tocá «Elegir archivos» para importar <strong>data.dat</strong> y los archivos opcionales.</li></ol>
+<article><h3 class="mk">Mac · Joey.app 85</h3><ol><li>Descomprimí el ZIP.</li><li>Mové <strong>Joey.app</strong> a Aplicaciones.</li><li>En el launcher, tocá «Elegir archivos» para importar <strong>data.dat</strong> y los archivos opcionales.</li></ol>
 <a class="btn main" href="https://raw.githubusercontent.com/mdallagata/joey-releases/main/mac/app/Joey.zip">Descargar para Mac</a></article>
 </div>
 <p>El juego busca actualizaciones al abrirse. Para entrar necesitás conexión y una cuenta de Google. Usá la misma en todos tus dispositivos para seguir con tu partida. En Mac también está el <a href="https://raw.githubusercontent.com/mdallagata/joey-releases/main/mac/joey_mac.zip">paquete para compilar</a>.</p>
@@ -82,8 +82,8 @@
 {
 const P = {
   tareas: [
-    {t:"Cartas de Joey probadas", d:"331 de 350: 191 de 194 monstruos, 74 de 84 magias y 66 de 72 trampas.", p:94},
-    {t:"Duelos comparados con el original", d:"346 duelos grabados del juego de PC de 2004 salen idénticos: cada robo, jugada y daño.", p:100},
+    {t:"Cartas de Joey probadas", d:"345 de 350: 193 de 194 monstruos, 82 de 84 magias y 70 de 72 trampas.", p:98},
+    {t:"Duelos comparados con el original", d:"375 duelos grabados del juego de PC de 2004 salen idénticos: cada robo, jugada y daño.", p:100},
     {t:"Pantallas del juego", d:"Título, menús, lista de cartas, armado de mazo, duelo, premios y launchers con el estilo del original. Faltan detalles finos y la opción de sets FULL.", p:90},
     {t:"Animaciones del duelo", d:"Hechas a partir del código original: robos, ataques, daño, invocaciones, fusión, moneda, dado e íconos de relación. Falta comparar algunas en detalle.", p:85},
     {t:"Duelos online", d:"Partidas normales y Ranked por temporadas, revancha, espectadores, chat y avisos en Android. Falta más prueba con jugadores reales.", p:85},
@@ -114,6 +114,7 @@ const P = {
     {v:"443", d:"cartas con efecto propio, manejadas por 482 funciones que se agrupan en unas 60 familias"}
   ],
   log: [
+    {at:"23 dic", t:"Android 1.41, Windows 127, Joey.app 85, Mac 132 y Web 0.1.36. 345 de 350 cartas de Joey probadas. La campaña se puede jugar con hasta 10 versiones de atraso. Para jugar online, los dos tienen que actualizar."},
     {at:"23 dic", t:"Android 1.40, Windows 126, Joey.app 84, Mac 131 y Web 0.1.35. Al entrar en Batalla con un solo atacante y un solo objetivo, el ataque sale solo."},
     {at:"23 dic", t:"Android 1.39, Windows 125, Joey.app 83, Mac 130 y Web 0.1.34. Corregidos Vengeful Bog Spirit y los tributos de Joey con un monstruo robado. 331 de 350 cartas probadas. Para jugar online, los dos tienen que actualizar."},
     {at:"23 dic", t:"Android 1.38, Windows 124, Joey.app 82, Mac 129 y Web 0.1.33. Kuriboh ya funciona, tocás una carta ganada para verla en grande y el armado de mazo marca las nuevas. Para jugar online, los dos tienen que actualizar."},
