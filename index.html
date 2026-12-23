@@ -5,94 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Joey the Passion · El juego de PC de 2004, rehecho para hoy</title>
 <meta name="description" content="Estoy rehaciendo desde cero Yu-Gi-Oh! Power of Chaos: Joey the Passion para jugarlo en Android, Windows, Mac y el navegador, con duelos online.">
-<meta name="theme-color" content="#2c3565">
+<meta name="theme-color" content="#c9e2ee">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700;800&display=swap" rel="stylesheet">
-<style>
-/* Las vistas del juego llevadas a la web: cancha azul, alambrada, pergamino con ladrillos, tablas de madera y chapas de acero.
-   Todo dibujado con CSS y SVG propios, sin imagenes del juego. */
-:root{color-scheme:light;--court:#3b477f;--court2:#2c3565;--paper:#fbe6ad;--paper2:#f2d48c;--ink:#3a2210;--soft:#6a4a2a;--red:#8c1a12;--navy:#1b2650;--gold:#e8b52c;--rule:rgba(90,52,20,.28);--ok:#3f8f3c;--brick:20px}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:16px;background:var(--court2)}
-body{margin:0;color:var(--ink);font:17px/1.55 "Archivo",system-ui,sans-serif;overflow-x:clip;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2256%22 height=%2256%22%3E%3Cg fill=%22none%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M-6 -6L62 62M62 -6L-6 62%22 stroke=%22%23141b3a%22 stroke-width=%227%22 opacity=%22.45%22 transform=%22translate%282 3%29%22/%3E%3Cpath d=%22M-6 -6L62 62M62 -6L-6 62%22 stroke=%22%2317605f%22 stroke-width=%225%22/%3E%3Cpath d=%22M-6 -7L62 61M62 -7L-6 61%22 stroke=%22%233fa7a0%22 stroke-width=%221.6%22/%3E%3C/g%3E%3Ccircle cx=%2228%22 cy=%2228%22 r=%225%22 fill=%22%231d6f6c%22/%3E%3Ccircle cx=%2227%22 cy=%2227%22 r=%222%22 fill=%22%235cc2ba%22/%3E%3C/svg%3E") 0 0/56px,linear-gradient(var(--court),var(--court2)) fixed}
-h1,h2,h3,.mk,.plank,.btn,.gold{font-family:"Archivo Black","Archivo",sans-serif;font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
-a{color:var(--red);font-weight:700}
-p{margin:12px 0 0}
-.wrap{max-width:1080px;margin:0 auto;padding:clamp(20px,4vw,44px) 16px;display:grid;gap:clamp(34px,5vw,58px)}
-.wrap>*{grid-column:1}
-/* pergamino con borde de ladrillos */
-.panel{position:relative;padding:clamp(14px,3vw,34px);border:var(--brick) solid #a96a3b;border-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2296%22 height=%2296%22%3E%3Cpath d=%22M0 0h96v96H0zM24 24v48h48V24z%22 fill=%22%234a2a14%22 fill-rule=%22evenodd%22/%3E%3Crect x=%220.75%22 y=%220.75%22 width=%2222.5%22 height=%2210.5%22 fill=%22%23bf8250%22/%3E%3Cpath d=%22M0.75 1.5h22.5%22 stroke=%22%23e9b98a%22 stroke-width=%221.5%22 opacity=%22.7%22/%3E%3Cpath d=%22M0.75 10.5h22.5%22 stroke=%22%236b3c1c%22 stroke-width=%221.5%22 opacity=%22.55%22/%3E%3Crect x=%2224.75%22 y=%220.75%22 width=%2222.5%22 height=%2210.5%22 fill=%22%23b17242%22/%3E%3Cpath d=%22M24.75 1.5h22.5%22 stroke=%22%23e9b98a%22 stroke-width=%221.5%22 opacity=%22.7%22/%3E%3Cpath d=%22M24.75 10.5h22.5%22 stroke=%22%236b3c1c%22 stroke-width=%221.5%22 opacity=%22.55%22/%3E%3Crect x=%2248.75%22 y=%220.75%22 width=%2222.5%22 height=%2210.5%22 fill=%22%23c98f5c%22/%3E%3Cpath d=%22M48.75 1.5h22.5%22 stroke=%22%23e9b98a%22 stroke-width=%221.5%22 opacity=%22.7%22/%3E%3Cpath d=%22M48.75 10.5h22.5%22 stroke=%22%236b3c1c%22 stroke-width=%221.5%22 opacity=%22.55%22/%3E%3Crect x=%2272.75%22 y=%220.75%22 width=%2222.5%22 height=%2210.5%22 fill=%22%23a96a3b%22/%3E%3Cpath d=%22M72.75 1.5h22.5%22 stroke=%22%23e9b98a%22 stroke-width=%221.5%22 opacity=%22.7%22/%3E%3Cpath d=%22M72.75 10.5h22.5%22 stroke=%22%236b3c1c%22 stroke-width=%221.5%22 opacity=%22.55%22/%3E%3Crect x=%220.75%22 y=%2212.75%22 width=%2210.5%22 height=%2210.5%22 fill=%22%23bf8250%22/%3E%3Cpath d=%22M0.75 13.5h10.5%22 stroke=%22%23e9b98a%22 stroke-width=%221.5%22 opacity=%22.7%22/%3E%3Cpath d=%22M0.75 22.5h10.5%22 stroke=%22%236b3c1c%22 stroke-width=%221.5%22 opacity=%22.55%22/%3E%3Crect x=%2212.75%22 y=%2212.75%22 width=%2222.5%22 height=%2210.5%22 fill=%22%23b17242%22/%3E%3Cpath d=%22M12.75 13.5h22.5%22 stroke=%22%23e9b98a%22 stroke-width=%221.5%22 opacity=%22.7%22/%3E%3Cpath d=%22M12.75 22.5h22.5%22 stroke=%22%236b3c1c%22 stroke-width=%221.5%22 opacity=%22.55%22/%3E%3Crect x=%2236.75%22 y=%2212.75%22 width=%2222.5%22 height=%2210.5%22 fill=%22%23c98f5c%22/%3E%3Cpath d=%22M36.75 13.5h22.5%22 stroke=%22%23e9b98a%22 stroke-width=%221.5%22 opacity=%22.7%22/%3E%3Cpath d=%22M36.75 22.5h22.5%22 stroke=%22%236b3c1c%22 stroke-width=%221.5%22 opacity=%22.55%22/%3E%3Crect x=%2260.75%22 y=%2212.75%22 width=%2222.5%22 height=%2210.5%22 fill=%22%23a96a3b%22/%3E%3Cpath d=%22M60.75 13.5h22.5%22 stroke=%22%23e9b98a%22 stroke-width=%221.5%22 opacity=%22.7%22/%3E%3Cpath d=%22M60.75 22.5h22.5%22 stroke=%22%236b3c1c%22 stroke-width=%221.5%22 opacity=%22.55%22/%3E%3Crect x=%2284.75%22 y=%2212.75%22 width=%2210.5%22 height=%2210.5%22 fill=%22%23bf8250%22/%3E%3Cpath d=%22M84.75 13.5h10.5%22 stroke=%22%23e9b98a%22 stroke-width=%221.5%22 opacity=%22.7%22/%3E%3Cpath d=%22M84.75 22.5h10.5%22 stroke=%22%236b3c1c%22 stroke-width=%221.5%22 opacity=%22.55%22/%3E%3Crect x=%220.75%22 y=%2272.75%22 width=%2222.5%22 height=%2210.5%22 fill=%22%23b17242%22/%3E%3Cpath d=%22M0.75 73.5h22.5%22 stroke=%22%23e9b98a%22 stroke-width=%221.5%22 opacity=%22.7%22/%3E%3Cpath d=%22M0.75 82.5h22.5%22 stroke=%22%236b3c1c%22 stroke-width=%221.5%22 opacity=%22.55%22/%3E%3Crect x=%2224.75%22 y=%2272.75%22 width=%2222.5%22 height=%2210.5%22 fill=%22%23c98f5c%22/%3E%3Cpath d=%22M24.75 73.5h22.5%22 stroke=%22%23e9b98a%22 stroke-width=%221.5%22 opacity=%22.7%22/%3E%3Cpath d=%22M24.75 82.5h22.5%22 stroke=%22%236b3c1c%22 stroke-width=%221.5%22 opacity=%22.55%22/%3E%3Crect x=%2248.75%22 y=%2272.75%22 width=%2222.5%22 height=%2210.5%22 fill=%22%23a96a3b%22/%3E%3Cpath d=%22M48.75 73.5h22.5%22 stroke=%22%23e9b98a%22 stroke-width=%221.5%22 opacity=%22.7%22/%3E%3Cpath d=%22M48.75 82.5h22.5%22 stroke=%22%236b3c1c%22 stroke-width=%221.5%22 opacity=%22.55%22/%3E%3Crect x=%2272.75%22 y=%2272.75%22 width=%2222.5%22 height=%2210.5%22 fill=%22%23bf8250%22/%3E%3Cpath d=%22M72.75 73.5h22.5%22 stroke=%22%23e9b98a%22 stroke-width=%221.5%22 opacity=%22.7%22/%3E%3Cpath d=%22M72.75 82.5h22.5%22 stroke=%22%236b3c1c%22 stroke-width=%221.5%22 opacity=%22.55%22/%3E%3Crect x=%220.75%22 y=%2284.75%22 width=%2210.5%22 height=%2210.5%22 fill=%22%23b17242%22/%3E%3Cpath d=%22M0.75 85.5h10.5%22 stroke=%22%23e9b98a%22 stroke-width=%221.5%22 opacity=%22.7%22/%3E%3Cpath d=%22M0.75 94.5h10.5%22 stroke=%22%236b3c1c%22 stroke-width=%221.5%22 opacity=%22.55%22/%3E%3Crect x=%2212.75%22 y=%2284.75%22 width=%2222.5%22 height=%2210.5%22 fill=%22%23c98f5c%22/%3E%3Cpath d=%22M12.75 85.5h22.5%22 stroke=%22%23e9b98a%22 stroke-width=%221.5%22 opacity=%22.7%22/%3E%3Cpath d=%22M12.75 94.5h22.5%22 stroke=%22%236b3c1c%22 stroke-width=%221.5%22 opacity=%22.55%22/%3E%3Crect x=%2236.75%22 y=%2284.75%22 width=%2222.5%22 height=%2210.5%22 fill=%22%23a96a3b%22/%3E%3Cpath d=%22M36.75 85.5h22.5%22 stroke=%22%23e9b98a%22 stroke-width=%221.5%22 opacity=%22.7%22/%3E%3Cpath d=%22M36.75 94.5h22.5%22 stroke=%22%236b3c1c%22 stroke-width=%221.5%22 opacity=%22.55%22/%3E%3Crect x=%2260.75%22 y=%2284.75%22 width=%2222.5%22 height=%2210.5%22 fill=%22%23bf8250%22/%3E%3Cpath d=%22M60.75 85.5h22.5%22 stroke=%22%23e9b98a%22 stroke-width=%221.5%22 opacity=%22.7%22/%3E%3Cpath d=%22M60.75 94.5h22.5%22 stroke=%22%236b3c1c%22 stroke-width=%221.5%22 opacity=%22.55%22/%3E%3Crect x=%2284.75%22 y=%2284.75%22 width=%2210.5%22 height=%2210.5%22 fill=%22%23b17242%22/%3E%3Cpath d=%22M84.75 85.5h10.5%22 stroke=%22%23e9b98a%22 stroke-width=%221.5%22 opacity=%22.7%22/%3E%3Cpath d=%22M84.75 94.5h10.5%22 stroke=%22%236b3c1c%22 stroke-width=%221.5%22 opacity=%22.55%22/%3E%3Crect x=%220.75%22 y=%2224.75%22 width=%2222.5%22 height=%2210.5%22 fill=%22%23c98f5c%22/%3E%3Cpath d=%22M0.75 25.5h22.5%22 stroke=%22%23e9b98a%22 stroke-width=%221.5%22 opacity=%22.7%22/%3E%3Cpath d=%22M0.75 34.5h22.5%22 stroke=%22%236b3c1c%22 stroke-width=%221.5%22 opacity=%22.55%22/%3E%3Crect x=%220.75%22 y=%2236.75%22 width=%2210.5%22 height=%2210.5%22 fill=%22%23a96a3b%22/%3E%3Cpath d=%22M0.75 37.5h10.5%22 stroke=%22%23e9b98a%22 stroke-width=%221.5%22 opacity=%22.7%22/%3E%3Cpath d=%22M0.75 46.5h10.5%22 stroke=%22%236b3c1c%22 stroke-width=%221.5%22 opacity=%22.55%22/%3E%3Crect x=%2212.75%22 y=%2236.75%22 width=%2210.5%22 height=%2210.5%22 fill=%22%23bf8250%22/%3E%3Cpath d=%22M12.75 37.5h10.5%22 stroke=%22%23e9b98a%22 stroke-width=%221.5%22 opacity=%22.7%22/%3E%3Cpath d=%22M12.75 46.5h10.5%22 stroke=%22%236b3c1c%22 stroke-width=%221.5%22 opacity=%22.55%22/%3E%3Crect x=%220.75%22 y=%2248.75%22 width=%2222.5%22 height=%2210.5%22 fill=%22%23b17242%22/%3E%3Cpath d=%22M0.75 49.5h22.5%22 stroke=%22%23e9b98a%22 stroke-width=%221.5%22 opacity=%22.7%22/%3E%3Cpath d=%22M0.75 58.5h22.5%22 stroke=%22%236b3c1c%22 stroke-width=%221.5%22 opacity=%22.55%22/%3E%3Crect x=%220.75%22 y=%2260.75%22 width=%2210.5%22 height=%2210.5%22 fill=%22%23c98f5c%22/%3E%3Cpath d=%22M0.75 61.5h10.5%22 stroke=%22%23e9b98a%22 stroke-width=%221.5%22 opacity=%22.7%22/%3E%3Cpath d=%22M0.75 70.5h10.5%22 stroke=%22%236b3c1c%22 stroke-width=%221.5%22 opacity=%22.55%22/%3E%3Crect x=%2212.75%22 y=%2260.75%22 width=%2210.5%22 height=%2210.5%22 fill=%22%23a96a3b%22/%3E%3Cpath d=%22M12.75 61.5h10.5%22 stroke=%22%23e9b98a%22 stroke-width=%221.5%22 opacity=%22.7%22/%3E%3Cpath d=%22M12.75 70.5h10.5%22 stroke=%22%236b3c1c%22 stroke-width=%221.5%22 opacity=%22.55%22/%3E%3Crect x=%2272.75%22 y=%2224.75%22 width=%2222.5%22 height=%2210.5%22 fill=%22%23bf8250%22/%3E%3Cpath d=%22M72.75 25.5h22.5%22 stroke=%22%23e9b98a%22 stroke-width=%221.5%22 opacity=%22.7%22/%3E%3Cpath d=%22M72.75 34.5h22.5%22 stroke=%22%236b3c1c%22 stroke-width=%221.5%22 opacity=%22.55%22/%3E%3Crect x=%2272.75%22 y=%2236.75%22 width=%2210.5%22 height=%2210.5%22 fill=%22%23b17242%22/%3E%3Cpath d=%22M72.75 37.5h10.5%22 stroke=%22%23e9b98a%22 stroke-width=%221.5%22 opacity=%22.7%22/%3E%3Cpath d=%22M72.75 46.5h10.5%22 stroke=%22%236b3c1c%22 stroke-width=%221.5%22 opacity=%22.55%22/%3E%3Crect x=%2284.75%22 y=%2236.75%22 width=%2210.5%22 height=%2210.5%22 fill=%22%23c98f5c%22/%3E%3Cpath d=%22M84.75 37.5h10.5%22 stroke=%22%23e9b98a%22 stroke-width=%221.5%22 opacity=%22.7%22/%3E%3Cpath d=%22M84.75 46.5h10.5%22 stroke=%22%236b3c1c%22 stroke-width=%221.5%22 opacity=%22.55%22/%3E%3Crect x=%2272.75%22 y=%2248.75%22 width=%2222.5%22 height=%2210.5%22 fill=%22%23a96a3b%22/%3E%3Cpath d=%22M72.75 49.5h22.5%22 stroke=%22%23e9b98a%22 stroke-width=%221.5%22 opacity=%22.7%22/%3E%3Cpath d=%22M72.75 58.5h22.5%22 stroke=%22%236b3c1c%22 stroke-width=%221.5%22 opacity=%22.55%22/%3E%3Crect x=%2272.75%22 y=%2260.75%22 width=%2210.5%22 height=%2210.5%22 fill=%22%23bf8250%22/%3E%3Cpath d=%22M72.75 61.5h10.5%22 stroke=%22%23e9b98a%22 stroke-width=%221.5%22 opacity=%22.7%22/%3E%3Cpath d=%22M72.75 70.5h10.5%22 stroke=%22%236b3c1c%22 stroke-width=%221.5%22 opacity=%22.55%22/%3E%3Crect x=%2284.75%22 y=%2260.75%22 width=%2210.5%22 height=%2210.5%22 fill=%22%23b17242%22/%3E%3Cpath d=%22M84.75 61.5h10.5%22 stroke=%22%23e9b98a%22 stroke-width=%221.5%22 opacity=%22.7%22/%3E%3Cpath d=%22M84.75 70.5h10.5%22 stroke=%22%236b3c1c%22 stroke-width=%221.5%22 opacity=%22.55%22/%3E%3Cpath d=%22M24 24h48v48H24z%22 fill=%22none%22 stroke=%22%234a2a14%22 stroke-width=%221.5%22/%3E%3C/svg%3E") 24 round;background:radial-gradient(90% 70% at 15% 10%,#fff3c9,transparent 70%),radial-gradient(70% 60% at 90% 90%,#e9c679,transparent 75%),linear-gradient(var(--paper),var(--paper2));background-clip:padding-box;box-shadow:0 0 0 2px #2b170a,8px 12px 0 rgba(10,14,40,.45)}
-/* canos de acero en dos esquinas */
-.pipes::before,.pipes::after{content:"";position:absolute;width:92px;height:120px;pointer-events:none;border:0 solid #8fb4cc;filter:drop-shadow(0 0 0 #1d3245) drop-shadow(0 2px 0 #35566e)}
-.pipes::before{top:calc(-1*var(--brick) + 10px);right:calc(-1*var(--brick) - 12px);border-width:11px 11px 0 0;border-top-right-radius:20px;border-image:none}
-.pipes::after{bottom:calc(-1*var(--brick) + 10px);left:calc(-1*var(--brick) - 12px);border-width:0 0 11px 11px;border-bottom-left-radius:20px}
-/* tabla dorada de titulo */
-.gold{display:block;width:fit-content;max-width:100%;margin:0 auto clamp(-20px,-2vw,-12px);position:relative;z-index:1;padding:12px clamp(22px,5vw,54px);text-align:center;color:#fff6d8;font-size:clamp(22px,3.6vw,34px);text-transform:uppercase;letter-spacing:.01em;-webkit-text-stroke:5px #3a2210;paint-order:stroke fill;
- background:repeating-linear-gradient(1deg,rgba(90,60,0,.20) 0 1px,transparent 1px 7px),repeating-linear-gradient(-.6deg,rgba(255,250,190,.25) 0 2px,transparent 2px 13px),linear-gradient(#e9c94a,#b98e1f);
- clip-path:polygon(0 6%,1% 0,99% 3%,100% 22%,99.3% 40%,100% 62%,99% 100%,60% 98%,1% 100%,0 72%,.8% 50%,0 30%)}
-/* botones: tablas de madera */
-.btn{display:inline-block;padding:14px 20px;text-align:center;text-decoration:none;color:#fff6e4;font-size:17px;-webkit-text-stroke:4px #2b170a;paint-order:stroke fill;border:2px solid #2b170a;border-radius:3px;box-shadow:3px 5px 0 rgba(43,23,10,.45);
- background:repeating-linear-gradient(.8deg,rgba(40,15,0,.22) 0 1px,transparent 1px 6px),repeating-linear-gradient(-.5deg,rgba(255,200,140,.16) 0 2px,transparent 2px 11px),linear-gradient(#b66f38,#83431c)}
-.btn.main{background:repeating-linear-gradient(.8deg,rgba(90,60,0,.22) 0 1px,transparent 1px 6px),linear-gradient(#efcf52,#b98a1c)}
-.btn:hover{filter:brightness(1.12)}.btn:active{translate:2px 3px;box-shadow:1px 2px 0 rgba(43,23,10,.45)}
-:is(a,summary,[tabindex]):focus-visible{outline:3px solid var(--navy);outline-offset:3px}
-/* portada */
-.hero{text-align:center;color:#fff}
-.hero h1{font-size:clamp(38px,8.4vw,86px);color:#ffd23c;-webkit-text-stroke:clamp(7px,1.3vw,12px) #3a1c08;paint-order:stroke fill;text-shadow:0 6px 0 #1a1030;text-transform:uppercase}
-.hero p{font-weight:700;font-size:clamp(17px,2.2vw,21px);max-width:34em;margin-inline:auto;text-shadow:0 2px 0 #141b3a,0 0 14px #141b3a}
-.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:14px}
-.chip{padding:5px 12px;border:2px solid #22384a;border-radius:3px;background:linear-gradient(#dcebf4,#a9c6d8);color:var(--navy);font-weight:800;font-size:14px}
-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:22px}
-.what{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(18px,3vw,38px);align-items:start}
-.what p:first-child{margin-top:0;font-size:1.14em}
-h3{color:var(--red);font-size:21px}
-.plates{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-/* chapa de acero */
-.plate{padding:11px 14px;border:2px solid #22384a;border-left:7px solid var(--c,#5a86a8);background:repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 1px,transparent 1px 4px),linear-gradient(#dbeaf3,#a8c4d6);color:var(--navy);box-shadow:3px 4px 0 rgba(43,23,10,.28)}
-.plate b{display:block;font-family:"Archivo Black";font-weight:400;font-size:17px;line-height:1.2}
-.platforms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin:22px 0}
-.platforms article{display:flex;flex-direction:column;padding:16px;border:2px solid #22384a;background:repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 1px,transparent 1px 4px),linear-gradient(#e2eef5,#b3ccdb);color:#16213f;box-shadow:4px 5px 0 rgba(43,23,10,.3)}
-.platforms h3{font-size:22px;color:var(--navy)}
-  .platforms .btn{padding-inline:10px;font-size:16px;flex:none}
-.platforms ol{padding-left:20px;margin:12px 0 18px;flex:1}.platforms li+li{margin-top:5px}
-/* desplegables */
-details>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px;font-family:"Archivo Black";font-size:clamp(20px,3vw,27px);line-height:1.15;color:var(--red)}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"";flex:none;width:13px;height:13px;border:solid var(--red);border-width:0 5px 5px 0;rotate:45deg;margin:0 8px 6px;transition:rotate .2s}
-details[open]>summary::after{rotate:225deg;margin-bottom:-6px}
-details[open]>summary{padding-bottom:16px;border-bottom:2px solid var(--rule);margin-bottom:18px}
-details section+section{margin-top:34px}
-h2.sub{font-size:clamp(20px,2.6vw,25px);color:var(--navy)}
-.muted{color:var(--soft)}
-.bar{height:14px;border:2px solid var(--ink);background:#e2d2a8;overflow:hidden}
-.bar>i{display:block;height:100%;width:0;background:linear-gradient(#e6b532,#b07d13);transition:width .9s ease}
-.ph{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:13px 0;border-bottom:1px solid var(--rule)}
-.ph b,.ph .v{font-family:"Archivo Black";font-weight:400;font-size:18px}.ph .v{color:var(--navy)}
-.ph .d,.ph .bar{grid-column:1/-1}.ph .d{font-size:15.5px}
-.done .bar>i{background:linear-gradient(#5fae4c,#2f7a2d)}.ph.done .v{color:#2a6b28}
-.planks{display:grid;gap:10px;margin-top:16px}
-.plank{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 14px;border:2px solid #2b170a;color:#fff6e4;box-shadow:3px 4px 0 rgba(43,23,10,.35);background:repeating-linear-gradient(.6deg,rgba(40,15,0,.22) 0 1px,transparent 1px 6px),linear-gradient(#9c5a2b,#6f3615)}
-.plank .n{font-size:26px;text-align:center}.plank .t{font-size:19px}.plank .st{font-size:14px;white-space:nowrap}
-.plank .s{grid-column:2/-1;font:600 15px/1.4 "Archivo",sans-serif}.plank .bar{grid-column:2/-1}
-.plank.now{color:var(--ink);background:repeating-linear-gradient(.6deg,rgba(90,60,0,.18) 0 1px,transparent 1px 6px),linear-gradient(#efd268,#cf9f2e)}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:16px}
-.fact{padding:12px 14px;border:2px solid #22384a;background:linear-gradient(#dbeaf3,#b0cad9);color:#16213f}
-.fact .mk{font-size:30px;color:var(--navy)}.fact p{margin:4px 0 0;color:inherit;font-size:15.5px}
-.log-scroll{max-height:min(440px,65vh);overflow-y:auto;scrollbar-gutter:stable;scrollbar-color:#83431c #e2d2a8;margin-top:6px;padding-right:12px}
-.log{list-style:none;padding:0;margin:0}.log li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--rule)}.log li:last-child{border:0}
-.log time{font-weight:800;color:var(--red);white-space:nowrap}
-footer{background:rgba(15,20,52,.86);color:#dfe5ff;font-size:14.5px;padding:22px 16px;text-align:center}footer p{max-width:62em;margin:0 auto}
-@media(max-width:720px){:root{--brick:14px}.what{grid-template-columns:minmax(0,1fr)}.pipes::before,.pipes::after{display:none}.btn{flex:1 1 calc(50% - 6px);padding:13px 8px;font-size:15px;display:grid;place-items:center}nav{gap:10px}.panel{box-shadow:0 0 0 2px #2b170a,3px 7px 0 rgba(10,14,40,.45)}.wrap{padding-inline:10px}.log li{grid-template-columns:1fr;gap:2px}.plank{grid-template-columns:30px minmax(0,1fr)}.plank .st{grid-column:2/-1}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-</style>
+<link rel="stylesheet" href="estilo.css">
 </head>
 <body>
 <main class="wrap">
 <header class="hero">
   <div class="chips"><span class="chip">Proyecto personal · no oficial</span><span class="chip" id="liveT">Beta cerrada</span></div>
   <h1>Joey the Passion</h1>
-  <p>El juego de cartas de PC de 2004, rehecho desde cero para jugarlo hoy en el celular, la computadora o el navegador.</p>
+  <p>El juego de cartas de PC de 2004, rehecho desde cero para jugarlo hoy en Android, Windows, Mac o directo desde el navegador.</p>
   <nav aria-label="Beta">
     <a class="btn main" href="./jugar/">Jugar en el navegador</a>
     <a class="btn" href="#descargas">Descargar la beta</a>
@@ -104,32 +28,34 @@ footer{background:rgba(15,20,52,.86);color:#dfe5ff;font-size:14.5px;padding:22px
 <section id="que-es"><h2 class="gold">Qué es esto</h2>
 <div class="panel pipes"><div class="what">
 <div>
-<p><strong>Yu-Gi-Oh! Power of Chaos: Joey the Passion</strong> salió para Windows en 2004. Jugás duelos contra Joey, ganás cartas y armás tu mazo. Nunca tuvo versión para celular ni para Mac.</p>
-<p>Lo estoy rehaciendo yo solo, en mi tiempo libre. No es un emulador: es un programa nuevo, que escribo estudiando cómo funciona el original por dentro.</p>
+<p><strong>Yu-Gi-Oh! Power of Chaos: Joey the Passion</strong> es un juego de cartas de 2004. Jugás duelos contra Joey, ganás cartas y armás tu mazo. Salió solamente para Windows.</p>
+<p>Lo estoy rehaciendo yo solo, en mi tiempo libre, para que se pueda jugar hoy en <strong>Android, Windows, Mac y el navegador</strong>. La versión web se abre sin instalar nada y es la que sirve para jugar en iPhone, iPad, Linux o cualquier equipo con un navegador actual.</p>
+<p>No es un emulador: es un programa nuevo, que escribo estudiando cómo funciona el original por dentro. Todas las versiones usan el mismo juego y la misma cuenta, así que podés empezar en el celular y seguir en la computadora, o jugar online contra alguien que esté en otro sistema.</p>
 <p>La regla principal es que se juegue <strong>igual que el de 2004</strong>. Para comprobarlo grabo duelos del juego original y los comparo con el mío, jugada por jugada. Así reviso cada carta y también cómo piensa Joey.</p>
-<p>Es gratis. No incluye las imágenes, los sonidos ni los textos del juego: para usarlo necesitás tu propia copia de PC.</p>
+<p>Es gratis. No incluye las imágenes, los sonidos ni los textos del original: para usarlo, en cualquiera de las versiones, necesitás los archivos de tu propia copia de PC.</p>
 </div>
 <ul class="plates" aria-label="Lo que se agrega al original">
-<li class="plate" style="--c:#3f8f3c"><b>En cualquier pantalla</b>Android, Windows, Mac y navegador, también en vertical.</li>
-<li class="plate" style="--c:#2f6fd0"><b>Duelos online</b>Con amigos o en Ranked, con chat, revancha y espectadores.</li>
+<li class="plate" style="--c:#3f8f3c"><b>En cualquier pantalla</b>Celular, computadora o navegador, en horizontal y en vertical.</li>
+<li class="plate" style="--c:#2f6fd0"><b>Duelos online</b>Con amigos o en Ranked, con chat, revancha y espectadores. Se cruzan todas las versiones.</li>
 <li class="plate" style="--c:#d9a21b"><b>Tu partida te sigue</b>Queda en la nube y la retomás en cualquier dispositivo.</li>
-<li class="plate" style="--c:#a33a2a"><b>Más cómodo</b>60 FPS, velocidad ×2, cartas que se arrastran y actualizaciones automáticas.</li>
+<li class="plate" style="--c:#a33a2a"><b>Más cómodo</b>60 FPS, velocidad ×2, cartas que se arrastran, imágenes HD opcionales y actualizaciones automáticas.</li>
 </ul>
 </div></div></section>
 
 <section id="descargas"><h2 class="gold">Probá la beta</h2>
 <div class="panel pipes">
 <p style="margin-top:0">Necesitás tu propia copia del juego de PC. Buscá <strong>data.dat</strong> en la carpeta del original. Si querés las voces, copiá también <strong>Voice.dat</strong>. Las descargas no incluyen esos archivos.</p>
-<p><strong>iPhone y navegador</strong> · <a href="./jugar/">Abrí Joey Web 0.1.31</a>, elegí <strong>data.dat</strong>, iniciá sesión con Google y tocá «Abrir juego». Usá la misma cuenta en todos tus dispositivos para recuperar tu partida.</p>
 <div class="platforms">
-<article><h3 class="mk">Android · 1.36</h3><ol><li>Instalá el APK en el celular.</li><li>Pasá los archivos del juego al teléfono.</li><li>En el launcher, tocá «Elegir archivos» e importá <strong>data.dat</strong>. Podés importar <strong>Voice.dat</strong> y <strong>hd.dat</strong> en el mismo paso.</li></ol>
+<article><h3 class="mk">Navegador · 0.1.32</h3><ol><li>Abrí la página en Chrome, Safari o Edge. En iPhone, instalala desde Compartir → Agregar a inicio.</li><li>Tocá «Elegir archivos» y seleccioná <strong>data.dat</strong>. <strong>Voice.dat</strong> y <strong>hd.dat</strong> son opcionales.</li><li>Entrá con Google y tocá «Abrir juego». No hace falta descargar nada.</li></ol>
+<a class="btn main" href="./jugar/">Jugar en el navegador</a></article>
+<article><h3 class="mk">Android · 1.37</h3><ol><li>Instalá el APK en el celular.</li><li>Pasá los archivos del juego al teléfono.</li><li>En el launcher, tocá «Elegir archivos» e importá <strong>data.dat</strong>. Podés importar <strong>Voice.dat</strong> y <strong>hd.dat</strong> en el mismo paso.</li></ol>
 <a class="btn main" href="https://raw.githubusercontent.com/mdallagata/joey-releases/main/joey.apk">Descargar APK</a></article>
-<article><h3 class="mk">Windows · 122</h3><ol><li>Descomprimí el ZIP.</li><li>Abrí <strong>joey.exe</strong> con doble clic. Si ya lo tenés instalado, abrilo desde tu carpeta para actualizarlo ahí mismo.</li><li>En el launcher, tocá «Elegir archivos» para importar <strong>data.dat</strong> y, si los tenés, <strong>Voice.dat</strong> y <strong>hd.dat</strong>.</li></ol>
+<article><h3 class="mk">Windows · 123</h3><ol><li>Descomprimí el ZIP.</li><li>Abrí <strong>joey.exe</strong> con doble clic. Si ya lo tenés instalado, abrilo desde tu carpeta para actualizarlo ahí mismo.</li><li>En el launcher, tocá «Elegir archivos» para importar <strong>data.dat</strong> y, si los tenés, <strong>Voice.dat</strong> y <strong>hd.dat</strong>.</li></ol>
 <a class="btn main" href="https://raw.githubusercontent.com/mdallagata/joey-releases/main/windows/joey_windows.zip">Descargar para Windows</a></article>
-<article><h3 class="mk">Mac · Joey.app 80</h3><ol><li>Descomprimí el ZIP.</li><li>Mové <strong>Joey.app</strong> a Aplicaciones.</li><li>En el launcher, tocá «Elegir archivos» para importar <strong>data.dat</strong> y los archivos opcionales.</li></ol>
+<article><h3 class="mk">Mac · Joey.app 81</h3><ol><li>Descomprimí el ZIP.</li><li>Mové <strong>Joey.app</strong> a Aplicaciones.</li><li>En el launcher, tocá «Elegir archivos» para importar <strong>data.dat</strong> y los archivos opcionales.</li></ol>
 <a class="btn main" href="https://raw.githubusercontent.com/mdallagata/joey-releases/main/mac/app/Joey.zip">Descargar para Mac</a></article>
 </div>
-<p>El juego busca actualizaciones al abrirse. Para entrar necesitás conexión y una cuenta de Google. En Mac también está el <a href="https://raw.githubusercontent.com/mdallagata/joey-releases/main/mac/joey_mac.zip">paquete para compilar</a>.</p>
+<p>El juego busca actualizaciones al abrirse. Para entrar necesitás conexión y una cuenta de Google. Usá la misma en todos tus dispositivos para seguir con tu partida. En Mac también está el <a href="https://raw.githubusercontent.com/mdallagata/joey-releases/main/mac/joey_mac.zip">paquete para compilar</a>.</p>
 </div></section>
 
 <section id="historial"><h2 class="gold">Bitácora</h2>
@@ -138,9 +64,9 @@ footer{background:rgba(15,20,52,.86);color:#dfe5ff;font-size:14.5px;padding:22px
 <details class="panel" id="progreso"><summary>Progreso y pruebas pendientes</summary>
 <section><h2 class="sub">Lo que sigue</h2>
 <p class="muted">Una carta cuenta como probada cuando se jugó en un duelo grabado del juego original y mi versión repite ese duelo igual, jugada por jugada. Las de Yugi y Kaiba empiezan cuando las de Joey lleguen al 100%.</p>
-<div id="tareas"></div></section>
+<div class="cols" id="tareas"></div></section>
 <section><h2 class="sub">Los 6 hitos</h2><div class="planks" id="cards"></div></section>
-<section><h2 class="sub">Fases del trabajo</h2><p class="muted">Los hitos son el camino corto para probar que se puede. Las fases son el trabajo entero, de principio a fin.</p><div id="phases"></div></section>
+<section><h2 class="sub">Fases del trabajo</h2><p class="muted">Los hitos son el camino corto para probar que se puede. Las fases son el trabajo entero, de principio a fin.</p><div class="cols" id="phases"></div></section>
 <section><h2 class="sub">Lo que descubrí del juego</h2><div class="facts" id="facts"></div></section>
 </details>
 
@@ -188,6 +114,7 @@ const P = {
     {v:"443", d:"cartas con efecto propio, manejadas por 482 funciones que se agrupan en unas 60 familias"}
   ],
   log: [
+    {at:"23 dic", t:"Android 1.37, Windows 123, Joey.app 81, Mac 128 y Web 0.1.32. El ATK sube de a poco como en el original, la carta queda a la vista en el panel, el volumen va al costado en pantallas anchas y la campaña se congela si cambiás de pestaña. Para jugar online, los dos tienen que actualizar."},
     {at:"23 dic", t:"Android 1.36, Windows 122, Joey.app 80, Mac 127 y Web 0.1.31. Para revivir un monstruo Toon hace falta Toon World boca arriba, como en el original. Para jugar online, los dos tienen que actualizar."},
     {at:"23 dic", t:"Android 1.35, Windows 121, Joey.app 79, Mac 126 y Web 0.1.30. El launcher de Android tiene el estilo del juego y, al señalar una carta del campo, se ve con cuáles está relacionada."},
     {at:"23 dic", t:"Android 1.34, Windows 120, Joey.app 78, Mac 125 y Web 0.1.29. En vertical se ve entera la mano del rival y el cartel para elegir ya no tapa los monstruos. Castle of Dark Illusions y Pumpking tienen su efecto."},

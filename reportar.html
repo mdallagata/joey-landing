@@ -4,137 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reportá un error · Joey the Passion</title>
+<meta name="theme-color" content="#c9e2ee">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Barlow+Semi+Condensed:wght@400;600;800&display=swap" rel="stylesheet">
-<style>
-:root {
-  color-scheme: light;
-  --bg: #f4ecdb;
-  --ink: #3a2716;
-  --soft: #6e5a44;
-  --wood: #b47a42;
-  --wood-dark: #8c5629;
-  --yellow: #f4c430;
-  --line: #d9cbb6;
-}
-* { box-sizing: border-box; }
-[hidden] { display: none !important; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font: 17px/1.45 "Barlow Semi Condensed", system-ui, sans-serif;
-}
-.wrap { width: min(calc(100% - 32px), 680px); margin-inline: auto; }
-.top {
-  padding-block: 26px 34px;
-  background:
-    repeating-linear-gradient(45deg, transparent 0 17px, #46787847 17px 19px),
-    repeating-linear-gradient(-45deg, transparent 0 17px, #46787847 17px 19px),
-    linear-gradient(#cfe0e6, #e9e2cf 70%, var(--bg));
-}
-.sign {
-  position: relative;
-  padding: clamp(24px, 6vw, 36px);
-  background: linear-gradient(#eef0f2, #c3c7cc 55%, #d9dcdf);
-  border: 3px solid #9aa0a6;
-  border-radius: 14px;
-  box-shadow: 0 8px 0 #3a27162e;
-}
-.sign::before, .sign::after {
-  content: "";
-  position: absolute;
-  top: 9px;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #fff, #8a9096 60%, #5d6368);
-}
-.sign::before { left: 9px; }
-.sign::after { right: 9px; }
-.brand {
-  display: inline-block;
-  padding: 2px 9px;
-  border-radius: 4px;
-  background: var(--yellow);
-  font-weight: 800;
-}
-h1 {
-  margin: 14px 0 0;
-  font: 400 clamp(34px, 7vw, 56px)/1 "Luckiest Guy", system-ui, sans-serif;
-  color: var(--yellow);
-  -webkit-text-stroke: 2px var(--ink);
-  paint-order: stroke fill;
-  text-shadow: 0 3px var(--ink);
-}
-main { padding-bottom: 28px; }
-.card {
-  padding: clamp(16px, 4vw, 28px);
-  background: #fffaf0;
-  border: 2px solid var(--line);
-  border-top: 6px solid var(--wood);
-  border-radius: 10px;
-}
-fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
-.field { display: grid; gap: 4px; min-width: 0; }
-.grid { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-@media (max-width: 359px) { .grid { grid-template-columns: 1fr; } }
-label, summary { font-weight: 800; }
-summary { cursor: pointer; padding-block: 9px; }
-details { margin-block: 14px; border-block: 1px solid var(--line); }
-details .field, details .grid { margin-bottom: 12px; }
-input, textarea, button { font: inherit; }
-input, textarea {
-  width: 100%;
-  min-width: 0;
-  min-height: 44px;
-  padding: 8px 10px;
-  border: 1px solid #a59177;
-  border-radius: 6px;
-  background: #fff;
-  color: var(--ink);
-}
-textarea { resize: vertical; }
-.hint { margin: 0; color: var(--soft); }
-.privacy {
-  margin: 0 0 16px;
-  padding: 8px 12px;
-  border-left: 4px solid var(--yellow);
-  background: #f7edda;
-}
-.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-.button {
-  min-height: 44px;
-  padding: 8px 14px;
-  border: 1px solid transparent;
-  border-radius: 7px;
-  background: var(--wood-dark);
-  box-shadow: 0 3px #392413;
-  color: #fff;
-  font-weight: 800;
-  cursor: pointer;
-}
-.primary { background: var(--yellow); color: var(--ink); }
-.button:disabled { opacity: .65; cursor: default; }
-:focus-visible { outline: 3px solid #235d6b; outline-offset: 2px; }
-a { color: var(--wood-dark); font-weight: 800; }
-#cuenta, #resultado { display: grid; gap: 8px; margin-top: 16px; }
-#estado { margin: 0; }
-#estado[data-tipo="error"] { color: #842820; }
-#estado[data-tipo="exito"] { color: #285f39; font-weight: 800; }
-.volver { display: inline-block; margin-top: 16px; }
-</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<style>#estado{margin:14px 0 0}#estado[data-tipo="error"]{color:var(--red);font-weight:700}#estado[data-tipo="exito"]{color:#2a6b28;font-weight:800}#datos>summary{font-size:19px}</style>
 </head>
 <body>
-<header class="top">
-  <div class="wrap sign">
-    <span class="brand">Joey the Passion</span>
-    <h1>Reportá un error</h1>
-  </div>
-</header>
-<main class="wrap">
-  <div class="card">
-    <p class="privacy" id="privacidad"><strong>Solo la persona responsable del proyecto lee los reportes.</strong>
+<main class="wrap page">
+<header class="hero"><div class="chips"><span class="chip">Joey the Passion</span></div><h1>Reportá un error</h1></header>
+<div class="panel pipes">
+    <p class="plate" style="margin:0 0 18px;--c:#d9a21b" id="privacidad"><strong>Solo la persona responsable del proyecto lee los reportes.</strong>
       Evitá incluir datos personales, mensajes privados o códigos de sala.</p>
     <form id="reporte" method="post" autocomplete="off" aria-describedby="privacidad">
       <fieldset id="campos">
@@ -143,7 +24,7 @@ a { color: var(--wood-dark); font-weight: 800; }
           <p class="hint" id="ayuda-descripcion">Contá qué pasó, en qué versión jugabas y cómo se puede repetir.</p>
           <textarea id="descripcion" rows="5" required maxlength="2500" aria-describedby="ayuda-descripcion"></textarea>
         </div>
-        <details id="datos">
+        <details id="datos" style="margin:18px 0">
           <summary>Datos del juego y últimas jugadas (opcionales)</summary>
           <div class="grid">
             <div class="field"><label for="categoria">Categoría</label><input id="categoria" maxlength="40"></div>
@@ -161,15 +42,15 @@ a { color: var(--wood-dark); font-weight: 800; }
       <div id="cuenta">
         <p class="hint" id="sesion" role="status">Verificando la sesión de Google…</p>
         <div class="actions">
-          <button class="button" id="entrar" type="button" hidden>Entrá con Google</button>
-          <button class="button primary" id="enviar" type="submit" disabled>Enviar reporte</button>
+          <button class="btn" id="entrar" type="button" hidden>Entrá con Google</button>
+          <button class="btn main" id="enviar" type="submit" disabled>Enviar reporte</button>
         </div>
       </div>
     </form>
     <div id="resultado">
       <p id="estado" role="status" tabindex="-1"></p>
     </div>
-    <a class="volver" href="index.html">Volver al inicio</a>
+    <p><a href="index.html">Volver al inicio</a></p>
     <noscript><p>Activá JavaScript para usar el formulario.</p></noscript>
   </div>
 </main>

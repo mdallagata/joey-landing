@@ -1,13 +1,15 @@
 <!doctype html>
 <html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex"><title>Joey · Reportes privados</title>
-<style>body{max-width:820px;margin:auto;padding:24px;font:18px/1.45 system-ui;background:#f4ecdb;color:#362217}button,a{color:#583018;font-weight:700}button{border:1px solid #82561d;border-radius:8px;background:#f7c753;padding:12px;margin:3px;cursor:pointer}article{background:white;padding:16px;margin:16px 0;border-radius:12px}img{max-width:100%;max-height:65vh}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}h1{line-height:1.1}</style>
-<a href="index.html">← Volver al sitio</a>
-<h1>Reportes de Joey</h1>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css"><style>main{display:grid;gap:18px}article{padding:14px 18px;border:2px solid #22384a;background:#eef6fa}img{max-width:100%;max-height:65vh}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font:15px/1.5 ui-monospace,monospace}</style>
+<div class="wrap page"><header class="hero"><h1>Reportes</h1></header><div class="panel"><a href="index.html">Volver al sitio</a>
 <p>Acceso exclusivo del responsable del proyecto. El archivo Markdown reúne los mensajes y los datos del duelo. Las capturas de reportes anteriores quedan disponibles en el panel.</p>
-<button id="login">Entrar con Google</button><button id="logout" hidden>Salir</button>
-<button id="reload" hidden>Actualizar</button><button id="save" hidden>Descargar reportes.md</button>
-<p id="status" role="status">Comprobando acceso…</p><main></main>
+<button class="btn" id="login">Entrar con Google</button><button class="btn" id="logout" hidden>Salir</button>
+<button class="btn" id="reload" hidden>Actualizar</button><button class="btn" id="save" hidden>Descargar reportes.md</button>
+<p id="status" role="status">Comprobando acceso…</p><main></main></div></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,signInWithPopup,GoogleAuthProvider,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
