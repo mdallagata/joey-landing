@@ -126,12 +126,12 @@ h2{font-size:clamp(28px,4vw,40px);color:var(--wood2)}
   <div class="progress-body">
 <section class="band"><div class="wrap">
   <h2>Lo que sigue</h2>
-  <p class="muted" style="margin:8px 0 0">Ya probamos dos zumbidos en una partida Ranked entre la app y Chrome con cuentas de prueba. Falta confirmar la vibración en un teléfono Android y revisar la experiencia en Safari para iPhone.</p>
+  <p class="muted" style="margin:8px 0 0">Una carta cuenta como probada cuando se jugó en un duelo grabado del juego original y Joey repite ese duelo igual, jugada por jugada. Las de Yugi y Kaiba empiezan cuando las de Joey lleguen al 100%.</p>
   <div class="phases" id="tareas"></div>
 </div></section>
 
 <section class="band"><div class="wrap">
-  <h2>Los 6 hitos · corte del 9 de diciembre</h2>
+  <h2>Los 6 hitos</h2>
   <div class="legend muted"><span class="l1">Listo</span><span class="l2">En curso</span><span class="l3">Pendiente</span></div>
   <div class="planks" id="cards"></div>
 </div></section>
@@ -146,7 +146,7 @@ h2{font-size:clamp(28px,4vw,40px);color:var(--wood2)}
 .ph.done .v{color:var(--ok)}.ph.done .bar>i{background:var(--ok)}
 </style>
 <section class="band alt"><div class="wrap">
-  <h2>Fases al 9 de diciembre</h2>
+  <h2>Fases del trabajo</h2>
   <p class="muted" style="margin:8px 0 0">Los hitos son el camino corto para probar que se puede. Las fases son el trabajo entero, de principio a fin.</p>
   <div class="phases" id="phases"></div>
 </div></section>
@@ -191,28 +191,27 @@ footer{font-size:14px;background:var(--wood2);color:#f4e6cf}
 {
 const P = {
   tareas: [
-    {t:"Lógica de batalla", d:"Las pruebas de Penguin Soldier cubren daño, destrucción y devolución al resolver el efecto. Falta revisar varias Fairy Box activas.", p:75},
-    {t:"Probar los dos mazos en equipos reales", d:"Los duelos simulados alternan quién empieza y prueban dos fusiones. Falta repetir las jugadas en dos equipos físicos.", p:0},
-    {t:"Verificar el acceso con Google", d:"La recuperación pasó pruebas con un servidor simulado. Falta validar el acceso y la recuperación reales en Android, Mac y Windows.", p:0},
-    {t:"Detalles visuales finos", d:"Ajustamos sombras, listas, mensajes, retrato de Joey y ATK/DEF en móvil. Falta revisar tipografía y detalles en equipos reales.", p:60},
-    {t:"Animaciones del duelo", d:"El sonido acompaña al robo y el cementerio se actualiza cuando llega la carta. Falta comparar barajado, fusión, moneda y dado con partidas del original.", p:70},
-    {t:"Últimos detalles de la IA de Joey", d:"Joey revisa todas las opciones al responder en cadena. Faltan pruebas de ventanas de respuesta y tres casos de cartas.", p:30},
-
-    {t:"Cartas de los sets de Yugi y Kaiba", d:"Prioridad baja: solo aparecen con la opción FULL", p:0}
+    {t:"Cartas de Joey probadas", d:"225 de 350: 129 de 194 monstruos, 48 de 84 magias y 48 de 72 trampas.", p:64},
+    {t:"Duelos comparados con el original", d:"222 duelos grabados del juego de PC de 2004 salen idénticos: cada robo, jugada y daño.", p:100},
+    {t:"Pantallas del juego", d:"Título, menús, lista de cartas, armado de mazo, duelo, premios y launchers con el estilo del original. Faltan detalles finos y la opción de sets FULL.", p:90},
+    {t:"Animaciones del duelo", d:"Hechas a partir del código original: robos, ataques, daño, invocaciones, fusión, moneda, dado e íconos de relación. Falta comparar algunas en detalle.", p:85},
+    {t:"Duelos online", d:"Partidas normales y Ranked por temporadas, revancha, espectadores, chat y avisos en Android. Falta más prueba con jugadores reales.", p:85},
+    {t:"Cartas de Yugi", d:"0 de 146. Después de Joey.", p:0},
+    {t:"Cartas de Kaiba", d:"0 de 275. Después de Joey.", p:0}
   ],
   hitos: [
     {t:"Arranca", s:"Nuestro propio programa muestra la pantalla de título con su música", p:100},
-    {t:"Menú completo", s:"Listo: título, modo duelo, armar mazos, lista de cartas, premios y cuenta. Falta: opciones del original (volumen, set FULL/JOEY, LIMITED)", p:80},
+    {t:"Menú completo", s:"Listo: título, modo duelo, armar mazos, lista de cartas, premios y cuenta. También: volumen, rangos y progreso. Falta: la opción de sets FULL / JOEY", p:90},
     {t:"Partida", s:"Se puede jugar un duelo completo contra Joey, niveles 1 a 7", p:100},
-    {t:"Se ve bien", s:"Listo: animaciones de daño, ataques, invocaciones y carteles de fase. Falta: tipografía del juego, algunos detalles finos y alta resolución", p:75},
-    {t:"Calidad de vida", s:"Listo: launcher con opciones, 60 FPS, arranque sin logos, primer modo vertical. Listo también: cuenta en la nube, actualización automática, jugar arrastrando, velocidad x2. Falta: launcher de PC, pantalla ancha y alta resolución", p:55},
+    {t:"Se ve bien", s:"Listo: animaciones de daño, ataques, invocaciones y carteles de fase. Listo también: pantallas propias con las ventanas del juego e imágenes HD opcionales. Faltan detalles finos", p:90},
+    {t:"Calidad de vida", s:"Listo: launcher con opciones, 60 FPS, arranque sin logos, primer modo vertical. Listo también: cuenta en la nube, actualización automática, jugar arrastrando, velocidad x2. También: launcher de PC, revancha, avisos y alta resolución opcional. Falta: pantalla ancha", p:85},
     {t:"Android", s:"MVP: APK jugable en el celular. Se actualiza solo desde un repositorio privado", p:100}
   ],
   fases: [
     {t:"1 · Entender el juego", d:"Listo: arranque, menús, duelo, turnos, efectos de cartas, guardado, niveles de Joey, premios, interfaz del duelo y cómo piensa Joey", p:100, w:0.5},
-    {t:"2 · Reescribir el juego", d:"Listo: duelo completo, todas las cartas del set de Joey, niveles de Joey, premios, armado de mazo, lista de cartas y cuenta en la nube. La interfaz, las animaciones y la IA todavía tienen diferencias con el original. Faltan pruebas de reglas y efectos", p:80, w:5.5},
+    {t:"2 · Reescribir el juego", d:"Listo: duelo completo, niveles de Joey, premios, armado de mazo, lista de cartas y cuenta en la nube. En curso: comparar cada carta de Joey con el original", p:88, w:5.5},
     {t:"3 · Que corra en cualquier lado", d:"Listo: corre sin Windows ni DirectX, en Android y en PC con el mismo código. Mac y Windows publicados y actualizándose solos", p:100, w:1},
-    {t:"4 · Calidad de vida", d:"Listo: launcher, 60 FPS, sin logos, vibración. Listo: launcher de celular, 60 FPS, speedy, sin logos, vibración, cuenta en la nube. Falta: launcher de PC, pantalla ancha, alta resolución", p:55, w:0.7},
+    {t:"4 · Calidad de vida", d:"Listo: launcher, 60 FPS, sin logos, vibración. Listo: launcher de celular, 60 FPS, speedy, sin logos, vibración, cuenta en la nube. También: launcher de PC, alta resolución opcional, revancha y avisos. Falta: pantalla ancha", p:85, w:0.7},
     {t:"5 · Android", d:"Listo: Controles táctiles, modo vertical, arrastre, zoom de cartas y actualización automática. El launcher indica qué archivos encontró. Falta probar el audio y la importación en teléfonos reales", p:90, w:0.7}
   ],
   facts: [
