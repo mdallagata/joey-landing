@@ -1,0 +1,15 @@
+{
+  "name": "Joey Web",
+  "short_name": "Joey",
+  "lang": "es-AR",
+  "id": "/joey-landing/jugar/",
+  "start_url": "../",
+  "scope": "../",
+  "display": "standalone",
+  "background_color": "#2b1d14",
+  "theme_color": "#2b1d14",
+  "icons": [
+    { "src": "joey-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "joey-512.png", "type": "image/png", "sizes": "512x512" }
+  ]
+}
