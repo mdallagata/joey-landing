@@ -3,7 +3,7 @@
 :root{color-scheme:light;--sky:#4e5e9e;--sky2:#6276b6;--paper:#fbe6ad;--paper2:#f2d48c;--ink:#3a2210;--soft:#6a4a2a;--red:#8c1a12;--navy:#1b2650;--gold:#e8b52c;--rule:rgba(90,52,20,.28);--ok:#3f8f3c;--brick:20px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:16px;background:var(--sky2)}
-body{margin:0;color:var(--ink);font:clamp(17px,.55vw + 11px,20px)/1.55 "Archivo",system-ui,sans-serif;overflow-x:clip;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2256%22 height=%2256%22%3E%3Cg fill=%22none%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M-6 -6L62 62M62 -6L-6 62%22 stroke=%22%23141a42%22 stroke-width=%225%22 opacity=%22.34%22 transform=%22translate%282 3%29%22/%3E%3Cpath d=%22M-6 -6L62 62M62 -6L-6 62%22 stroke=%22%230f6b80%22 stroke-width=%223.6%22 opacity=%22.88%22/%3E%3Cpath d=%22M-6 -6.8L62 61.2M62 -6.8L-6 61.2%22 stroke=%22%235cc2cc%22 stroke-width=%221.1%22 opacity=%22.85%22/%3E%3C/g%3E%3C/svg%3E") 0 0/56px,linear-gradient(var(--sky),var(--sky2)) fixed}
+body{margin:0;color:var(--ink);font:clamp(17px,.55vw + 11px,20px)/1.55 "Archivo",system-ui,sans-serif;overflow-x:clip;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2256%22 height=%2256%22%3E%3Cg fill=%22none%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M-6 -6L62 62M62 -6L-6 62%22 stroke=%22%23141a42%22 stroke-width=%225%22 opacity=%22.34%22 transform=%22translate%282 3%29%22/%3E%3Cpath d=%22M-6 -6L62 62M62 -6L-6 62%22 stroke=%22%230f6b80%22 stroke-width=%223.6%22 opacity=%22.88%22/%3E%3Cpath d=%22M-6 -6.8L62 61.2M62 -6.8L-6 61.2%22 stroke=%22%235cc2cc%22 stroke-width=%221.1%22 opacity=%22.85%22/%3E%3C/g%3E%3C/svg%3E") 0 0/56px,linear-gradient(var(--sky),var(--sky2))}/* el fondo no va "fixed": en el celular repinta la pantalla entera en cada paso del scroll (medido 24/12/2026: 20 veces mas dibujo) */
 h1,h2,h3,.mk,.plank,.btn,.gold{font-family:"Archivo Black","Archivo",sans-serif;font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
 a{color:var(--red);font-weight:700}
 p{margin:12px 0 0}
@@ -72,9 +72,10 @@ h2.sub{font-size:clamp(20px,2.6vw,25px);color:var(--navy)}
 .fact .mk{font-size:30px;color:var(--navy)}.fact p{margin:4px 0 0;color:inherit;font-size:15.5px}
 .log-scroll{max-height:min(440px,65vh);overflow-y:auto;scrollbar-gutter:stable;scrollbar-color:#83431c #e2d2a8;margin-top:6px;padding-right:12px}
 .log{list-style:none;padding:0;margin:0}.log li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--rule)}.log li:last-child{border:0}
+.mas{display:block;margin:18px auto 0}
 .log time{font-weight:800;color:var(--red);white-space:nowrap}
 footer{background:rgba(255,255,255,.62);color:var(--ink);font-size:14.5px;padding:22px 16px;text-align:center}footer p{max-width:62em;margin:0 auto}
-@media(max-width:720px){:root{--brick:14px}.what{grid-template-columns:minmax(0,1fr)}.pipes::before,.pipes::after{display:none}.btn{flex:1 1 calc(50% - 6px);padding:13px 8px;font-size:15px;display:grid;place-items:center}nav{gap:10px}.panel{box-shadow:0 0 0 2px #2b170a,3px 7px 0 rgba(60,92,110,.35)}.wrap{padding-inline:10px}.log li{grid-template-columns:1fr;gap:2px}.plank{grid-template-columns:30px minmax(0,1fr)}.plank .st{grid-column:2/-1}}
+@media(max-width:720px){:root{--brick:14px}.log-scroll{max-height:none;overflow:visible;padding-right:0}.what{grid-template-columns:minmax(0,1fr)}.pipes::before,.pipes::after{display:none}.btn{flex:1 1 calc(50% - 6px);padding:13px 8px;font-size:15px;display:grid;place-items:center}nav{gap:10px}.panel{box-shadow:0 0 0 2px #2b170a,3px 7px 0 rgba(60,92,110,.35)}.wrap{padding-inline:10px}.log li{grid-template-columns:1fr;gap:2px}.plank{grid-template-columns:30px minmax(0,1fr)}.plank .st{grid-column:2/-1}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 /* formularios (reportar.html) */
