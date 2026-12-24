@@ -1,0 +1,690 @@
+import { checkDataHeader, checkHdHeader, openArchive } from "./archive.mjs";
+import { openAudio } from "./audio.mjs";
+import { connectGoogle, makeDraft, profileStamp } from "./cloud.mjs";
+import { onlineFiles, withOnlineSession } from "./online-files.mjs";
+import { newsSince, newsTitle } from "./news.mjs";
+import { recentActions } from "./report.mjs";
+import createJoey from "./joey.mjs";
+
+const engineStatus = document.querySelector("#engine-status");
+const versionLabel = document.querySelector("#version");
+const versionButton = document.querySelector("#check-version");
+const fileStatus = document.querySelector("#file-status");
+const fileInput = document.querySelector("#game-data");
+const startButton = document.querySelector("#start-duel");
+const launcher = document.querySelector("main");
+const board = document.querySelector("#board");
+const duelStatus = document.querySelector("#duel-status");
+const duelLoading = document.querySelector("#duel-loading");
+const loadingMessage = document.querySelector("#loading-message");
+const fps60 = document.querySelector("#fps60");
+const speedy = document.querySelector("#speedy");
+const language = document.querySelector("#language");
+const fullscreen = document.querySelector("#fullscreen");
+const touch = matchMedia("(pointer: coarse)");
+const portrait = matchMedia("(pointer: coarse) and (orientation: portrait)");
+const installation = document.querySelector("#installation");
+const install = document.querySelector("#install");
+const installSteps = document.querySelector("#install-steps");
+const installAgain = document.querySelector("#install-again");
+const installKey = "joey-instalar-despues";
+const installed = ["standalone", "fullscreen", "minimal-ui"].some(mode => matchMedia(`(display-mode: ${mode})`).matches) || navigator.standalone === true;
+let installPrompt;
+/* En iPhone y iPad la web no puede abrir el aviso de instalación: solo se pueden mostrar los pasos. */
+function installGuide() {
+    const agent = navigator.userAgent;
+    if (/iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1))
+        return ["Tocá el botón Compartir del navegador.", "Elegí «Agregar a inicio».", "Abrí Joey desde el ícono nuevo y elegí ahí tus archivos."];
+    if (/Android/.test(agent))
+        return ["Abrí el menú del navegador (los tres puntos).", "Elegí «Instalar aplicación» o «Agregar a la pantalla principal»."];
+    if (/Macintosh/.test(agent) && /Safari/.test(agent) && !/Chrome|Chromium/.test(agent))
+        return ["En la barra de menús, abrí Archivo.", "Elegí «Agregar al Dock»."];
+    if (/Chrome|Edg\//.test(agent))
+        return ["Tocá el ícono de instalar, a la derecha de la barra de direcciones. También está en el menú de los tres puntos."];
+    return null;
+}
+function showInstall(open) {
+    const steps = installPrompt ? null : installGuide();
+    const available = !installed && Boolean(installPrompt || steps);
+    installation.hidden = !(available && open);
+    installAgain.hidden = !(available && !open);
+    install.hidden = !installPrompt;
+    installSteps.hidden = !steps;
+    installSteps.replaceChildren(...(steps ?? []).map(text => Object.assign(document.createElement("li"), { textContent: text })));
+    document.querySelector("#install-why").textContent = touch.matches
+        ? "Queda con su ícono en la pantalla de inicio y se juega sin la barra del navegador, con más lugar para el campo."
+        : "Queda con su ícono, como un programa más, y se abre en su propia ventana.";
+}
+/* «Ahora no» lo guarda por una semana; el botón chico queda siempre. */
+function installPostponed() {
+    try { return Date.now() < Number(localStorage.getItem(installKey)); } catch { return false; }
+}
+let installOpen = !installPostponed();
+showInstall(installOpen);
+window.addEventListener("beforeinstallprompt", event => {
+    event.preventDefault();
+    installPrompt = event;
+    showInstall(installOpen);
+});
+install.addEventListener("click", async () => {
+    const event = installPrompt;
+    if (!event) return;
+    installPrompt = null;
+    await event.prompt().catch(() => {});
+    showInstall(installOpen);
+});
+document.querySelector("#install-later").addEventListener("click", () => {
+    installOpen = false;
+    try { localStorage.setItem(installKey, String(Date.now() + 7 * 864e5)); } catch { /* Almacenamiento no disponible. */ }
+    showInstall(false);
+    document.querySelector("#install-show").focus();
+});
+document.querySelector("#install-show").addEventListener("click", () => { installOpen = true; showInstall(true); installation.scrollIntoView({ block: "nearest" }); });
+window.addEventListener("appinstalled", () => { installation.hidden = installAgain.hidden = true; });
+const assetNames = ["data.dat", "voice.dat", "hd.dat"];
+const assetStatuses = ["data", "voice", "hd"].map((name) => document.querySelector(`#${name}-status`));
+const archives = [null, null, null];
+const storedFiles = new Set();
+const pendingFiles = new Set();
+const forgetFiles = document.querySelector("#forget-files");
+const storageStatus = document.querySelector("#storage-status");
+const storageFolder = "joey-web-files";
+let storageRoot;
+const releaseDirectory = new URL("./", import.meta.url);
+const publicVersion = /\/(\d+\.\d+\.\d+)\/$/.exec(releaseDirectory.pathname)?.[1];
+const news = document.querySelector("#news");
+const newsContent = document.querySelector("#news-content");
+const speedyState = document.querySelector("#speedy-state");
+const settingsKey = "joey-launcher-opciones";
+const cloudStatus = document.querySelector("#cloud-status");
+const accountName = document.querySelector("#account-name");
+const googleLogin = document.querySelector("#google-login");
+const googleLogout = document.querySelector("#google-logout");
+const cloudRetry = document.querySelector("#cloud-retry");
+const keepRemote = document.querySelector("#cloud-keep-remote");
+const returnLauncher = document.querySelector("#return-launcher");
+const chatCompose = document.querySelector("#chat-compose");
+const chatField = document.querySelector("#chat-text");
+const drafts = new Map();
+let cloud;
+let connecting = false;
+let player;
+let accountBusy = false;
+let accountReady = false;
+let gameRunning = false;
+let filesBusy = false;
+let storageBusy = false;
+let exitRequested = false;
+let currentCommit;
+let updateUrl;
+let chatEdit = null;
+
+chatField.addEventListener("input", () => { chatEdit = { text: chatField.value, send: false }; });
+chatCompose.addEventListener("submit", (event) => {
+    event.preventDefault();
+    chatEdit = { text: chatField.value, send: true };
+});
+for (const event of ["keydown", "keypress", "keyup"]) chatCompose.addEventListener(event, (e) => e.stopPropagation());
+
+const report = recentActions();
+const reportLink = document.querySelector("#report-link");
+function logAction(key) {
+    report.add(key);
+    reportLink.href = report.link(publicVersion, touch.matches);
+}
+logAction("load");
+document.addEventListener("click", event => logAction(event.target.id), true);
+fileInput.addEventListener("change", () => logAction("game-data"));
+
+function bindOnlineFiles(game, owner) {
+    const write = onlineFiles(game.FS, owner.uid);
+    const save = () => { if (player === owner) write(); };
+    game.onlineSaved = () => player === owner && write();
+    const timer = setInterval(save, 1000);
+    window.addEventListener("pagehide", save);
+    document.addEventListener("visibilitychange", save);
+    return () => {
+        clearInterval(timer);
+        window.removeEventListener("pagehide", save);
+        document.removeEventListener("visibilitychange", save);
+        save();
+    };
+}
+
+document.querySelector("#fullscreen-option").hidden = !document.fullscreenEnabled;
+
+try {
+    const settings = JSON.parse(localStorage.getItem(settingsKey));
+    if (settings) {
+        speedy.checked = Boolean(settings.speedy);
+        fps60.checked = settings.fps60 !== false;
+        fullscreen.checked = Boolean(settings.fullscreen);
+        if (Array.from(language.options).some((item) => item.value === settings.language)) language.value = settings.language;
+    }
+} catch { /* En modo privado se conservan los valores durante esta sesión. */ }
+
+function syncOptions() {
+    speedyState.textContent = speedy.checked ? "Activado" : "Desactivado";
+    fps60.disabled = speedy.checked;
+}
+syncOptions();
+for (const option of [speedy, fps60, fullscreen, language]) {
+    option.addEventListener("change", () => {
+        syncOptions();
+        try { localStorage.setItem(settingsKey, JSON.stringify({ speedy: speedy.checked, fps60: fps60.checked,
+            fullscreen: fullscreen.checked, language: language.value })); } catch { /* Almacenamiento no disponible. */ }
+    });
+}
+
+const newsUrl = "https://raw.githubusercontent.com/mdallagata/joey-releases/main/novedades.txt";
+const newsSeenKey = "joey-novedades-vistas";
+
+async function readNews() {
+    const response = await fetch(newsUrl, { cache: "no-store" });
+    if (!response.ok) throw new Error("No se pudieron cargar las novedades.");
+    return (await response.text()).trim();
+}
+
+function rememberNews(text) {
+    const title = newsTitle(text);
+    if (title) try { localStorage.setItem(newsSeenKey, title); } catch { /* Almacenamiento no disponible. */ }
+}
+
+document.querySelector("#show-news").addEventListener("click", async () => {
+    newsContent.textContent = "Cargando las novedades…";
+    news.showModal();
+    try {
+        const text = await readNews();
+        newsContent.textContent = text || "Todavía no hay novedades.";
+        rememberNews(text);
+    } catch {
+        newsContent.textContent = "No se pudieron cargar las novedades. Probá de nuevo.";
+    }
+});
+
+/* Al entrar se muestran solas las versiones publicadas desde la última visita. En la primera visita solo se anota. */
+async function showNewsSinceLastVisit() {
+    let seen, returning;
+    try {
+        seen = localStorage.getItem(newsSeenKey);
+        returning = seen !== null || localStorage.getItem(settingsKey) !== null;
+    } catch { return; }
+    let text;
+    try { text = await readNews(); } catch { return; }
+    const recent = returning ? newsSince(text, seen) : "";
+    if (recent) {
+        if (gameRunning || document.querySelector("dialog[open]")) return;
+        newsContent.textContent = recent;
+        news.showModal();
+    }
+    rememberNews(text);
+}
+showNewsSinceLastVisit();
+
+async function verifyFile(kind, file) {
+    if (file.size > 0xffffffff) throw new Error("El archivo supera el tamaño admitido.");
+    await (kind === 2 ? checkHdHeader(file) : checkDataHeader(file));
+}
+
+function showFile(kind, file) {
+    archives[kind] = file;
+    assetStatuses[kind].textContent = file ? "Encontrado" : kind === 0 ? "Falta" : "Opcional";
+    assetStatuses[kind].toggleAttribute("data-ready", Boolean(file));
+}
+
+function updateFileControls(busy = filesBusy) {
+    filesBusy = busy;
+    fileInput.disabled = busy || storageBusy || gameRunning;
+    startButton.disabled = busy || !archives[0] || !accountReady || accountBusy || gameRunning;
+    forgetFiles.disabled = busy || storageBusy || gameRunning;
+    forgetFiles.hidden = storedFiles.size === 0;
+}
+
+async function restoreFiles() {
+    if (!navigator.storage?.getDirectory || !globalThis.FileSystemFileHandle?.prototype.createWritable) return;
+    updateFileControls(true);
+    try {
+        storageRoot = await navigator.storage.getDirectory();
+        document.querySelector("#saved-files").hidden = false;
+        const folder = await storageRoot.getDirectoryHandle(storageFolder);
+        for (const [kind, name] of assetNames.entries()) {
+            try {
+                const handle = await folder.getFileHandle(name);
+                storedFiles.add(kind);
+                const file = await handle.getFile();
+                await verifyFile(kind, file);
+                showFile(kind, file);
+            } catch (error) {
+                if (error.name !== "NotFoundError") storageStatus.textContent = "Volvé a elegir los archivos guardados que no aparezcan como encontrados.";
+            }
+        }
+        if (storedFiles.size) storageStatus.textContent = "Recuperamos los archivos guardados en este navegador.";
+    } catch (error) {
+        if (error.name !== "NotFoundError" && storageRoot) storageStatus.textContent = "No pudimos leer los archivos guardados.";
+    } finally {
+        updateFileControls(false);
+    }
+}
+void restoreFiles();
+
+async function requestPersistentStorage() {
+    try {
+        await navigator.storage?.persist?.();
+    } catch { /* El navegador puede denegar la persistencia sin bloquear la copia. */ }
+}
+
+async function rememberPendingFiles() {
+    if (!storageRoot || pendingFiles.size === 0) return;
+    storageBusy = true;
+    storageStatus.textContent = "Guardando una copia local de los archivos…";
+    updateFileControls();
+    await requestPersistentStorage();
+    try {
+        const folder = await storageRoot.getDirectoryHandle(storageFolder, { create: true });
+        for (const kind of [...pendingFiles]) {
+            const handle = await folder.getFileHandle(assetNames[kind], { create: true });
+            await archives[kind].stream().pipeTo(await handle.createWritable());
+            storedFiles.add(kind);
+            pendingFiles.delete(kind);
+        }
+        storageStatus.textContent = "Archivos recordados en este navegador. La próxima visita los recupera automáticamente.";
+    } catch {
+        storageStatus.textContent = "No se pudo guardar la copia local. Los archivos se usan en esta sesión; volvé a elegirlos para reintentar.";
+    } finally {
+        storageBusy = false;
+        updateFileControls();
+    }
+}
+
+forgetFiles.addEventListener("click", async () => {
+    updateFileControls(true);
+    try {
+        await storageRoot.removeEntry(storageFolder, { recursive: true });
+        for (const kind of storedFiles) {
+            if (!pendingFiles.has(kind)) showFile(kind, null);
+        }
+        storedFiles.clear();
+        storageStatus.textContent = "Copias guardadas eliminadas de este navegador. Los archivos elegidos siguen disponibles en esta sesión.";
+    } catch {
+        storageStatus.textContent = "No se pudieron quitar las copias guardadas. Volvé a intentar.";
+    } finally {
+        updateFileControls(false);
+    }
+});
+
+fileInput.addEventListener("change", async () => {
+    const files = Array.from(fileInput.files);
+    if (!files.length) return;
+    fileInput.value = "";
+    updateFileControls(true);
+    fileStatus.textContent = "Comprobando archivos…";
+    const messages = [];
+    for (const file of files) {
+        const kind = assetNames.indexOf(file.name.toLowerCase());
+        if (kind < 0) {
+            messages.push(`No se reconoce ${file.name}.`);
+            continue;
+        }
+        try {
+            await verifyFile(kind, file);
+            showFile(kind, file);
+            pendingFiles.add(kind);
+        } catch (error) {
+            if (!archives[kind]) assetStatuses[kind].textContent = "Archivo inválido";
+            messages.push(`${file.name} · ${error.message}`);
+        }
+    }
+    fileStatus.textContent = messages.join(" ");
+    updateFileControls(false);
+    if (pendingFiles.size) void rememberPendingFiles();
+});
+
+function draftPrefix(user) {
+    return `joey-web:partida-pendiente:${user.uid}:`;
+}
+
+function draftKeys(user) {
+    const prefix = draftPrefix(user);
+    const keys = new Set(drafts.keys());
+    try {
+        for (let i = 0; i < localStorage.length; i++) keys.add(localStorage.key(i));
+    } catch { /* La copia de esta pestaña sigue en memoria. */ }
+    return [...keys].filter((key) => key?.startsWith(prefix)).sort();
+}
+
+function readDraft(key) {
+    if (drafts.has(key)) return drafts.get(key);
+    let stored;
+    try {
+        stored = localStorage.getItem(key);
+    } catch { /* Safari puede bloquear el almacenamiento. */
+        return null;
+    }
+    if (!stored) return null;
+    const draft = JSON.parse(stored);
+    profileStamp(draft.profile);
+    if (draft.baseProfile !== null) profileStamp(draft.baseProfile);
+    if (!Number.isSafeInteger(draft.baseStamp)) throw new Error("No se pudo recuperar la copia pendiente.");
+    return draft;
+}
+
+function rememberDraft(key, draft) {
+    drafts.set(key, draft);
+    try {
+        if (draft) localStorage.setItem(key, JSON.stringify(draft));
+        else localStorage.removeItem(key);
+        drafts.delete(key);
+        return true;
+    } catch {
+        return false;
+    }
+}
+
+function updateAccountControls() {
+    googleLogin.hidden = Boolean(player);
+    googleLogin.disabled = !cloud || accountBusy;
+    googleLogout.hidden = !player;
+    googleLogout.disabled = accountBusy;
+    accountName.hidden = !player;
+    accountName.textContent = player?.email ?? "";
+    cloudRetry.disabled = accountBusy;
+    keepRemote.disabled = accountBusy;
+    updateFileControls();
+}
+
+async function loadProfile(owner) {
+    for (const key of draftKeys(owner)) {
+        const draft = readDraft(key);
+        if (!draft) continue;
+        const result = await cloud.upload(owner, draft);
+        if (result === "conflict") {
+            if (owner === player) keepRemote.hidden = false;
+            throw new Error("La partida cambió en otro equipo. La copia pendiente quedó en este navegador.");
+        }
+        rememberDraft(key, null);
+    }
+    return cloud.read(owner);
+}
+
+function showProfile(snapshot) {
+    accountReady = true;
+    cloudRetry.hidden = true;
+    keepRemote.hidden = true;
+    if (snapshot.profile === null) {
+        cloudStatus.textContent = "Tu cuenta está lista. La campaña empieza desde cero.";
+        return;
+    }
+    const level = /^nivel=(\d+)/m.exec(snapshot.profile)?.[1];
+    const wins = /^victorias=(\d+)/m.exec(snapshot.profile)?.[1] ?? "0";
+    cloudStatus.textContent = `Partida sincronizada · Nivel ${level} · Victorias ${wins}`;
+}
+
+async function syncAccount() {
+    if (!player || accountBusy || gameRunning) return;
+    const owner = player;
+    accountBusy = true;
+    cloudStatus.textContent = "Buscando tu partida en la nube…";
+    updateAccountControls();
+    try {
+        const snapshot = await loadProfile(owner);
+        if (player === owner) showProfile(snapshot);
+    } catch (error) {
+        if (player === owner) {
+            accountReady = false;
+            cloudStatus.textContent = error.message;
+            cloudRetry.hidden = false;
+        }
+    } finally {
+        if (player === owner) {
+            accountBusy = false;
+            updateAccountControls();
+        }
+    }
+}
+
+function changeAccount(user) {
+    player = user;
+    accountReady = false;
+    accountBusy = false;
+    cloudRetry.hidden = true;
+    keepRemote.hidden = true;
+    if (user && cloud) void syncAccount();
+    else cloudStatus.textContent = user ? "Buscando tu partida…" : "Usá la misma cuenta de Google que en las otras versiones.";
+    updateAccountControls();
+}
+
+async function openCloud() {
+    if (connecting) return;
+    connecting = true;
+    cloudRetry.hidden = true;
+    cloudStatus.textContent = "Conectando con Google…";
+    try {
+        cloud = await connectGoogle(changeAccount);
+        updateAccountControls();
+        if (player) void syncAccount();
+    } catch {
+        cloudStatus.textContent = "No se pudo conectar con Google. Revisá tu conexión y volvé a intentar.";
+        cloudRetry.hidden = false;
+    } finally {
+        connecting = false;
+    }
+}
+void openCloud();
+
+googleLogin.addEventListener("click", async () => {
+    accountBusy = true;
+    cloudStatus.textContent = "Eligiendo cuenta de Google…";
+    updateAccountControls();
+    try {
+        await cloud.signIn();
+    } catch (error) {
+        cloudStatus.textContent = error.code === "auth/popup-blocked"
+            ? "Habilitá las ventanas emergentes para entrar con Google."
+            : "No se completó el acceso con Google. Volvé a intentar.";
+        accountBusy = false;
+        updateAccountControls();
+    }
+});
+
+googleLogout.addEventListener("click", async () => {
+    accountBusy = true;
+    updateAccountControls();
+    try {
+        await cloud.signOut();
+    } catch {
+        cloudStatus.textContent = "No se pudo cerrar la sesión. Volvé a intentar.";
+        accountBusy = false;
+        updateAccountControls();
+    }
+});
+
+cloudRetry.addEventListener("click", () => {
+    if (cloud) void syncAccount(); else void openCloud();
+});
+window.addEventListener("online", () => {
+    if (cloud) void syncAccount(); else void openCloud();
+});
+
+keepRemote.addEventListener("click", () => {
+    if (!player || !window.confirm("¿Descartar las copias pendientes de este navegador y recuperar la partida de la nube?")) return;
+    const removed = draftKeys(player).map((key) => rememberDraft(key, null));
+    if (removed.every(Boolean)) void syncAccount();
+    else cloudStatus.textContent = "No se pudieron quitar todas las copias pendientes. Volvé a intentar.";
+});
+
+returnLauncher.addEventListener("click", () => {
+    exitRequested = true;
+});
+
+function newDraftKey() {
+    const id = globalThis.crypto?.randomUUID?.() ??
+        Array.from(globalThis.crypto?.getRandomValues?.(new Uint8Array(16)) ?? [], (byte) => byte.toString(16).padStart(2, "0")).join("");
+    return Date.now() + ":" + (id || Math.random().toString(16).slice(2));
+}
+
+startButton.addEventListener("click", async () => {
+    if (startButton.disabled || !player) return;
+    const owner = player;
+    gameRunning = true;
+    updateAccountControls();
+    const audio = archives[1] ? openAudio() : null;
+    try {
+        const started = await withOnlineSession(owner.uid, () => runGame(owner, audio));
+        if (!started) {
+            audio?.close();
+            fileStatus.textContent = "Esta cuenta está jugando en otra pestaña de Joey. Volvé a esa pestaña o cerrá el juego ahí.";
+        }
+    } catch (error) {
+        audio?.close();
+        fileStatus.textContent = error.message;
+    } finally {
+        gameRunning = false;
+        updateFileControls();
+    }
+});
+
+async function runGame(owner, audio) {
+    const key = draftPrefix(owner) + newDraftKey();
+    const canvas = document.querySelector("#canvas");
+    canvas.addEventListener("contextmenu", (event) => event.preventDefault());
+    launcher.hidden = true;
+    board.hidden = false;
+    duelStatus.textContent = "";
+    loadingMessage.textContent = "Recuperando tu partida…";
+    duelLoading.hidden = false;
+    returnLauncher.hidden = true;
+    exitRequested = false;
+    canvas.focus();
+    if (fullscreen.checked && document.fullscreenEnabled) board.requestFullscreen({ navigationUI: "hide" }).catch(() => {});
+    let storedLocally = true;
+    let failure = "";
+    let releaseOnlineFiles;
+
+    function duelState(state, message) {
+        if (state === 2) loadingMessage.textContent = message;
+        else if (state === 3) {
+            duelLoading.hidden = true;
+            returnLauncher.hidden = false;
+            duelStatus.textContent = "";
+        } else if (state === 1) duelStatus.textContent = "Duelo en curso";
+        else if (state === 5) duelStatus.textContent = "Partida guardada";
+        else if (state < 0) failure = message;
+    }
+
+    try {
+        const [snapshot, { default: createDuel }] = await Promise.all([loadProfile(owner), import("./duel.mjs")]);
+        if (player !== owner) throw new Error("La cuenta cambió. Volvé a iniciar el duelo.");
+        const game = await createDuel({
+            archives: archives.map((file, index) => file && openArchive(file, touch.matches ? [16, 3, 12][index] : 32)),
+            audio,
+            portrait,
+            touch,
+            canvas,
+            nube: cloud.nube,
+            chatKeyboard(open, text) {
+                if (!touch.matches && open) return;
+                chatEdit = null;
+                chatCompose.hidden = !open;
+                chatField.value = open ? text : "";
+                if (open) chatField.focus();
+                else if (board.contains(document.activeElement)) canvas.focus();
+            },
+            chatText() {
+                const edit = chatEdit;
+                chatEdit = null;
+                return edit;
+            },
+            duelState,
+            initialProfile: snapshot.profile,
+            profileSaved: (text) => {
+                storedLocally = rememberDraft(key, makeDraft(text, snapshot));
+            },
+            consumeExit: () => {
+                const requested = player !== owner ? 2 : Number(exitRequested);
+                exitRequested = false;
+                return requested;
+            },
+            noInitialRun: true,
+            onAbort: () => duelState(-1, "El navegador interrumpió el duelo. Volvé a intentar."),
+        });
+        game.FS.mkdir("/joey-web");
+        if (publicVersion) game.FS.writeFile("/version.txt", publicVersion);
+        if (snapshot.profile !== null) game.FS.writeFile("/joey-web/perfil.txt", snapshot.profile);
+        releaseOnlineFiles = bindOnlineFiles(game, owner);
+        await game.ccall("joey_web_run", "number", ["number", "number", "number"],
+            [Number(fps60.checked), Number(speedy.checked), language.value.charCodeAt(0)], { async: true });
+    } catch (error) {
+        failure ||= error.message;
+    } finally {
+        releaseOnlineFiles?.();
+        cloud.nube?.reset();
+        audio?.close();
+        chatCompose.hidden = true;
+        chatField.value = "";
+        chatEdit = null;
+        if (document.fullscreenElement === board) document.exitFullscreen().catch(() => {});
+        canvas.replaceWith(canvas.cloneNode());
+        board.hidden = true;
+        duelLoading.hidden = true;
+        returnLauncher.hidden = true;
+        duelStatus.textContent = "";
+        launcher.hidden = false;
+        gameRunning = false;
+        if (failure) logAction("failed");
+        fileStatus.textContent = failure;
+        updateFileControls();
+    }
+
+    if (player === owner) {
+        await syncAccount();
+        if (!storedLocally && !accountReady) {
+            cloudStatus.textContent += " La copia pendiente está solo en esta pestaña hasta que se suba.";
+        }
+        if (!startButton.disabled) startButton.focus();
+    } else if (player) void syncAccount();
+}
+
+async function readVersion() {
+    const response = await fetch(new URL("./build.json", import.meta.url), { cache: "no-store" });
+    if (!response.ok) throw new Error("No se pudo leer la versión web.");
+    return response.json();
+}
+
+versionButton.addEventListener("click", async () => {
+    if (updateUrl) {
+        location.assign(updateUrl);
+        return;
+    }
+    versionButton.disabled = true;
+    engineStatus.textContent = "Buscando actualización…";
+    try {
+        if (publicVersion) {
+            const response = await fetch(new URL("../latest.json", releaseDirectory), { cache: "no-store" });
+            if (!response.ok) throw new Error("No se pudo comprobar la versión web.");
+            const latest = await response.json();
+            if (/^\d+\.\d+\.\d+\/$/.test(latest.path) && latest.path !== `${publicVersion}/`) {
+                updateUrl = new URL(`../${latest.path}`, releaseDirectory);
+            }
+        } else if ((await readVersion()).webCommit !== currentCommit) {
+            updateUrl = location.href;
+        }
+            engineStatus.textContent = updateUrl ? "Hay una versión web nueva." : "Estás al día.";
+        if (updateUrl) versionButton.textContent = "Actualizar página";
+    } catch (error) {
+        engineStatus.textContent = error.message;
+    } finally {
+        versionButton.disabled = false;
+    }
+});
+
+try {
+    const [joey, build] = await Promise.all([createJoey(), readVersion()]);
+    const actual = joey._joey_probe() >>> 0;
+    if (!actual || actual !== build.nativeDigest) throw new Error("No se pudo verificar el motor web.");
+    currentCommit = build.webCommit;
+    versionLabel.textContent = `Web · ${publicVersion || currentCommit.slice(0, 8)}`;
+    engineStatus.textContent = "Estás al día.";
+    versionButton.disabled = false;
+} catch (error) {
+    engineStatus.textContent = error.message;
+}
