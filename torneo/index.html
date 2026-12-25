@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Torneo de Joey</title>
+<meta name="description" content="Te pasaron el código de un torneo de Joey the Passion.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Torneo de Joey">
+<meta property="og:description" content="Sumate con el código del link.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#4e5e9e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+<style>
+.page{width:min(100%,640px)}
+.panel{text-align:center}
+#code{font-family:"Archivo Black",sans-serif;font-size:clamp(44px,13vw,84px);letter-spacing:.08em;color:var(--navy);margin:4px 0 14px;user-select:all}
+.actions{flex-direction:column;align-items:stretch}
+.actions .btn,.actions button.btn{flex:none;width:100%}
+</style>
+</head>
+<body>
+<main class="wrap page">
+<header class="hero"><h1>Torneo</h1></header>
+<section><div class="panel">
+<div id="ok" hidden>
+  <p style="margin:0">Código del torneo</p>
+  <p id="code"></p>
+  <p id="note" class="muted" hidden></p>
+  <div class="actions">
+    <a class="btn main" id="app" hidden>Abrir en Joey</a>
+    <a class="btn" id="web">Jugar en la web</a>
+    <button class="btn" id="copy" type="button">Copiar código</button>
+    <a class="btn" href="../#descargas">Bajar Joey</a>
+  </div>
+  <p class="muted">En el juego: Online → Torneo → Unirme con código → Pegar.</p>
+</div>
+<div id="bad">
+  <p style="margin-top:0">Este link no trae un código de torneo. Pedí que te lo manden de nuevo.</p>
+  <div class="actions"><a class="btn main" href="../">Ir a la página de Joey</a></div>
+</div>
+</div></section>
+</main>
+<script>
+"use strict";
+(function () {
+  var params = new URLSearchParams(location.search), code = (params.get("c") || "").toUpperCase();
+  if (!/^[A-Z]{6}$/.test(code)) return;                        // nada de lo que venga en el link se muestra sin pasar por acá
+  var $ = function (id) { return document.getElementById(id); };
+  $("bad").hidden = true; $("ok").hidden = false;
+  $("code").textContent = code;
+  $("web").href = "../jugar/?torneo=" + code;
+  $("copy").addEventListener("click", function () {
+    var done = function (text) { $("copy").textContent = text; };
+    if (!navigator.clipboard) return done("Mantené apretado el código para copiarlo");
+    navigator.clipboard.writeText(code).then(function () { done("¡Copiado!"); }, function () { done("Mantené apretado el código para copiarlo"); });
+  });
+  if (!/Android/i.test(navigator.userAgent)) return;
+  var back = location.origin + location.pathname + "?c=" + code + "&sin=1";
+  var intent = "intent://torneo/" + code + "#Intent;scheme=joey;package=ar.dallagata.joey;S.browser_fallback_url=" + encodeURIComponent(back) + ";end";
+  $("app").hidden = false; $("app").href = intent;
+  if (params.has("sin")) { $("note").hidden = false; $("note").textContent = "No se pudo abrir solo. Instalá o actualizá Joey, o copiá el código."; return; }
+  var key = "joey-torneo-" + code;                             // se intenta abrir solo una vez: al volver con Atrás no insiste
+  try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, "1"); } catch (e) { return; }
+  location.href = intent;
+})();
+</script>
+</body>
+</html>
