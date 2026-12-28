@@ -71,7 +71,7 @@ h2.sub{font-size:clamp(20px,2.6vw,25px);color:var(--navy)}
 .fact{padding:12px 14px;border:2px solid #22384a;background:linear-gradient(#dbeaf3,#b0cad9);color:#16213f}
 .fact .mk{font-size:30px;color:var(--navy)}.fact p{margin:4px 0 0;color:inherit;font-size:15.5px}
 .log-scroll{max-height:min(440px,65vh);overflow-y:auto;scrollbar-gutter:stable;scrollbar-color:#83431c #e2d2a8;margin-top:6px;padding-right:12px}
-.log{list-style:none;padding:0;margin:0}.log li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--rule)}.log li:last-child{border:0}
+.log{list-style:none;padding:0;margin:0}.log>li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--rule)}.log>li:last-child{border:0}.nov{margin:6px 0 0;padding-left:1.1em}.nov li{padding:2px 0}
 .mas{display:block;margin:18px auto 0}
 .log time{font-weight:800;color:var(--red);white-space:nowrap}
 footer{background:rgba(255,255,255,.62);color:var(--ink);font-size:14.5px;padding:22px 16px;text-align:center}footer p{max-width:62em;margin:0 auto}
