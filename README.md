@@ -6,7 +6,7 @@ Este repositorio contiene la página pública de la beta cerrada de *Yu-Gi-Oh! P
 
 ## Probar la beta
 
-Android 1.77 · Windows 162 · Joey.app 120 · paquete Mac 167 · Web 0.1.71
+Android 1.78 · Windows 163 · Joey.app 121 · paquete Mac 168 · Web 0.1.72
 
 En tu perfil podés consultar las temporadas de Ranked y tu mejor rango registrado. Las repeticiones permiten pausar, avanzar un paso, ir al siguiente turno, cambiar la velocidad y compartir el registro sin nombres.
 
