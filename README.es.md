@@ -2,7 +2,7 @@
 
 # Joey the Passion: página
 
-Página pública de la beta cerrada de un port no oficial, hecho por fans, de *Yu-Gi-Oh! Power of Chaos: Joey the Passion*. Sin relación con Konami.
+Página pública de la beta pública de un port no oficial, hecho por fans, de *Yu-Gi-Oh! Power of Chaos: Joey the Passion*. Sin relación con Konami.
 
 [Abrir la página](https://mdallagata.github.io/joey-landing/) · [Jugar en el navegador](https://mdallagata.github.io/joey-landing/jugar/) · [Reportar un error](https://mdallagata.github.io/joey-landing/reportar.html)
 

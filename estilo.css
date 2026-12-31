@@ -89,3 +89,5 @@ input:focus-visible,textarea:focus-visible{outline:3px solid var(--navy);outline
 .actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:12px}
 button.btn{cursor:pointer;font-family:"Archivo Black";font-size:17px;flex:0 1 auto}button.btn:disabled{filter:grayscale(.7) opacity(.75);cursor:default}
 [hidden]{display:none!important}
+
+.page .panel p + h2, #descargas p + h3 { margin-top: 1.3em; }

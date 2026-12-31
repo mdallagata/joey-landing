@@ -15,12 +15,13 @@
 <main class="wrap">
 <header class="hero">
   <div class="chips"><span class="chip">Proyecto personal · no oficial</span><span class="chip" id="liveT">Beta cerrada</span></div>
+  <script>if (Date.now() >= 1798772400000) document.getElementById("liveT").textContent = "Beta pública";</script>
   <h1>Joey the Passion</h1>
   <p>Una nueva versión de Power of Chaos: Joey the Passion (2004) para Android, Windows, Mac y navegador.</p>
   <nav aria-label="Beta">
     <a class="btn main" href="./jugar/">Jugar en el navegador</a>
     <a class="btn" href="#descargas">Descargar la beta</a>
-    <a class="btn" href="https://chat.whatsapp.com/EorFbhbiVHXLSTNaNTUyt6?s=sw&amp;p=a&amp;iam=2">Grupo de WhatsApp</a>
+    <a class="btn" href="https://discord.gg/ZDD6quV7f">Discord</a>
     <a class="btn" id="reportes" href="reportar.html">Reportar un error</a>
   </nav>
 </header>
@@ -56,7 +57,23 @@
 <article><h3 class="mk">Mac · Joey.app 132</h3><ol><li>Descomprimí el ZIP.</li><li>Mové <strong>Joey.app</strong> a Aplicaciones.</li><li>En el launcher, tocá «Elegir archivos» para importar <strong>data.dat</strong> y los archivos opcionales.</li></ol>
 <a class="btn main" href="https://raw.githubusercontent.com/mdallagata/joey-releases/main/mac/app/Joey.zip">Descargar para Mac</a></article>
 </div>
-<p>El juego busca actualizaciones al abrirse. Para entrar necesitás conexión y una cuenta de Google. Usá la misma en todos tus dispositivos para seguir con tu partida. El juego guarda con tu nick cuánto y a qué hora jugás, solo para saber qué mejorar. En Mac también está el <a href="https://raw.githubusercontent.com/mdallagata/joey-releases/main/mac/joey_mac.zip">paquete para compilar</a>.</p>
+<p>El juego busca actualizaciones al abrirse. Para entrar necesitás conexión y una cuenta de Google. Usá la misma en todos tus dispositivos para seguir con tu partida. El juego guarda con tu nick cuánto y a qué hora jugás, solo para saber qué mejorar.</p>
+<h3 class="mk">Si te aparece un aviso al instalar</h3>
+<p>El juego no está en las tiendas, así que el sistema avisa que no lo conoce. Bajalo solo desde esta página.</p>
+<ul>
+<li><strong>Android:</strong> permití instalar desde el navegador cuando te lo pida. Si aparece Play Protect, tocá «Más detalles» y después «Instalar de todas formas».</li>
+<li><strong>Windows:</strong> si aparece «Windows protegió su PC», tocá «Más información» y después «Ejecutar de todas formas».</li>
+<li><strong>Mac:</strong> intentá abrirlo una vez. Después andá a Ajustes del Sistema → Privacidad y seguridad y tocá «Abrir igualmente».</li>
+<li><strong>¿No querés instalar nada?</strong> <a href="./jugar/">Jugá en el navegador</a>.</li>
+</ul>
+<h3 class="mk">Preguntas frecuentes</h3>
+<ul>
+<li><strong>¿Cuánto cuesta?</strong> Nada, y no tiene publicidad.</li>
+<li><strong>¿De dónde saco data.dat?</strong> De tu copia del juego de PC. No lo repartimos ni ayudamos a conseguirlo.</li>
+<li><strong>¿Necesito una cuenta?</strong> Con la de Google jugás online y guardás tu progreso en la nube.</li>
+<li><strong>Dice que hay mucha gente.</strong> El servidor es gratis y tiene un límite. Probá en un rato; la campaña sigue andando.</li>
+<li><strong>Encontré un error.</strong> <a href="reportar.html">Reportalo acá</a> o contalo en <a href="https://discord.gg/ZDD6quV7f">Discord</a>.</li>
+</ul>
 </div></section>
 
 <section id="historial"><h2 class="gold">Bitácora</h2>
@@ -65,19 +82,19 @@
 
 <details class="panel" id="progreso"><summary>Progreso y pruebas pendientes</summary>
 <section><h2 class="sub">Lo que sigue</h2>
-<p class="muted">Una carta cuenta como probada cuando se jugó en un duelo grabado del juego original y acá salió igual, jugada por jugada. Las de Yugi y Kaiba empiezan cuando las de Joey lleguen al 100%.</p>
+<p class="muted">Una carta cuenta como probada cuando se jugó en un duelo grabado del juego original y acá salió igual, jugada por jugada. Las 350 de Joey ya pasaron la prueba; ahora siguen las de Yugi.</p>
 <div class="cols" id="tareas"></div></section>
 <section><h2 class="sub">Cómo viene</h2><div class="planks" id="cards"></div></section>
 <section><h2 class="sub">Lo que descubrí del juego</h2><div class="facts" id="facts"></div></section>
 </details>
 
 <details class="panel" id="estado"><summary>Errores conocidos</summary>
-<section><h2 class="sub">Duelos online</h2><p>Los dos jugadores tienen que usar la misma versión. Las partidas viejas, de cuando no se guardaban los dos mazos, no se pueden retomar. Si ves algo distinto en cada pantalla, reportalo desde el menú del duelo.</p></section>
+<section><h2 class="sub">Duelos online</h2><p>Si una actualización cambia los duelos, el juego te la pide antes de jugar online. Las demás son opcionales. Las partidas viejas, de cuando no se guardaban los dos mazos, no se pueden retomar. Si ves algo distinto en cada pantalla, reportalo desde el menú del duelo.</p></section>
 <section><h2 class="sub">Reglas y efectos de cartas</h2><p>Las cartas que todavía no están probadas contra el original pueden comportarse distinto. En «Progreso y pruebas pendientes» se ve cuántas faltan.</p></section>
 <section><h2 class="sub">Animaciones</h2><p>Falta comparar algunas en detalle para que tengan el mismo ritmo que en el juego de PC.</p></section>
 </details>
 </main>
-<footer><p>Proyecto de fan, gratis y no oficial. Yu-Gi-Oh! y Power of Chaos son marcas de Konami, que no tiene relación con esta página. ¡Gracias por jugar! <a href="privacidad.html">Privacidad</a></p></footer>
+<footer><p>Proyecto de fan, gratis y no oficial. Yu-Gi-Oh! y Power of Chaos son marcas de Konami, que no tiene relación con esta página. ¡Gracias por jugar! <a href="privacidad.html">Privacidad</a> · <a href="condiciones.html">Condiciones de uso</a></p></footer>
 
 <script>
 {

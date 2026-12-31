@@ -1,8 +1,8 @@
 # Probá la beta de Joey
 
-¡Hola! 🃏 Estoy haciendo un port no oficial de *Yu-Gi-Oh! Power of Chaos: Joey the Passion* y busco gente para probar la **beta cerrada**.
+¡Hola! 🃏 Estoy haciendo un port no oficial de *Yu-Gi-Oh! Power of Chaos: Joey the Passion* y ya está abierta la **beta pública**.
 
-👥 **[Sumate al grupo de WhatsApp de la beta](https://chat.whatsapp.com/EorFbhbiVHXLSTNaNTUyt6?s=sw&p=a&iam=2)**
+👥 **[Sumate al Discord](https://discord.gg/ZDD6quV7f)**
 
 Es el juego de PC de 2004, el de los duelos contra Joey, adaptado para Android, Windows, Mac y navegador. En el celular tiene modo vertical y controles táctiles. Todas las versiones guardan tu progreso en la nube con Google y tienen duelos online, con partidas normales por código y Ranked por búsqueda. Todavía estoy ajustando algunos efectos y animaciones.
 
