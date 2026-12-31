@@ -8,7 +8,7 @@ Página pública de la beta pública de un port no oficial, hecho por fans, de *
 
 ## Probar la beta
 
-Android 1.90 · Windows 175 · Joey.app 133 · Web 0.1.84
+Android 1.91 · Windows 176 · Joey.app 134 · Web 0.1.85
 
 [Android (APK)](https://github.com/mdallagata/joey-releases/raw/main/joey.apk) · [Windows (ZIP)](https://github.com/mdallagata/joey-releases/raw/main/windows/joey_windows.zip) · [Mac (Joey.app)](https://github.com/mdallagata/joey-releases/raw/main/mac/app/Joey.zip)
 
