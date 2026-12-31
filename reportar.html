@@ -13,7 +13,9 @@
 </head>
 <body>
 <main class="wrap page">
-<header class="hero"><div class="chips"><span class="chip">Joey the Passion</span></div><h1>Reportá un error</h1></header>
+<header class="hero">
+  <nav class="language" aria-label="Idioma"><a class="chip" lang="en" hreflang="en" href="en/reportar.html" id="idioma">English</a></nav>
+<div class="chips"><span class="chip">Joey the Passion</span></div><h1>Reportá un error</h1></header>
 <div class="panel pipes">
     <p class="plate" style="margin:0 0 18px;--c:#d9a21b" id="privacidad"><strong>Solo la persona responsable del proyecto lee los reportes.</strong>
       Evitá incluir datos personales, mensajes privados o códigos de sala.</p>
@@ -69,6 +71,14 @@ function limitar(texto, maximo) {
   return texto.slice(0, maximo).replace(/[\uD800-\uDBFF]$/, "");
 }
 
+// Keep the game context in the fragment only when switching languages.
+$("idioma").addEventListener("click", () => {
+  const data = new URLSearchParams();
+  for (const name of datosJuego) {
+    if ($(name).value) data.set(name, $(name).value);
+  }
+  $("idioma").hash = data.toString();
+});
 const parametros = new URLSearchParams(location.hash.slice(1));
 for (const nombre of datosJuego) {
   const campo = $(nombre);

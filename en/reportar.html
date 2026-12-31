@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report a bug · Joey the Passion</title>
+<meta name="theme-color" content="#4e5e9e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+<style>#estado{margin:14px 0 0}#estado[data-tipo="error"]{color:var(--red);font-weight:700}#estado[data-tipo="exito"]{color:#2a6b28;font-weight:800}#datos>summary{font-size:19px}</style>
+</head>
+<body>
+<main class="wrap page">
+<header class="hero">
+  <nav class="language" aria-label="Language"><a class="chip" lang="es" hreflang="es" href="../reportar.html" id="idioma">Español</a></nav>
+<div class="chips"><span class="chip">Joey the Passion</span></div><h1>Report a bug</h1></header>
+<div class="panel pipes">
+    <p class="plate" style="margin:0 0 18px;--c:#d9a21b" id="privacidad"><strong>Only the project maintainer reads bug reports.</strong>
+      Leave out personal information, private messages and room codes.</p>
+    <form id="reporte" method="post" autocomplete="off" aria-describedby="privacidad">
+      <fieldset id="campos">
+        <div class="field">
+          <label for="descripcion">Description (required)</label>
+          <p class="hint" id="ayuda-descripcion">Tell us what happened, which version you were playing and how to reproduce the issue.</p>
+          <textarea id="descripcion" rows="5" required maxlength="2500" aria-describedby="ayuda-descripcion"></textarea>
+        </div>
+        <details id="datos" style="margin:18px 0">
+          <summary>Game details and recent moves (optional)</summary>
+          <div class="grid">
+            <div class="field"><label for="categoria">Category</label><input id="categoria" maxlength="40"></div>
+            <div class="field"><label for="version">Version</label><input id="version" maxlength="48"></div>
+            <div class="field"><label for="sistema">System</label><input id="sistema" maxlength="40"></div>
+            <div class="field"><label for="modo">Mode</label><input id="modo" maxlength="40"></div>
+            <div class="field"><label for="turno">Turn</label><input id="turno" maxlength="10"></div>
+          </div>
+          <div class="field">
+            <label for="jugadas">Recent moves</label>
+            <textarea id="jugadas" rows="4" maxlength="1300"></textarea>
+          </div>
+        </details>
+      </fieldset>
+      <div id="cuenta">
+        <p class="hint" id="sesion" role="status">Checking your Google sign-in…</p>
+        <div class="actions">
+          <button class="btn" id="entrar" type="button" hidden>Sign in with Google</button>
+          <button class="btn main" id="enviar" type="submit" disabled>Send report</button>
+        </div>
+      </div>
+    </form>
+    <div id="resultado">
+      <p id="estado" role="status" tabindex="-1"></p>
+    </div>
+    <p><a href="index.html">Back to the home page</a></p>
+    <noscript><p>Enable JavaScript to use this form.</p></noscript>
+  </div>
+</main>
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const form = $("reporte");
+const descripcion = $("descripcion");
+const entrar = $("entrar");
+const enviar = $("enviar");
+const estado = $("estado");
+const datosJuego = ["categoria", "version", "sistema", "modo", "turno", "jugadas"];
+const INTERVALO = 30000;
+
+function limitar(texto, maximo) {
+  // Evita cortar un carácter Unicode por la mitad.
+  return texto.slice(0, maximo).replace(/[\uD800-\uDBFF]$/, "");
+}
+
+// Keep the game context in the fragment only when switching languages.
+$("idioma").addEventListener("click", () => {
+  const data = new URLSearchParams();
+  for (const name of datosJuego) {
+    if ($(name).value) data.set(name, $(name).value);
+  }
+  $("idioma").hash = data.toString();
+});
+const parametros = new URLSearchParams(location.hash.slice(1));
+for (const nombre of datosJuego) {
+  const campo = $(nombre);
+  campo.value = limitar(parametros.get(nombre) ?? "", campo.maxLength);
+}
+if (location.hash && datosJuego.some(nombre => parametros.has(nombre))) {
+  history.replaceState(null, "", location.pathname + location.search);
+}
+$("datos").open = datosJuego.some((nombre) => $(nombre).value !== "");
+
+let usuario = null;
+let sesionLista = false;
+let iniciando = false;
+let enviando = false;
+let enviado = false;
+let iniciarSesion;
+let guardarReporte;
+
+function mostrar(mensaje, tipo = "") {
+  estado.textContent = mensaje;
+  estado.dataset.tipo = tipo;
+}
+
+function tieneGoogle(user) {
+  return user?.providerData.some(({ providerId }) => providerId === "google.com") ?? false;
+}
+
+function actualizarControles() {
+  const conectado = tieneGoogle(usuario);
+  $("campos").disabled = enviando;
+  entrar.hidden = !sesionLista || conectado;
+  entrar.disabled = iniciando || enviando;
+  enviar.disabled = !conectado || enviando || enviado;
+  enviar.textContent = enviando ? "Sending…" : "Send report";
+  if (sesionLista) {
+    $("sesion").textContent = conectado
+      ? "Signed in with Google."
+      : "Sign in with Google to send your report.";
+  }
+}
+
+entrar.addEventListener("click", async () => {
+  if (!sesionLista || iniciando || enviando || tieneGoogle(usuario)) return;
+  iniciando = true;
+  actualizarControles();
+  mostrar("Opening Google…");
+  try {
+    usuario = await iniciarSesion();
+    mostrar("");
+  } catch (error) {
+    const mensajes = {
+      "auth/popup-blocked": "Your browser blocked the Google sign-in window. Allow pop-ups and try again.",
+      "auth/popup-closed-by-user": "The Google window closed. Select “Sign in with Google” to try again.",
+      "auth/network-request-failed": "Check your connection and try again.",
+      "auth/unauthorized-domain": "Google sign-in isn’t available on this site yet."
+    };
+    mostrar(mensajes[error.code] ?? "We couldn’t sign you in with Google. Try again.", "error");
+  } finally {
+    iniciando = false;
+    actualizarControles();
+  }
+});
+
+descripcion.addEventListener("input", () => descripcion.setCustomValidity(""));
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (enviando || enviado || !tieneGoogle(usuario)) return;
+  const texto = descripcion.value.trim();
+  if (!texto || texto.length > descripcion.maxLength) {
+    descripcion.setCustomValidity(texto
+      ? "The description can be up to 2,500 characters long."
+      : "Describe the issue.");
+    descripcion.reportValidity();
+    return;
+  }
+
+  const uid = usuario.uid;
+  const reporte = { uid, descripcion: texto, captura: "" };
+  for (const nombre of datosJuego) {
+    const campo = $(nombre);
+    reporte[nombre] = limitar(campo.value.trim(), campo.maxLength);
+  }
+
+  enviando = true;
+  actualizarControles();
+  mostrar("Sending your report…");
+  try {
+    await guardarReporte(reporte);
+    enviado = true;
+    form.reset();
+    form.hidden = true;
+    $("privacidad").hidden = true;
+    mostrar("Report sent! Thanks for letting us know.", "exito");
+    estado.focus();
+  } catch (error) {
+    const mensajes = {
+      "permission-denied": "The server rejected your report. If you just sent another one, wait 30 seconds and try again.",
+      unavailable: "We couldn’t reach the server. Check your connection and try again.",
+      unauthenticated: "Your session expired. Sign in with Google again."
+    };
+    mostrar(error.espera
+      ? `Wait ${error.espera} seconds before sending another report.`
+      : (mensajes[error.code] ?? "We couldn’t send your report. Try again."), "error");
+  } finally {
+    enviando = false;
+    actualizarControles();
+  }
+});
+
+async function conectarFirebase() {
+  const [{ initializeApp }, authSDK, firestore] = await Promise.all([
+    import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
+    import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js"),
+    import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-lite.js")
+  ]);
+  const app = initializeApp({
+    apiKey: "AIzaSyAwSVhkT92DrIk0X23z0FCucHl7BV6v-ZY",
+    authDomain: "joey-port.firebaseapp.com",
+    projectId: "joey-port",
+    storageBucket: "joey-port.firebasestorage.app",
+    messagingSenderId: "941551149129",
+    appId: "1:941551149129:web:51e39ec5936824f05f1f98"
+  });
+  const { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup } = authSDK;
+  const { getFirestore, collection, doc, getDoc, writeBatch, serverTimestamp } = firestore;
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  iniciarSesion = async () => (await signInWithPopup(auth, new GoogleAuthProvider().setCustomParameters({prompt:"select_account"}))).user;
+  guardarReporte = async (reporte) => {
+    const limite = doc(db, "limitesReportes", reporte.uid);
+    const anterior = await getDoc(limite);
+    const fechaAnterior = anterior.data()?.fecha;
+    const espera = fechaAnterior ? INTERVALO - (Date.now() - fechaAnterior.toMillis()) : 0;
+    if (espera > 0) throw Object.assign(new Error("limite"), { espera: Math.ceil(espera / 1000) });
+
+    // Las reglas de Firestore deben comprobar el intervalo con request.time para envíos simultáneos.
+    const batch = writeBatch(db);
+    batch.set(doc(collection(db, "reportes")), { ...reporte, fecha: serverTimestamp() });
+    batch.set(limite, { fecha: serverTimestamp() });
+    await batch.commit();
+  };
+
+  onAuthStateChanged(auth, (user) => {
+    usuario = user;
+    sesionLista = true;
+    actualizarControles();
+  });
+}
+
+conectarFirebase().catch(() => {
+  $("sesion").textContent = "We couldn’t connect to the reporting service.";
+  mostrar("Check your connection and reload the page to try again.", "error");
+});
+</script>
+</body>
+</html>

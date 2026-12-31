@@ -24,7 +24,7 @@
     <a class="btn main" href="../jugar/">Play in your browser</a>
     <a class="btn" href="#descargas">Download the beta</a>
     <a class="btn" href="https://discord.gg/F39Z9GmR7V">Discord</a>
-    <a class="btn" id="reportes" href="../reportar.html">Report a bug</a>
+    <a class="btn" id="reportes" href="reportar.html">Report a bug</a>
   </nav>
 </header>
 
@@ -50,13 +50,13 @@
 <div class="panel pipes">
 <p style="margin-top:0">Before you start, find <strong>data.dat</strong> in your PC game folder. For music and voices, copy <strong>Voice.dat</strong> too. These files come from your own copy and aren’t included in the download.</p>
 <div class="platforms">
-<article><h3 class="mk">Browser · 0.1.84</h3><ol><li>Open this page in Chrome, Safari or Edge. On iPhone, choose Share → Add to Home Screen to install it.</li><li>Tap “Choose files” and select <strong>data.dat</strong>. <strong>Voice.dat</strong> and <strong>hd.dat</strong> are optional.</li><li>Sign in with Google and tap “Open game”. No download needed.</li></ol>
+<article><h3 class="mk">Browser · 0.1.86</h3><ol><li>Open this page in Chrome, Safari or Edge. On iPhone, choose Share → Add to Home Screen to install it.</li><li>Tap “Choose files” and select <strong>data.dat</strong>. <strong>Voice.dat</strong> and <strong>hd.dat</strong> are optional.</li><li>Sign in with Google and tap “Open game”. No download needed.</li></ol>
 <a class="btn main" href="../jugar/">Play in your browser</a></article>
-<article><h3 class="mk">Android · 1.90</h3><ol><li>Install the APK on your phone.</li><li>Transfer your game files to your phone.</li><li>Tap “Choose files” in the launcher to import <strong>data.dat</strong>. You can include <strong>Voice.dat</strong> and <strong>hd.dat</strong> at the same time.</li></ol>
+<article><h3 class="mk">Android · 1.92</h3><ol><li>Install the APK on your phone.</li><li>Transfer your game files to your phone.</li><li>Tap “Choose files” in the launcher to import <strong>data.dat</strong>. You can include <strong>Voice.dat</strong> and <strong>hd.dat</strong> at the same time.</li></ol>
 <a class="btn main" href="https://raw.githubusercontent.com/mdallagata/joey-releases/main/joey.apk">Download APK</a></article>
-<article><h3 class="mk">Windows · 175</h3><ol><li>Extract the ZIP.</li><li>Double-click <strong>joey.exe</strong>. If you’ve already installed it, open it from its folder to update in place.</li><li>Click “Choose files” in the launcher to import <strong>data.dat</strong> and, if available, <strong>Voice.dat</strong> and <strong>hd.dat</strong>.</li></ol>
+<article><h3 class="mk">Windows · 177</h3><ol><li>Extract the ZIP.</li><li>Double-click <strong>joey.exe</strong>. If you’ve already installed it, open it from its folder to update in place.</li><li>Click “Choose files” in the launcher to import <strong>data.dat</strong> and, if available, <strong>Voice.dat</strong> and <strong>hd.dat</strong>.</li></ol>
 <a class="btn main" href="https://raw.githubusercontent.com/mdallagata/joey-releases/main/windows/joey_windows.zip">Download for Windows</a></article>
-<article><h3 class="mk">Mac · Joey.app 133</h3><ol><li>Extract the ZIP.</li><li>Move <strong>Joey.app</strong> to Applications.</li><li>Click “Choose files” in the launcher to import <strong>data.dat</strong> and the optional files.</li></ol>
+<article><h3 class="mk">Mac · Joey.app 135</h3><ol><li>Extract the ZIP.</li><li>Move <strong>Joey.app</strong> to Applications.</li><li>Click “Choose files” in the launcher to import <strong>data.dat</strong> and the optional files.</li></ol>
 <a class="btn main" href="https://raw.githubusercontent.com/mdallagata/joey-releases/main/mac/app/Joey.zip">Download for Mac</a></article>
 </div>
 <p>The game checks for updates when you open it. You’ll need an internet connection and a Google account to sign in. Use the same account on every device to keep your progress. The game records when and how long you play under your nickname to help me decide what to improve.</p>
@@ -74,7 +74,7 @@
 <li><strong>Where do I get data.dat?</strong> From your own copy of the PC game. We don’t distribute it or help you obtain it.</li>
 <li><strong>Do I need an account?</strong> Use your Google account to play online and save your progress in the cloud.</li>
 <li><strong>What if the server is busy?</strong> The free server has a usage limit. Try again later. You can still play the campaign.</li>
-<li><strong>Found a bug?</strong> <a href="../reportar.html">Report it here</a> or let us know on <a href="https://discord.gg/F39Z9GmR7V">Discord</a>.</li>
+<li><strong>Found a bug?</strong> <a href="reportar.html">Report it here</a> or let us know on <a href="https://discord.gg/F39Z9GmR7V">Discord</a>.</li>
 </ul>
 </div></section>
 
@@ -103,11 +103,11 @@
 const P = {
   tareas: [
     {t:"Joey cards tested", d:"350 of 350, including 194 of 194 monsters, 84 of 84 spells and 72 of 72 traps. All 350 have appeared in at least 10 duels.", p:100},
-    {t:"Duels compared with the original", d:"1,627 duels recorded in the 2004 PC game match exactly, down to each draw, move and point of damage.", p:100},
+    {t:"Duels compared with the original", d:"1,973 duels recorded in the 2004 PC game match exactly, down to each draw, move and point of damage.", p:100},
     {t:"Game screens", d:"Menus, card list, deck builder, duel, rewards, profile and settings match the original style. Some details and the FULL card pool option remain.", p:90},
     {t:"Duel animations", d:"The original code guided the draw, attack, damage, summon, fusion, coin toss, die roll and relationship icons. Some still need a closer comparison.", p:85},
     {t:"Online duels", d:"Casual and Ranked play, two-month seasons, placement matches, rematches, spectators, chat, voice messages and Android notifications. More testing with real players is needed.", p:85},
-    {t:"Yugi’s cards", d:"5 of 146. Cards are added individually after testing. So far, Silver Fang, Masaki the Legendary Swordsman, Winged Dragon, Guardian of the Fortress #1, Dark Magician and Flame Manipulator.", p:3},
+    {t:"Yugi’s cards", d:"42 of 146. Cards are added individually after testing. So far, Ansatsu, Gaia The Fierce Knight, Celtic Guardian, Reinforcements, Ancient Elf, Trap Hole, Curse of Dragon, Giant Soldier of Stone, Kuriboh, Great White, Feral Imp, Wall of Illusion, Pot of Greed, Raigeki, Castle Walls, Silver Fang, Fissure, Mirror Force, Dian Keto the Cure Master, Summoned Skull, Graceful Charity, Legendary Sword, Masaki the Legendary Swordsman, Trap Master, Winged Dragon, Guardian of the Fortress #1, Two-Pronged Attack, Swords of Revealing Light, Book of Secret Arts, Man-Eater Bug, Dark Hole, Dark Magician, Blue-Eyes White Dragon, Mystical Elf, Flame Manipulator, Neo the Magic Swordsman, De-Spell, Mammoth Graveyard, Sword of Dark Destruction, Gaia the Dragon Champion, Beaver Warrior, Spellbinding Circle, Waboku.", p:28},
     {t:"Kaiba’s cards", d:"0 of 275. Planned after Joey’s cards.", p:0}
   ],
   hitos: [
@@ -127,6 +127,8 @@ const P = {
     {v:"443", d:"cards with distinct effects, handled by 482 functions in about 60 groups"}
   ],
   log: [
+    {at:"Dec 31", t:"Android 1.92, Windows 177, Joey.app 135, and Web 0.1.86. Choosing English also sets your cards to English. On Android, the entire launcher is now available in English. If data.dat is missing, tapping Play lets you select it."},
+    {at:"Dec 31", t:"Android 1.91, Windows 176, Joey.app 134, and Web 0.1.85. Choose your language when you start the game. Progress stays separate when two accounts share a device. Player photos use less data. Rematches no longer start with a false opponent absence warning. Nicknames and chat messages appear exactly as written. Android update notifications show the right version. Security fixes. An update is required to play online."},
     {at:"Dec 31", t:"Android 1.90, Windows 175, Joey.app 133, and Web 0.1.84. An update is required to play online. Ranked: each duel counts toward ELO only once. Ranked: wins by timeout are confirmed using the server clock. The short Terms of Use only need to be accepted once, when you enter Online. There's a Discord button in About. The banner switches to “Public Beta” on January 1. Android now recognizes the app as a game. Security fixes."},
     {at:"Dec 31", t:"Android 1.89, Windows 174, Joey.app 132, and Web 0.1.83. Auto-attack once again targets face-down monsters too. The tournament against Joey is saved between duels. You can resume it from the menu or from “Games in Progress.” A tournament only counts against your daily limit once you start the first duel."},
     {at:"Dec 31", t:"Android 1.88, Windows 173, Joey.app 131, and Web 0.1.82. Tournament against Joey: if you have at least half the cards, you can play 3 tournaments per day. The menu shows how many you have left today. If you reroll a reward and get another duplicate, you can roll again. Duels are back to their original pace."},
