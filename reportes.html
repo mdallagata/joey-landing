@@ -11,9 +11,9 @@
 <button class="btn" id="reload" hidden>Actualizar</button><button class="btn" id="save" hidden>Descargar reportes.md</button>
 <p id="status" role="status">Comprobando acceso…</p><main></main></div></div>
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getAuth,signInWithPopup,GoogleAuthProvider,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,query,collection,orderBy,getDocs,limit,startAfter} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-lite.js";
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import {getAuth,signInWithPopup,GoogleAuthProvider,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import {getFirestore,query,collection,orderBy,getDocs,limit,startAfter} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore-lite.js";
 const app = initializeApp({
     apiKey: "AIzaSyAwSVhkT92DrIk0X23z0FCucHl7BV6v-ZY",
     authDomain: "joey-port.firebaseapp.com",

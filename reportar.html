@@ -180,9 +180,9 @@ form.addEventListener("submit", async (event) => {
 
 async function conectarFirebase() {
   const [{ initializeApp }, authSDK, firestore] = await Promise.all([
-    import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
-    import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js"),
-    import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-lite.js")
+    import("https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js"),
+    import("https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js"),
+    import("https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore-lite.js")
   ]);
   const app = initializeApp({
     apiKey: "AIzaSyAwSVhkT92DrIk0X23z0FCucHl7BV6v-ZY",
