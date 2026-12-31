@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joey the Passion · The 2004 PC game, rebuilt for today</title>
+<meta name="description" content="Play the 2004 Joey the Passion on your phone, Windows, Mac or in a browser, now with online duels.">
+<meta name="theme-color" content="#4e5e9e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+<main class="wrap">
+<header class="hero">
+  <nav class="language" aria-label="Language"><a class="chip" lang="es" hreflang="es" href="../index.html">Español</a></nav>
+
+  <div class="chips"><span class="chip">Unofficial personal project</span><span class="chip" id="liveT">Closed beta</span></div>
+  <script>if (Date.now() >= 1798772400000) document.getElementById("liveT").textContent = "Public beta";</script>
+  <h1>Joey the Passion</h1>
+  <p>A new version of Power of Chaos: Joey the Passion (2004) for Android, Windows, Mac and the web.</p>
+  <nav aria-label="Beta">
+    <a class="btn main" href="../jugar/">Play in your browser</a>
+    <a class="btn" href="#descargas">Download the beta</a>
+    <a class="btn" href="https://discord.gg/F39Z9GmR7V">Discord</a>
+    <a class="btn" id="reportes" href="../reportar.html">Report a bug</a>
+  </nav>
+</header>
+
+<section id="que-es"><h2 class="gold">About the project</h2>
+<div class="panel pipes"><div class="what">
+<div>
+<p>Hi! I’m Mauricio, a programmer. In my spare time I’m rebuilding <strong>Joey the Passion</strong>, the 2004 Yu-Gi-Oh! PC game.</p>
+<p>Duel Joey, win cards, build your deck and level up just like before. Now you can play <strong>wherever you like</strong>. Start on your phone and pick up on your computer with the same account.</p>
+<p>You can also <strong>play online with friends</strong> across different devices. On iPhone, iPad or Linux, you can play in your browser without installing anything.</p>
+<p>It’s free. All you need are the files from your own copy of the PC game.</p>
+</div>
+<ul class="plates" aria-label="What’s new">
+<li class="plate" style="--c:#2f6fd0"><b>Online duels</b>Play with friends or in Ranked, with seasons, rematches and multiple ongoing games.</li>
+<li class="plate" style="--c:#a33a2a"><b>Chat, emoji and voice messages</b>Talk to your opponent during a duel or message them afterwards.</li>
+<li class="plate" style="--c:#7a4bb0"><b>Your profile</b>Photo, rank, KD, best streak and favorite card, plus friends and leaderboards.</li>
+<li class="plate" style="--c:#d9a21b"><b>Cloud saves</b>Pick up where you left off on any device.</li>
+<li class="plate" style="--c:#3f8f3c"><b>Watch duels</b>Watch others live or replay your own saved duels.</li>
+<li class="plate" style="--c:#c8641e"><b>Your way to play</b>Portrait or landscape, 60 FPS, 2× speed, HD cards and text in five languages.</li>
+</ul>
+</div></div></section>
+
+<section id="descargas"><h2 class="gold">Try the beta</h2>
+<div class="panel pipes">
+<p style="margin-top:0">Before you start, find <strong>data.dat</strong> in your PC game folder. For music and voices, copy <strong>Voice.dat</strong> too. These files come from your own copy and aren’t included in the download.</p>
+<div class="platforms">
+<article><h3 class="mk">Browser · 0.1.84</h3><ol><li>Open this page in Chrome, Safari or Edge. On iPhone, choose Share → Add to Home Screen to install it.</li><li>Tap “Choose files” and select <strong>data.dat</strong>. <strong>Voice.dat</strong> and <strong>hd.dat</strong> are optional.</li><li>Sign in with Google and tap “Open game”. No download needed.</li></ol>
+<a class="btn main" href="../jugar/">Play in your browser</a></article>
+<article><h3 class="mk">Android · 1.90</h3><ol><li>Install the APK on your phone.</li><li>Transfer your game files to your phone.</li><li>Tap “Choose files” in the launcher to import <strong>data.dat</strong>. You can include <strong>Voice.dat</strong> and <strong>hd.dat</strong> at the same time.</li></ol>
+<a class="btn main" href="https://raw.githubusercontent.com/mdallagata/joey-releases/main/joey.apk">Download APK</a></article>
+<article><h3 class="mk">Windows · 175</h3><ol><li>Extract the ZIP.</li><li>Double-click <strong>joey.exe</strong>. If you’ve already installed it, open it from its folder to update in place.</li><li>Click “Choose files” in the launcher to import <strong>data.dat</strong> and, if available, <strong>Voice.dat</strong> and <strong>hd.dat</strong>.</li></ol>
+<a class="btn main" href="https://raw.githubusercontent.com/mdallagata/joey-releases/main/windows/joey_windows.zip">Download for Windows</a></article>
+<article><h3 class="mk">Mac · Joey.app 133</h3><ol><li>Extract the ZIP.</li><li>Move <strong>Joey.app</strong> to Applications.</li><li>Click “Choose files” in the launcher to import <strong>data.dat</strong> and the optional files.</li></ol>
+<a class="btn main" href="https://raw.githubusercontent.com/mdallagata/joey-releases/main/mac/app/Joey.zip">Download for Mac</a></article>
+</div>
+<p>The game checks for updates when you open it. You’ll need an internet connection and a Google account to sign in. Use the same account on every device to keep your progress. The game records when and how long you play under your nickname to help me decide what to improve.</p>
+<h3 class="mk">If you see an installation warning</h3>
+<p>The game isn’t listed in app stores, so your system may warn you that it doesn’t recognize it. Only download it from this page.</p>
+<ul>
+<li><strong>Android.</strong> Allow installation from your browser when prompted. If Play Protect appears, tap “More details”, then “Install anyway”.</li>
+<li><strong>Windows.</strong> If you see “Windows protected your PC”, click “More info”, then “Run anyway”.</li>
+<li><strong>Mac.</strong> Try opening it once. Go to System Settings → Privacy &amp; Security and click “Open Anyway”.</li>
+<li><strong>Prefer to skip installation?</strong> <a href="../jugar/">Play in your browser</a>.</li>
+</ul>
+<h3 class="mk">Frequently asked questions</h3>
+<ul>
+<li><strong>How much does it cost?</strong> It’s free and has no ads.</li>
+<li><strong>Where do I get data.dat?</strong> From your own copy of the PC game. We don’t distribute it or help you obtain it.</li>
+<li><strong>Do I need an account?</strong> Use your Google account to play online and save your progress in the cloud.</li>
+<li><strong>What if the server is busy?</strong> The free server has a usage limit. Try again later. You can still play the campaign.</li>
+<li><strong>Found a bug?</strong> <a href="../reportar.html">Report it here</a> or let us know on <a href="https://discord.gg/F39Z9GmR7V">Discord</a>.</li>
+</ul>
+</div></section>
+
+<section id="historial"><h2 class="gold">Changelog</h2>
+<div class="panel"><div class="log-scroll" role="region" aria-label="Changelog" tabindex="0"><ul class="log" id="log"></ul></div>
+<button class="btn mas" id="mas" type="button">Show earlier updates</button></div></section>
+
+<details class="panel" id="progreso"><summary>Progress and remaining tests</summary>
+<section><h2 class="sub">What’s next</h2>
+<p class="muted">A card counts as tested when it appears in a recorded duel from the original game and the replay matches move for move. All 350 Joey cards have passed. Yugi’s cards are next.</p>
+<div class="cols" id="tareas"></div></section>
+<section><h2 class="sub">Progress so far</h2><div class="planks" id="cards"></div></section>
+<section><h2 class="sub">What I learned about the game</h2><div class="facts" id="facts"></div></section>
+</details>
+
+<details class="panel" id="estado"><summary>Known issues</summary>
+<section><h2 class="sub">Online duels</h2><p>If an update changes how duels work, the game asks you to update before playing online. Other updates are optional. You can’t resume old matches from before both decks were saved. If the two screens disagree, report it from the duel menu.</p></section>
+<section><h2 class="sub">Card rules and effects</h2><p>Cards we haven’t checked against the original yet may behave differently. See “Progress and remaining tests” for the count.</p></section>
+<section><h2 class="sub">Animations</h2><p>Some animations still need a closer comparison to match the timing of the PC game.</p></section>
+</details>
+</main>
+<footer><p>A free, unofficial fan project. Yu-Gi-Oh! and Power of Chaos are trademarks of Konami, which is unaffiliated with this site. Thanks for playing! <a href="privacidad.html">Privacy</a> · <a href="condiciones.html">Terms of Use</a></p></footer>
+
+<script>
+{
+const P = {
+  tareas: [
+    {t:"Joey cards tested", d:"350 of 350, including 194 of 194 monsters, 84 of 84 spells and 72 of 72 traps. All 350 have appeared in at least 10 duels.", p:100},
+    {t:"Duels compared with the original", d:"1,627 duels recorded in the 2004 PC game match exactly, down to each draw, move and point of damage.", p:100},
+    {t:"Game screens", d:"Menus, card list, deck builder, duel, rewards, profile and settings match the original style. Some details and the FULL card pool option remain.", p:90},
+    {t:"Duel animations", d:"The original code guided the draw, attack, damage, summon, fusion, coin toss, die roll and relationship icons. Some still need a closer comparison.", p:85},
+    {t:"Online duels", d:"Casual and Ranked play, two-month seasons, placement matches, rematches, spectators, chat, voice messages and Android notifications. More testing with real players is needed.", p:85},
+    {t:"Yugi’s cards", d:"5 of 146. Cards are added individually after testing. So far, Silver Fang, Masaki the Legendary Swordsman, Winged Dragon, Guardian of the Fortress #1, Dark Magician and Flame Manipulator.", p:3},
+    {t:"Kaiba’s cards", d:"0 of 275. Planned after Joey’s cards.", p:0}
+  ],
+  hitos: [
+    {t:"Startup", s:"The game displays the title screen and plays its music.", p:100},
+    {t:"Full menu", s:"Campaign, deck builder, card list, rewards, profile, settings and About. The FULL / JOEY card pool selector is still missing.", p:90},
+    {t:"Gameplay", s:"You can play a full duel against Joey at levels 1 through 7.", p:100},
+    {t:"Visuals", s:"Animations, prompts and screens follow the game’s style, with optional HD art. Some details need polishing.", p:90},
+    {t:"Quality of life", s:"Cloud saves, automatic updates, drag-and-drop cards, 2× speed, 60 FPS, replays and language options. Widescreen support is still pending.", p:85},
+    {t:"Android", s:"A playable APK for phones with automatic updates.", p:100}
+  ],
+  facts: [
+    {v:"6,495", d:"functions in the executable, including about 3,800 game functions and 2,700 automatically identified library functions"},
+    {v:"3,568", d:"readable files in the game data, including images, text and decks"},
+    {v:"6", d:"text languages (English, Spanish, French, German, Italian and Japanese)"},
+    {v:"20", d:"music tracks, plus 110 sounds and voice clips"},
+    {v:"800×600", d:"original game resolution"},
+    {v:"443", d:"cards with distinct effects, handled by 482 functions in about 60 groups"}
+  ],
+  log: [
+    {at:"Dec 31", t:"Android 1.90, Windows 175, Joey.app 133, and Web 0.1.84. An update is required to play online. Ranked: each duel counts toward ELO only once. Ranked: wins by timeout are confirmed using the server clock. The short Terms of Use only need to be accepted once, when you enter Online. There's a Discord button in About. The banner switches to “Public Beta” on January 1. Android now recognizes the app as a game. Security fixes."},
+    {at:"Dec 31", t:"Android 1.89, Windows 174, Joey.app 132, and Web 0.1.83. Auto-attack once again targets face-down monsters too. The tournament against Joey is saved between duels. You can resume it from the menu or from “Games in Progress.” A tournament only counts against your daily limit once you start the first duel."},
+    {at:"Dec 31", t:"Android 1.88, Windows 173, Joey.app 131, and Web 0.1.82. Tournament against Joey: if you have at least half the cards, you can play 3 tournaments per day. The menu shows how many you have left today. If you reroll a reward and get another duplicate, you can roll again. Duels are back to their original pace."},
+    {at:"Dec 31", t:"Android 1.87, Windows 172, Joey.app 130, and Web 0.1.81. An update is required to play online. Mobile duels are faster, with fewer pop-ups and shorter waits between turns. Under “Duel Speed” in Options, you can choose the faster or original pace. Auto-attack only kicks in when the attack is obvious, and only when entering the Battle Phase. To discard, tap the card in your hand. Holding your finger down and sliding across your hand no longer enlarges cards as you pass over them. Pop-ups are always centered. In Normal Match, you can invite friends directly, including from inside the room. You can cancel a room you created. Tapping the “wants a rematch” notification now takes you straight to the rematch. Voice messages in chat play louder. Once activated, a card can't be canceled, just like in the original."},
+    {at:"Dec 30", t:"Android 1.86, Windows 171, Joey.app 129, and Web 0.1.80. Fixed an issue where the game sometimes played a different card from your hand than the one you tapped. Fixed card jitter when your finger was near the edge. If you tap a card early, before your turn, the game remembers that card. Moving your finger after selecting a card no longer switches the selection. Windows: fixed the “Could not check the version” error when searching for an opponent. When choosing a Tribute for Panther Warrior or Insect Queen, only eligible monsters are highlighted. On mobile, we removed the prompt that covered your monsters when picking an attack target and the “Tap the screen to return to the menu” prompt."},
+    {at:"Dec 30", t:"Android 1.85, Windows 170, Joey.app 128, and Web 0.1.79. Rewards now come in a pack. Tear it open to reveal the cards one at a time. You can add a card to your deck straight from the pack. Play at least one duel a day for 7 days in a row to earn a free pack on the seventh day. Cards that last a set number of turns now show a turn counter. An icon appears when a card's Type or Attribute changes. Prohibition shows which card was named. Phase indicators flip over and light up like in the original. Two missing sounds from the original are back. Ceremonial Bell reveals your opponent's hand while it's on the field. Respect Play reveals the hand only on the appropriate turn. Important security fix for PC and Mac. Online play is more secure, with checks on both players' decks and moves. Opening Online now uses fewer resources. Announcements for everyone appear in-game. An update is required to play online."},
+    {at:"Dec 30", t:"Android 1.84, Windows 169, Joey.app 127, Mac 174, and Web 0.1.78. “Random Deck” and “Reverse Deck” are now separate modes in the Online menu. Both have a “Find Opponent” option that doesn't require creating a room. In Random Deck, both players use the same randomly drawn deck. In Reverse Deck, you now use the last deck you won a duel with. Each mode explains how to play, including Quick Match and Ranked. In Ranked, a player who goes 10 minutes without making a move loses the duel. The remaining time is visible, and you get a warning before it runs out. Ranked matchmaking looks at card collection first (up to a 20% difference), then ELO. It shows your search ranges and whether you can match with each player. In Ranked, if you have more than 50% of the cards, your reward comes from your opponent's deck. The Tournament against Joey locks once you have 50% of the cards. Single Duel is always available. Everyone already playing gets the new “Closed Beta” badge. Nobody else will be able to earn it. Ranked Season 1 starts on January 1, with everyone starting at 1000 ELO. Chat, messages from friends, emojis, and buzzes all work while you wait for an opponent. The option to minimize the match has moved to the menu. Buzzes vibrate more strongly on mobile. The exploding emoji is more dramatic. The share image shows the duel type and each player's card collection percentage, and photos no longer come out dark. The enlarged card now stays inside its frame. Reaching 100% completion means collecting all 350 Joey cards. Fixed a match freeze caused by the “Could not upload move (401)” error. Beast of Gilfer, Berfomet, and Dreamsprite now ask before using their effects, so you can decline. Perfectly Ultimate Great Moth appears in Petit Moth's place. Gust can also destroy Cocoon of Evolution while it is equipped. Magic Drain and Magic Jammer no longer respond to Cocoon of Evolution. The CPU makes better use of Jowgen, Graverobber's Retribution, and cards that restore LP. All 350 Joey cards have now been tested in at least 10 duels in the original game. An update is required to play online."},
+    {at:"Dec 30", t:"Android 1.83, Windows 168, Joey.app 126, Mac 173, and Web 0.1.77. Six new cards: Masaki the Legendary Swordsman, Flame Manipulator, Petit Moth, Fire Kraken, Silver Fang, and Winged Dragon, Guardian of the Fortress #1. Swipe through the new-card pop-up to see them all. Dark Necrofear also takes control of a monster if destroyed by an opponent's effect, and it can be revived. With Umi on the field, The Legendary Fisherman and Deepsea Warrior can attack through Swords of Revealing Light, Insect Barrier, or Messenger of Peace. Tornado Wall keeps protecting you even if Imperial Order negates Umi. Beast of Gilfer doesn't equip itself if you Tribute it. Michizure responds when Panther Warrior or Insect Queen Tributes a monster, including when your opponent controlled a monster you owned. Drill Bug correctly shuffles the Deck and leaves Parasite Paracide on top. With two copies of DNA Surgery, the most recent one takes precedence. Dust Tornado lets you Set a card at any time. Goblin Attack Force doesn't switch to Defense Position if another monster attacked in its place. Kycoo and Drill Bug also trigger their effects when attacked if they deal damage. Kiseitai and Blast Sphere have their effects negated by Imperial Order. Torrential Tribute can be activated when a Token is Summoned. The CPU no longer wastes Spells that Imperial Order will negate. A total of 58 fixes, checked against more than 1,500 duels from the original game. An update is required to play online."},
+    {at:"Dec 29", t:"Android 1.82, Windows 167, Joey.app 125, Mac 172, and Web 0.1.76. You can activate a Normal Spell the same turn you Set it. Lord of D. now protects Dragons from almost every card that targets a monster. Cold Wave must be your first action in Main Phase 1. Scapegoat and Dark Magic Curtain can't be used if you've already Summoned that turn. Torrential Tribute and Chain Destruction also respond to your own Summons. Magical Hats can be used at any point during your opponent's Battle Phase. Solemn Wishes, Appropriate, and Card of Safe Return count correctly when multiple cards are drawn or you have more than one copy in play. Magic Jammer and Riryoku Field no longer negate the effect of a card that was already face-up. Bazoo can only banish monsters from the Graveyard. Nearly 20 more fixes to other cards were checked individually against the original game. An update is required to play online."},
+    {at:"Dec 29", t:"Android 1.81, Windows 166, Joey.app 124, Mac 171, and Web 0.1.75. New card: Dark Magician. It can now appear as a reward and is the first card outside Joey's set. Whenever cards are added to the game, an animation shows them when you open it. On PC, on the web, and on phones in landscape, response prompts show the card and its text. The Prohibition list always has a search box and accepts Spanish or English card names. The pointer is now visible over the Messages panel. On wide screens, the photo no longer covers the volume control. Android launcher pop-ups now match the game's styling. Kotodama now has its effect: two monsters with the same name can't be on the field. More than 40 fixes to cards and CPU play, based on 169 new duels compared with the original game. An update is required to play online."},
+    {at:"Dec 29", t:"Android 1.80, Windows 165, Joey.app 123, Mac 170, and Web 0.1.74. New sleeping and lips emojis. Emojis always move at the same speed. Spectators can now send every emoji. Toon monsters are now Summoned properly when Witch or Sangan is Tributed. Online play uses far fewer resources. This version is required to play online."},
+    {at:"Dec 28", t:"Android 1.79, Windows 164, Joey.app 122, Mac 169, and Web 0.1.73. The campaign menu has a new “Test Cards” mode. Choose up to 5 cards and play a test duel with a deck full of them. You can also choose Joey's cards, start with an empty field, or have Joey simply pass his turn. The Card List has a “Test” button. Use the “Report” button in a test duel to say which card isn't working properly and send the entire duel. You can add a comment when reporting something unusual. On the web, if the game can't open, it tells you why."},
+    {at:"Dec 28", t:"Android 1.78, Windows 163, Joey.app 121, Mac 168, and Web 0.1.72. Effects resolve immediately, without the nearly one-second pause that used to precede each one. When your opponent uses Backup Soldier, you see all the cards they picked before the cards go into their hand."},
+    {at:"Dec 28", t:"Android 1.77, Windows 162, Joey.app 120, Mac 167, and Web 0.1.71. When an effect triggers automatically, its card flashes like in the original. The selected card blinks before the effect is applied to it. Ground Collapse marks the zones you can't use. There are 5 new emojis for online duels. Minimizing a match no longer prompts you about the replay. This update is optional."},
+    {at:"Dec 28", t:"Android 1.76, Windows 161, Joey.app 119, Mac 166, and Web 0.1.70. The background changes with Field Spells, Chain Links are numbered, and cards no longer vanish before they leave the field. This update is optional."},
+    {at:"Dec 28", t:"Android 1.75, Windows 160, Joey.app 118, Mac 165, and Web 0.1.69. Targeted cards blink like in the original. On mobile, you can see the target before responding, and portrait play is more comfortable. This update is optional."},
+    {at:"Dec 26", t:"Android 1.74, Windows 159, Joey.app 117, Mac 164, and Web 0.1.68. From now on, you only need to update to play online when the game rules change."},
+    {at:"Dec 26", t:"Android 1.73, Windows 158, Joey.app 116, Mac 163, and Web 0.1.67. Read messages no longer show up as new, and notifications only show what's meant for you."},
+    {at:"Dec 26", t:"Android 1.72, Windows 157, Joey.app 115, Mac 162, and Web 0.1.66. Duels already in progress can continue even if the server hits its daily limit. Both players must update to play online."},
+    {at:"Dec 26", t:"Android 1.71, Windows 156, Joey.app 114, Mac 161, and Web 0.1.65. On Android, you always return to your match after minimizing, and replays no longer freeze."},
+    {at:"Dec 25", t:"Android 1.70, Windows 155, Joey.app 113, Mac 160, and Web 0.1.64. Online can handle many more players and lets you know if it reaches capacity for the day."},
+    {at:"Dec 25", t:"Android 1.69, Windows 154, Joey.app 112, Mac 159, and Web 0.1.63. In Ranked, you get a rank after just 5 duels, and the ranks are closer together."},
+    {at:"Dec 25", t:"Android 1.68, Windows 153, Joey.app 111, Mac 158, and Web 0.1.62. Profile frames, titles, and badges, a list of champions, stackable filters and analysis in the deck builder, and options to block or report players and delete your account."},
+    {at:"Dec 25", t:"Android 1.67, Windows 152, Joey.app 110, Mac 157, and Web 0.1.61. When spectating a duel, you can see profile photos and who's attacking whom, and chat with other spectators out of view of the players. Press and hold an emoji to make it explode. New illustrations for friend activity."},
+    {at:"Dec 25", t:"Android 1.66, Windows 151, Joey.app 109, Mac 156, and Web 0.1.60. Multiple tournaments can run live at the same time. The bracket shows each player's Life Points, and you can jump in to watch the duels. There's a graph of your ELO and a view of your friends' activity. The hand cursor and profile photo uploads were fixed in the browser."},
+    {at:"Dec 25", t:"Android 1.65, Windows 150, Joey.app 108, Mac 155, and Web 0.1.59. Choose a game speed from x1 to x2. Revealing a card added to the hand looks like it did in the original, including when you're the one revealing it. Share tournaments with a link or just the code. The keyboard comes back when you reopen the game, and emojis are below your deck."},
+    {at:"Dec 25", t:"Android 1.64, Windows 149, Joey.app 107, Mac 154, and Web 0.1.58. In duels, your own actions trigger vibration. Your opponent's actions only trigger it when they attack you. Exodia triggers strong vibration on both phones. Fixed buttons on widescreen displays."},
+    {at:"Dec 24", t:"Android 1.63, Windows 148, Joey.app 106, Mac 153, and Web 0.1.57. In Random mode, duel a friend or Joey using each other's decks or a surprise deck. The shareable post-duel summary shows both profile photos, the standout card, and a rematch option. Your profile shows Ranked seasons and your best recorded rank. In replays, you can pause, step forward, skip to the next turn, change playback speed, and share the log with names removed."},
+    {at:"Dec 24", t:"Android 1.61, Windows 146, Joey.app 104, Mac 151, and Web 0.1.55. All five Exodia cards fade out of your hand before the cutscene."},
+    {at:"Dec 24", t:"Android 1.60, Windows 145, Joey.app 103, Mac 150, and Web 0.1.54. The Exodia cutscene matches the original, and the launcher warns about flashing lights."},
+    {at:"Dec 24", t:"Android 1.59, Windows 144, Joey.app 102, Mac 149, and Web 0.1.53. The Exodia cutscene follows the original in full screen, and match chat now matches the game's styling."},
+    {at:"Dec 24", t:"Android 1.58, Windows 143, Joey.app 101, Mac 148, and Web 0.1.52. Ranked checks your version before matchmaking and lets you know if you need to update."},
+    {at:"Dec 24", t:"Android 1.57, Windows 142, Joey.app 100, Mac 147, and Web 0.1.51. You can choose the zone for each card, the tournament bracket animates as it advances, the champion wins 3 cards, and the campaign can be played offline."},
+    {at:"Dec 24", t:"Android 1.56, Windows 141, Joey.app 99, Mac 146, and Web 0.1.50. Online tournaments for 4 or 8 players, multiple saved decks, your head-to-head record against each friend, and reports that include the full duel."},
+    {at:"Dec 24", t:"Android 1.55, Windows 140, Joey.app 98, Mac 145, and Web 0.1.49. Duel buttons and phase indicators match the game's style, animation timings match the original, Call of the Haunted is fixed, and a star falls when you level up."},
+    {at:"Dec 24", t:"Android 1.54, Windows 139, Joey.app 97, Mac 144, and Web 0.1.48. Online no longer shows an intermediate screen while loading, and the icons on the gold leaderboards look better. This page now scrolls smoothly on mobile."},
+    {at:"Dec 24", t:"Android 1.53, Windows 138, Joey.app 96, Mac 143, and Web 0.1.47. “About” is in the main menu, and you can set the text and voice languages in Options. Both default to Spanish."},
+    {at:"Dec 24", t:"Android 1.52, Windows 137, Joey.app 95, Mac 142, and Web 0.1.46. Icons carved into the wood, Duelist Rank, Tournament, and Level screens that match the game's style, and a new profile photo for entering Online."},
+    {at:"Dec 24", t:"Android 1.51, Windows 136, Joey.app 94, Mac 141, and Web 0.1.45. Profiles show KD, time played, and favorite card. High-quality photos, a circular player menu, separate Friends and Rankings sections, saved replays, drag-and-drop deck building, a monster Type filter, and two-month seasons."},
+    {at:"Dec 24", t:"Android 1.50, Windows 135, Joey.app 93, Mac 140, and Web 0.1.44. Ranked now has placement duels. You start unranked, and your first few duels determine your rank."},
+    {at:"Dec 24", t:"Android 1.49, Windows 134, Joey.app 92, Mac 139, and Web 0.1.43. Ranked ELO now also takes each player's card collection into account."},
+    {at:"Dec 23", t:"Android 1.48, Windows 133, Joey.app 91, Mac 138, and Web 0.1.42. Profile photos appear in player lists and can be viewed full-size. You can take a profile photo with your camera, and new messages appear first."},
+    {at:"Dec 23", t:"Android 1.47. You get a notification when someone new joins Joey Online."},
+    {at:"Dec 23", t:"Android 1.46, Windows 132, Joey.app 90, Mac 137, and Web 0.1.41. A new mobile main menu, lettering that matches the original, a single shade of blue, and rotation that follows your phone's settings."},
+    {at:"Dec 23", t:"Android 1.45, Windows 131, Joey.app 89, Mac 136, and Web 0.1.40. The game mutes while you record a voice message and lowers its volume during playback. Mobile portrait mode has a blue background."},
+    {at:"Dec 23", t:"Android 1.44, Windows 130, Joey.app 88, Mac 135, and Web 0.1.39. Floating emojis during duels, a new ELO animation, separate match chat and messages, and a light blue background in mobile portrait mode."},
+    {at:"Dec 23", t:"Android 1.43, Windows 129, Joey.app 87, Mac 134, and Web 0.1.38. You can have multiple games going at once and use the Minimize button in both Online and the campaign. Fixed an issue where looking for another match would lose your current online match. There's a 1-hour limit per move."},
+    {at:"Dec 23", t:"Android 1.42, Windows 128, Joey.app 86, Mac 133, and Web 0.1.37. Tested 347 of Joey's 350 cards. Both players must update to play online."},
+    {at:"Dec 23", t:"Android 1.41, Windows 127, Joey.app 85, Mac 132, and Web 0.1.36. Tested 345 of Joey's 350 cards. You can play the campaign even if you're up to 10 versions behind. Both players must update to play online."},
+    {at:"Dec 23", t:"Android 1.40, Windows 126, Joey.app 84, Mac 131, and Web 0.1.35. If you enter the Battle Phase with only one possible attacker and one possible target, the attack happens automatically."},
+    {at:"Dec 23", t:"Android 1.39, Windows 125, Joey.app 83, Mac 130, and Web 0.1.34. Fixed Vengeful Bog Spirit and how Joey Tributes a monster he's taken control of. Tested 331 of 350 cards. Both players must update to play online."},
+    {at:"Dec 23", t:"Android 1.38, Windows 124, Joey.app 82, Mac 129, and Web 0.1.33. Kuriboh now works. Tap a reward card to enlarge it, and the deck builder marks new cards. Both players must update to play online."},
+    {at:"Dec 23", t:"Android 1.37, Windows 123, Joey.app 81, Mac 128, and Web 0.1.32. ATK ticks up gradually like in the original, the card stays visible in its panel, the volume control moves to the side on widescreen displays, and the campaign pauses when you switch browser tabs. Both players must update to play online."},
+    {at:"Dec 23", t:"Android 1.36, Windows 122, Joey.app 80, Mac 127, and Web 0.1.31. Reviving a Toon monster requires a face-up Toon World, just like in the original. Both players must update to play online."},
+    {at:"Dec 23", t:"Android 1.35, Windows 121, Joey.app 79, Mac 126, and Web 0.1.30. The Android launcher matches the game's style. Point at a card on the field to see which other cards it's linked to."},
+    {at:"Dec 23", t:"Android 1.34, Windows 120, Joey.app 78, Mac 125, and Web 0.1.29. In portrait mode, your opponent's entire hand is visible and the selection prompt no longer covers the monsters. Castle of Dark Illusions and Pumpking now have their effects."},
+    {at:"Dec 23", t:"Android 1.33, Windows 119, Joey.app 77, Mac 124, and Web 0.1.28. ELO saves immediately, and you can see it rise or fall alongside your rank. You can play a rematch if both players agree and search for a Ranked match while using the rest of the game. The field is larger in portrait mode."},
+    {at:"Dec 23", t:"Android 1.32, Windows 118, Joey.app 76, Mac 123, and Web 0.1.27. The original game's card list, a new portrait deck builder, a quick drag to Set cards face-down, rank medals in online duels, and chat notifications. Both players must update to play online."},
+    {at:"Dec 23", t:"Android 1.31, Windows 117, Joey.app 75, Mac 122, and Web 0.1.26. There is a 3-hour turn limit, with the clock paused from midnight (0:00) to 9:00 a.m.. New Android notifications tell you when it's your turn, when you have 1 hour left, and when someone passes you in the rankings."},
+    {at:"Dec 22", t:"Android 1.30, Windows 116, Joey.app 74, Mac 121, and Web 0.1.25. Screens use the game's own windows, you can see the card your opponent adds to their hand, and ATK updates with each die roll."},
+    {at:"Dec 22", t:"Android 1.29, Windows 115, Joey.app 73, Mac 120, and Web 0.1.24. Live duels use the standard board, there's a new Online menu, you can send invites from the notification, and eleven cards that had no effect now have one."},
+    {at:"Dec 22", t:"Android 1.28. Notifications play the draw sound, open the relevant screen directly, and include Accept and Decline buttons."},
+    {at:"Dec 22", t:"Android 1.27. Updated registration for instant notifications."},
+    {at:"Dec 22", t:"Android 1.26, Windows 114, Joey.app 72, Mac 119, and Web 0.1.23. Improved Android notification registration."},
+    {at:"Dec 22", t:"Android 1.25. Instant notifications for invitations, waiting opponents, Ranked, and friends coming online."},
+    {at:"Dec 22", t:"Android 1.24. Notifications can arrive at any hour, with no daily cap."},
+    {at:"Dec 22", t:"Android 1.23. Get notifications even when the game is closed: invitations, waiting opponents, Ranked, friends coming online, ELO resets, and new versions."},
+    {at:"Dec 22", t:"Android 1.22, Windows 113, Joey.app 71, Mac 118, and Web 0.1.22. Ranked shows when ELO resets. On the 1st of each month, everyone goes back to 1000."},
+    {at:"Dec 22", t:"Android 1.21, Windows 112, Joey.app 70, Mac 117, and Web 0.1.21. There's a single Ranked mode with one-month seasons. The ATK and DEF of Machine King, Buster Blader, Dark Magician Girl, and others change just like in the original."},
+    {at:"Dec 22", t:"Android 1.20, Windows 111, Joey.app 69, Mac 116, and Web 0.1.20. You can read the descriptions of cards you win and add them to your deck. 20 engine fixes with new Joey decks."},
+    {at:"Dec 22", t:"Android 1.19, Windows 110, Joey.app 68, Mac 115, and Web 0.1.19. “Monthly Season” no longer closes the game. Ritual Summons let you choose Tributes from the field and your hand, including on mobile."},
+    {at:"Dec 22", t:"Joey.app 67 for Mac is now up to date with Android 1.18. Joey speaks and appears as he does in the original, and more cards behave the same way."},
+    {at:"Dec 22", t:"Android 1.18, Windows 109, Mac 114, and Web 0.1.18. More cards behave as they did in the original: Magic-Arm Shield, Monster Reborn, Fusion Gate, Graverobber, Gearfried, and Morphing Jar #2."},
+    {at:"Dec 22", t:"Android 1.17, Windows 108, Mac 113, and Web 0.1.17. Joey's portrait appears while the duel continues on all versions. His facial expressions and speech bubbles are fully visible."},
+    {at:"Dec 22", t:"Android 1.16, Windows 107, Mac 112, and Web 0.1.16. Joey speaks at the same moments as in the original, including on desktop. Duel clicks are silent, and your hand adjusts as the drawn card comes in. What's new appears when you update. You can play the campaign without updating."},
+    {at:"Dec 22", t:"Android 1.12, Windows 103, Joey.app 66, Mac 108, and Web 0.1.15. Live Duels shows the opponents, their ranks, and their LP. We added friend notifications, a head-to-head score kept on this device, and technical details in bug reports."},
+    {at:"Dec 22", t:"Web 0.1.14. You can add Joey to your home screen. On this device, the browser keeps tournament stats and the latest replay for each account."},
+    {at:"Dec 22", t:"Android 1.11, Windows 102, Joey.app 65, Mac 107, and Web 0.1.13. Online checks the profile in the background. You can enlarge cards in both Graveyards, and Messages no longer covers the deck editor controls."},
+    {at:"Dec 21", t:"Android 1.10, Windows 101, Joey.app 64, Mac 106, and Web 0.1.12. You can send a buzz after 10 seconds. We fixed the delay on the first notification and added vibration on compatible devices."},
+    {at:"Dec 21", t:"Joey Web 0.1.11 adds spectator mode to Normal and Ranked. Open Players and choose “Watch Duel.”"},
+    {at:"Dec 21", t:"Joey Web 0.1.10 shows who's searching for a Ranked match, player ranks, and ELO changes. You can resume a duel on another device with the same account."},
+    {at:"Dec 21", t:"Joey Web 0.1.9 improves file selection and saving in the browser, and restores audio more reliably when you return to the game."},
+    {at:"Dec 21", t:"Joey Web 0.1.8 fixes board validation when resuming an online match, even if you resume in the middle of a turn."},
+    {at:"Dec 21", t:"Joey Web 0.1.7 adds private messages and friend invitations in the browser and apps. Invitation notifications also appear while you're playing against Joey."},
+    {at:"Dec 17", t:"Android 1.03, Windows 94, Joey.app 57, Mac package 99, and Web 0.1.6. Fixed the activation of Set Spells during the Main Phase."},
+    {at:"Dec 17", t:"Joey Web 0.1.5 adds Google sign-in and lets you play the campaign using the same save as Android, Windows, and Mac. The browser restores your level, deck, and collection."},
+    {at:"Dec 17", t:"Android 1.02, Windows 93, Joey.app 56, and Mac package 98. Cards stop showing NEW after you've looked at them. In landscape, the trunk shows cards you can add first and tells you how many copies are left. We removed Import and Export from the deck editor."},
+    {at:"Dec 17", t:"Android 1.01, Windows 92, Joey.app 55, and Mac package 97. We removed Credits from the menu and the exit button from the online waiting prompt. In Web 0.1.4, you can have the browser remember your game files."},
+    {at:"Dec 16", t:"Android 0.94, Windows 83, Joey.app 49, and Mac package 89. Players shows your own profile and your campaign wins. During a duel, your opponent's photo and the chat bubbles appear in the upper-right corner."},
+    {at:"Dec 16", t:"Android 0.90, Windows 79, Joey.app 47, and Mac package 85. The desktop launcher shows which files it found and imports the ones you choose. Online refreshes friends' status and invitations when you return to the app. We synchronized the card draw sound and the timing of cards reaching the Graveyard."},
+    {at:"Dec 15", t:"Android 0.71, Windows 60, Joey.app 40, and Mac package 66. Online can now read older decks with empty Fusion Decks. Match history shows the opponent, date, and result. Tap a player to see their ELO and your matches against them. You can choose a photo in My Profile."},
+    {at:"Dec 15", t:"Android 0.64, Windows 54, Joey.app 39, and Mac package 60. Summon and Trap Hole prompts track the correct card, even if another copy takes its place in the same zone. Simultaneous events on a full board are processed together."},
+    {at:"Dec 15", t:"Android 0.63, Windows 53, Joey.app 38, and Mac package 59. Battle and Chain improvements. Seven Tools responds to a Trap by paying 1000 LP, and damage is canceled if the original attacker or target has been replaced."},
+    {at:"Dec 15", t:"Android 0.62, Windows 52, Joey.app 37, and Mac package 58. The response window shows all options offered by the engine, across multiple pages when there are more than five."},
+    {at:"Dec 15", t:"Android 0.61, Windows 51, Joey.app 36, and Mac package 57. Chains remember the copy you chose in the Graveyard even if it changes position. The response menu shows which zone each card comes from."},
+    {at:"Dec 15", t:"Android 0.60, Windows 50, Joey.app 35, and Mac package 56. Each active Fairy Box has its own coin flip and maintenance cost. Update both clients before starting an online match."},
+    {at:"Dec 15", t:"Android 0.59, Windows 49, Joey.app 34, and Mac package 55. Monster Reborn and the revival effects we checked respect each classic Toon's Summon history. Discarding a copy that was never properly Summoned doesn't make it eligible for revival."},
+    {at:"Dec 15", t:"Android 0.58, Windows 48, Joey.app 33, and Mac package 54. Destroying Toon World with an effect like Mystical Space Typhoon also destroys face-up classic Toons. Returning Toon World to the hand leaves those monsters on the field."},
+    {at:"Dec 15", t:"Android 0.57, Windows 47, Joey.app 32, and Mac package 53. Classic Toons wait a turn before attacking, require 500 LP to declare an attack, and follow Toon targeting rules."},
+    {at:"Dec 15", t:"Android 0.56, Windows 46, Joey.app 31, and Mac package 52. To Summon any of the four classic Toons from your hand, you must control a face-up Toon World and provide the required Tributes. To play online, both players must update and open a new room."},
+    {at:"Dec 14", t:"Android 0.55, Windows 45, Joey.app 30, and Mac package 51. Fixed a crash on startup in Android 0.54. The launcher opens again and shows the status of data.dat, Voice.dat, and hd.dat."},
+    {at:"Dec 14", t:"Android 0.54, Windows 44, Joey.app 29, and Mac package 50. The Android launcher now shows whether it found data.dat, Voice.dat, and hd.dat. It keeps the previous file if the newly imported file is empty."},
+    {at:"Dec 14", t:"Android 0.53, Windows 43, Joey.app 28, and Mac package 49. Music, voices, and sound effects pause when you minimize the game. If the next track fails to play, the previous track returns to its normal volume."},
+    {at:"Dec 14", t:"Android 0.52, Windows 42, Joey.app 27, and Mac package 48. Adjusted the deck shadow, card lists, and animations for shuffling, Fusion, coin flips, and die rolls."},
+    {at:"Dec 14", t:"Android 0.51, Windows 41, Joey.app 26, and Mac package 47. We validate both players' decks and detect out-of-sync Fusions. Recovery protects the local profile if the cloud copy is invalid."},
+    {at:"Dec 14", t:"Android 0.50, Windows 40, Joey.app 25, and Mac package 46. We made the ATK and DEF indicators smaller on mobile and corrected Joey's proportions when he speaks."},
+    {at:"Dec 14", t:"Android 0.49, Windows 39, Joey.app 24, and Mac package 45. We adjusted Fairy Box's timing and how the AI chooses responses. We tested damage and returning the attacker to the hand with Penguin Soldier."},
+    {at:"Dec 14", t:"Android 0.48, Windows 38, Joey.app 23, and Mac package 44. Submit private reports with Google sign-in and an optional screenshot. No GitHub account required."},
+    {at:"Dec 14", t:"Android 0.47, Windows 37, Joey.app 22, and Mac 43. Switching from Defense Position to Attack Position no longer uses up the monster's attack for the turn. We fixed attacker validation and the second draw for duplicate campaign rewards."},
+    {at:"Dec 14", t:"Android 0.46, Windows 36, Joey.app 21, and Mac 42. We fixed Fusion and Ritual Summons on a full field. We added recovery for pending moves, history with images, search by effect, deck statistics, and a gold effect indicator. Reconnection and chat still need testing on real devices."},
+    {at:"Dec 14", t:"We released Android 0.43, Windows 33, Joey.app 18, and Mac 39. We fixed Cyber-Stein, Amazon Archer, Hysteric Fairy, and Bazoo. Online detects incomplete moves and missing targets. Chat displays multiline messages, and the deck editor shows how many cards you still need to reach 40."},
+    {at:"Dec 14", t:"We released Android 0.40, Windows 30, Joey.app 15, and Mac 36. Android only accesses the files you select. We adjusted portrait chat, added a display of recent moves, and fixed how Royal Command interacts with FLIP effects."},
+    {at:"Dec 14", t:"We released Android 0.37, Windows 27, Joey.app 12, and Mac 33. A green border shows who can attack. We made numbers larger on mobile and separated the Battle and End Turn buttons. Online adds automatic reconnection, opponent status, and local match history per account. Reconnection still needs testing between real devices."},
+    {at:"Dec 14", t:"We released Android 0.36, Windows 26, Joey.app 11, and Mac 32. Each player uses their own deck. Google sign-in is required to enter. Press and hold a card to enlarge it, then tap to close it. You can report bugs from the duel menu."},
+    {at:"Dec 14", t:"Differences in duel logic and animations compared with the original are still outstanding. We found why players were seeing different cards online. We're preparing the fix and mandatory Google sign-in. A new download is still pending."},
+    {at:"Dec 11", t:"Android 0.35, Mac 31, and Windows 25. The deck you edit in the campaign is also the one you use online."},
+    {at:"Dec 10", t:"Best-of-three tournaments, Duelist Rank, a replay of the last duel, and local network play. Improved touch controls and chat."},
+    {at:"Dec 9", t:"The desktop launcher, high resolution, and widescreen options are here. Online now has friends, invitations, rankings, and Quick Match."},
+    {at:"Dec 8 · 18:45", t:"Version 0.13: Joey uses the Damage Step, Limiter Removal in battle, and Main Phase 2 as in the original, and makes the same decisions as the original game with many special cards. 1,051 automated tests pass."},
+    {at:"Dec 8 · 18:10", t:"Version 0.12: On mobile, you can play by dragging cards, available moves light up, and pressing and holding a card enlarges it. There are larger buttons and an x2 speed option. Version 0.11 also shipped, with animations and new AI."},
+    {at:"Dec 8 · 14:45", t:"Animations match the original: Tributes, banished cards, dealing, the end of a duel, and the exact battle sequence (impact, damage, LP, and explosion)."},
+    {at:"Dec 8 · 14:30", t:"Joey thinks like he does in the original, using the same logic and randomness to decide what to Summon, whom to attack, and when to activate Traps. Version 0.10 is out."},
+    {at:"Dec 8 · 14:17", t:"The duel interface matches the original, with a panel showing the card and its text, the Deck and Graveyard in their original spots and available to inspect, the original dialogs, and, on PC, the hand cursor with its commands."},
+    {at:"Dec 8 · 13:56", t:"New batch of updates: a duel interface and animations like the original, mobile improvements, a PC launcher, and high resolution."},
+    {at:"Dec 8 · 12:45", t:"Android version 0.9: The launcher and main menu now work in portrait mode."},
+    {at:"Dec 7 · 21:35", t:"Version 0.7 for Android, 8 for Mac, and 2 for Windows: all 350 cards in Joey's set are complete, the first Windows version is out, and portrait mode is more compact. All three update automatically."},
+    {at:"Dec 7 · 20:15", t:"Version 0.6 for Android and 7 for Mac: every card in Joey's set has its effect implemented (347 fully and 3 partially, out of 350). The Mac version now updates automatically and looks like the original PC game."},
+    {at:"Dec 7 · 15:31", t:"Version 0.5: 16 new cards from Joey's set. 271 of the 350 cards you can win now work."},
+    {at:"Dec 7 · 15:27", t:"Version 0.4: Google sign-in with cloud saves so Android and Mac share progress, rewards for winning, deck building, and a card list. This is the first Mac version."},
+    {at:"Dec 7 · 14:40", t:"Version 0.3 is out and will arrive through automatic updates."},
+    {at:"Dec 7 · 14:30", t:"Preparing version 0.3: duel animations, a launcher with options, 60 FPS, startup straight to the menu, portrait mode, and Joey's level rising and falling like in the original."},
+    {at:"Dec 7 · 11:12", t:"We're still mapping deck building, the card list, options, how the game saves, and how Joey's level rises and falls. We're skipping phase 2 (injection) because we rewrote the game from scratch."},
+    {at:"Dec 7 · 11:05", t:"In progress: duel animations (damage numbers, attacks, and Summons) and a launcher with options to skip logos, enable 60 FPS, choose the language, and control vibration."},
+    {at:"Dec 7 · 10:58", t:"The game now updates automatically. When it opens, it checks a private repository for new versions and offers to install them."},
+    {at:"Dec 7 · 10:50", t:"Version 0.2: phase icons are tappable, the phone vibrates during play, and the green artifacts in some images are fixed."},
+    {at:"Dec 7 · 10:45", t:"MVP achieved! The first APK is installed on the phone. It launches, shows the menu, and lets you play a full duel against Joey. Milestone 6 achieved!"},
+    {at:"Dec 7 · 11:00", t:"The game has been adapted for mobile, with touch controls and on-screen buttons, larger text, landscape orientation, and the ability to read data from the phone. The kit to build the APK is ready. Downloading the Android tools is still pending."},
+    {at:"Dec 7 · 10:45", t:"New goal: an Android MVP. We've started adapting the game for phones, including touch controls, the display, and file handling."},
+    {at:"Dec 7 · 10:40", t:"Version 8: all cards with effects from Joey's level 1 through 7 decks are implemented (147 cards). 718 tests pass and 1,000 test duels ran without errors. Milestone 3 achieved!"},
+    {at:"Dec 7 · 10:25", t:"Version 7: a level selector for Joey (1 through 7) and 41 new cards from the level 2 and 3 decks, with Tokens (Scapegoat), Rituals, and Continuous Traps. 106 cards now have working effects, and 602 tests pass."},
+    {at:"Dec 6 · 20:08", t:"Version 6: all cards with effects from Joey's level 1 decks now work (65 cards), including FLIP effects, Equip cards, Counter Traps, and Fusion with Polymerization and Fusion Gate. 367 automated tests pass."},
+    {at:"Dec 6 · 19:28", t:"Version 5: the first 20 card effects are in, with Chains and Trap responses (Pot of Greed, Monster Reborn, Mirror Force, Magic Cylinder, Change of Heart, and more). 246 automated tests pass."},
+    {at:"Dec 6 · 19:10", t:"We figured out how effects work: a table of 443 cards with 482 dedicated functions in about 60 families. All of the functions have been decompiled. The plan is to implement them by family, starting with the cards in Joey's decks."},
+    {at:"Dec 6 · 19:08", t:"Version 4: you can play a full duel against Joey! Summon, Set, Tribute, attack with actual damage, and win or lose. 1,000 CPU-vs.-CPU test duels ran without errors. Card effects are still pending."},
+    {at:"Dec 6 · 18:52", t:"Mapped how a turn works: phases, drawing, damage calculation checked against the code, field zones, and win conditions."},
+    {at:"Dec 6 · 18:38", t:"Version 3 is ready to test: rock-paper-scissors against Joey and a board with 8000 LP and 5 cards per player, shuffled as in the original."},
+    {at:"Dec 6 · 18:30", t:"Decoded the board layout, including hand and zone positions, how the game shuffles and deals 5 cards, and the rock-paper-scissors screen. Verified all 58 Joey decks."},
+    {at:"Dec 6 · 18:25", t:"Classified all 6,495 functions. About 3,650 are part of the C runtime and don't need to be rewritten."},
+    {at:"Dec 6 · 18:20", t:"Mapped what each menu button does and how a duel starts, including decks, rock-paper-scissors, and each player's data. Next up is the board (milestone 3)."},
+    {at:"Dec 6 · 18:05", t:"Version 2 is ready to test: a menu with a glow on mouseover, sounds, a duel submenu, and an option to exit the game."},
+    {at:"Dec 6 · 18:00", t:"Mapped how the original game starts up and reaches the menu, and decoded the card formats (names, ATK/DEF, levels) and animation formats."},
+    {at:"Dec 6 · 17:43", t:"Milestone 1 achieved! Our program launched on the PC and showed the title screen with the menu and music, using the original game data."},
+    {at:"Dec 6 · 17:40", t:"We compiled the first program we wrote ourselves."},
+    {at:"Dec 6 · 17:15", t:"All functions in the executable were converted to C."},
+    {at:"Dec 6 · 17:00", t:"Decoded the game data format: a custom container with LZSS compression."},
+    {at:"Dec 6 · 16:57", t:"The workspace is ready on the PC."},
+    {at:"Dec 6 · 16:40", t:"The plan is set: proof-of-concept tests first, with Android support starting early."}
+  ]
+};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = id => document.getElementById(id);
+const abrir = () => { const d = document.querySelector('details' + (location.hash || '#nada')); if (d) d.open = true; };
+abrir(); addEventListener('hashchange', abrir);
+$('cards').innerHTML = P.hitos.map((h,i)=>{
+  const k = h.p>=100 ? 'done' : h.p>0 ? 'now' : 'todo';
+  const stx = k==='done' ? '✓ Done' : k==='now' ? 'In progress · '+h.p+'%' : 'Pending';
+  return `<div class="plank ${k}"><div class="n">${i+1}</div><div class="t">${esc(h.t)}</div><div class="st">${stx}</div><div class="s">${esc(h.s)}</div>${k==='now'?`<div class="bar"><i data-w="${h.p}"></i></div>`:''}</div>`;
+}).join('');
+$('tareas').innerHTML = (P.tareas||[]).map(f=>
+  `<div class="ph ${f.p>=100?'done':''}"><b>${esc(f.t)}</b><span class="v">${f.p}%</span><span class="d muted">${esc(f.d)}</span><div class="bar"><i data-w="${f.p}"></i></div></div>`).join('');
+$('facts').innerHTML = P.facts.map(f=>
+  `<div class="fact"><div class="mk">${esc(f.v)}</div><p class="muted">${esc(f.d)}</p></div>`).join('');
+// punto por punto: la primera frase es la versión y cada una de las otras va en su renglón
+const puntos = t => { const [a, ...f] = t.split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡])/); return esc(a) + (f.length ? `<ul class="nov">${f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>` : ''); };
+const pintar = n => { $('log').innerHTML = P.log.slice(0,n).map(l=>`<li><time>${esc(l.at)}</time><span>${puntos(l.t)}</span></li>`).join(''); };
+pintar(6); $('mas').onclick = () => { pintar(P.log.length); $('mas').hidden = true; };
+requestAnimationFrame(()=>{
+  document.querySelectorAll('[data-w]').forEach(e=>e.style.width = e.dataset.w + '%');
+});
+}
+</script>
+</body>
+</html>

@@ -91,3 +91,8 @@ button.btn{cursor:pointer;font-family:"Archivo Black";font-size:17px;flex:0 1 au
 [hidden]{display:none!important}
 
 .page .panel p + h2, #descargas p + h3 { margin-top: 1.3em; }
+
+/* Selector de idioma antes del encabezado */
+.language{margin:0 0 14px;justify-content:flex-end}
+.language .chip{display:inline-flex;min-height:44px;align-items:center;text-decoration:none}
+.language .chip:hover,.language .chip:focus-visible{text-decoration:underline;outline:3px solid #ffd23c;outline-offset:3px}
