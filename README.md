@@ -8,7 +8,7 @@ Public website of the public beta of an unofficial, fan-made port of *Yu-Gi-Oh! 
 
 ## Try the beta
 
-Android 1.97 · Windows 182 · Joey.app 140 · Web 0.1.91
+Android 1.98 · Windows 183 · Joey.app 141 · Web 0.1.92
 
 [Android (APK)](https://github.com/mdallagata/joey-releases/raw/main/joey.apk) · [Windows (ZIP)](https://github.com/mdallagata/joey-releases/raw/main/windows/joey_windows.zip) · [Mac (Joey.app)](https://github.com/mdallagata/joey-releases/raw/main/mac/app/Joey.zip)
 
